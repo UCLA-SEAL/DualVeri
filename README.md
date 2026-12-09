@@ -35,13 +35,3 @@ If the download is split into `.part-*` files, load it with `cat dualveri-ae-amd
 - Lean proof outcomes, review labels, and paths to the 250 generated proofs. [Proof review](results/proof-review.csv)
 - Definitions of the four template families and their property inventory. [Template specification](TemplateSpec.pdf)
 
-## Citation
-
-```bibtex
-@inproceedings{lee2027dualveri,
-  author    = {Lee, Seongmin and Wu, Yaoxuan and Kim, Miryung},
-  title     = {Agentic Proof and Property-Based Testing via Property-Templates in Data-Intensive Computing},
-  booktitle = {Proceedings of the {IEEE}/{ACM} 49th International Conference on Software Engineering ({ICSE})},
-  year      = {2027}
-}
-```

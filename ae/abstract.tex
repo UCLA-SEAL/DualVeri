@@ -1,0 +1,80 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={DualVeri Artifact Evaluation Abstract}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.62em}
+\setlist[itemize]{leftmargin=*,nosep}
+\pagestyle{plain}
+
+\begin{document}
+{\small\textsc{ICSE 2027 Artifact Evaluation \textbullet{} Research Track}\par}
+\vspace{0.65em}
+{\LARGE\bfseries DualVeri Artifact Abstract\par}
+\vspace{0.4em}
+{\large Agentic Proof and Property-Based Testing via Property-Templates in Data-Intensive Computing\par}
+Seongmin Lee, Yaoxuan Wu, and Miryung Kim \\
+University of California, Los Angeles
+
+\section*{Artifact and badge}
+We apply for the \textbf{Artifacts Evaluated -- Functional} badge. DualVeri uses four reusable property templates to check Apache Spark properties through property-based tests (PBTs) and Lean proofs. The artifact provides the Spark test framework, Lean model and proof templates, frozen property cards and proof catalogs, original experiment outputs, and the final review tables. Reviewers can execute examples and inspect the evidence behind the paper without model access.
+
+\section*{Access and setup}
+The \href{https://github.com/UCLA-SEAL/DualVeri/releases/tag/icse2027-ae}{reviewer release} of the private UCLA-SEAL/DualVeri repository contains the prebuilt Docker image, \texttt{dualveri-ae-amd64.tar.zst}. Access requires a GitHub account with read access to the repository. The image includes Spark 4.1.1, Java 17, Lean 4 with its pinned Mathlib dependencies, the Lean MCP server, JaCoCo, and the CometFuzz generator with Spark 3.5.8.
+
+Reviewers need a Docker installation with Linux amd64 support and basic command-line familiarity. We recommend four CPU cores, 8 GiB of memory, and 25 GiB of free disk. The offline checks run without a GPU or an API key. An ARM host can use Docker's amd64 emulation.
+
+\begin{verbatim}
+docker load -i dualveri-ae-amd64.tar.zst
+docker run --rm --network none --hostname localhost dualveri:ae
+\end{verbatim}
+
+For a split download, download all parts and load them in one command.
+
+\begin{verbatim}
+cat dualveri-ae-amd64.tar.zst.part-* | docker load
+\end{verbatim}
+
+The default command runs a Spark test from each family, builds the Lean library, rechecks the proof for PS1/85, checks the Lean MCP connection, and regenerates the review tables. To collect a small coverage trace for the four families and both RQ4 baselines, run:
+
+\begin{verbatim}
+docker run --rm --network none --hostname localhost dualveri:ae python ae/check.py coverage
+\end{verbatim}
+
+See \href{https://github.com/UCLA-SEAL/DualVeri/blob/main/REPRODUCE.md}{REPRODUCE.md} for full commands and an output mount. The small coverage run measures its sample inputs and checks both plots.
+
+\newpage
+\section*{Evaluation map}
+
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth} X p{0.13\textwidth}@{}}
+\toprule
+Paper result & Reviewer action & OpenAI key \\
+\midrule
+RQ1--RQ2: proof synthesis and review & Rebuild the result tables and recheck the 250 original compiling Lean files against the bundled model. The review records 226 successful proofs and 24 compiling proofs judged hallucinated. & No \\
+RQ3: test synthesis and review & Replay the 400 bundled Template PBTs and inspect the final labels for all three configurations. & No \\
+RQ4: coverage & Generate the CometFuzz input and SQL workload, replay existing test inputs with JaCoCo, and regenerate the API and code coverage plots. The image includes a no-key example of each workflow. & No \\
+RQ5: cross-validation & Regenerate the proof/PBT matrix. For PS1/85, compare the Lean proof with Spark's behavior on a null array. & No \\
+Fresh synthesis & Discover property cards, synthesize PBTs or proofs, or generate LLM-PBT baseline tests. The scripts use GPT-5.5 with medium reasoning. & Yes \\
+\bottomrule
+\end{tabularx}
+
+Fresh synthesis requires network access and uses the reviewer's \texttt{OPENAI\_API\_KEY}. Repeating RQ4 with freshly synthesized inputs also requires the key during input generation. Coverage replay, plot generation, CometFuzz, and Lean rechecking consume existing inputs and do not call the model. Fresh model outputs require their own review.
+
+\section*{What to inspect}
+\begin{itemize}
+  \item \texttt{results/properties.csv} indexes all 400 evaluated properties, Template test paths, and the final PBT and cross-validation outcomes.
+  \item \texttt{results/proof-review.csv} records the proof synthesis attempts and links to the original \texttt{.lean} files under \texttt{lean-proof/proofs/}.
+  \item \texttt{TemplateSpec.pdf} defines the four property templates and lists the evaluated properties.
+\end{itemize}
+
+Running \texttt{python results/tables.py} reconstructs the submitted review summaries. The RQ5 matrix has rows \emph{successful proof} and \emph{no successful proof} and columns \emph{passing}, \emph{failing}, and \emph{no faithful PBT}. The expected rows are \((130,1,5)\) and \((251,5,8)\).
+
+\section*{Paper}
+A public preprint is available at \href{https://arxiv.org/abs/2607.09072}{arXiv:2607.09072}.
+\end{document}

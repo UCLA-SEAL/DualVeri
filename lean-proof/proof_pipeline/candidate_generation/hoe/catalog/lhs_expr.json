@@ -1,0 +1,409 @@
+{
+  "version": 1,
+  "kind": "hoe_lhs_expr",
+  "source": "agentic-PBT/PS1/generated rounds 001-100",
+  "count": 100,
+  "description": "Left-hand Spark higher-order/array expression for each HOE rewrite pair, keyed by the pair's snake-cased name.",
+  "entries": [
+    {
+      "name": "size_reverse",
+      "code": "F.size(F.reverse(F.col('arr')))"
+    },
+    {
+      "name": "count_non_null_filter_vs_aggregate",
+      "code": "F.size(F.filter(F.col('arr'), lambda _x: _x.isNotNull()))"
+    },
+    {
+      "name": "array_union_self_vs_distinct_size",
+      "code": "F.coalesce(F.size(F.array_union(F.col('arr'), F.col('arr'))), F.lit(-1))"
+    },
+    {
+      "name": "size_array_sort",
+      "code": "F.size(F.array_sort(F.col('arr')))"
+    },
+    {
+      "name": "array_intersect_self_vs_distinct_size",
+      "code": "F.size(F.array_intersect(F.col('arr'), F.col('arr')))"
+    },
+    {
+      "name": "array_distinct_sort_size_invariant",
+      "code": "F.size(F.array_distinct(F.array_sort(F.col('arr'))))"
+    },
+    {
+      "name": "array_contains_zero_vs_array_position",
+      "code": "F.coalesce(F.array_contains(F.col('arr'), 0), F.lit(False))"
+    },
+    {
+      "name": "size_zip_with_self",
+      "code": "F.coalesce(F.size(F.zip_with(F.col('arr'), F.col('arr'), lambda _x, _y: _x)), F.lit(-1))"
+    },
+    {
+      "name": "array_except_self_is_empty_size",
+      "code": "F.size(F.array_except(F.col('arr'), F.col('arr')))"
+    },
+    {
+      "name": "array_min_distinct_invariant",
+      "code": "F.array_min(F.col('arr'))"
+    },
+    {
+      "name": "size_array_remove_zero_vs_filter",
+      "code": "F.size(F.array_remove(F.col('arr'), 0))"
+    },
+    {
+      "name": "size_filter_reverse_negative",
+      "code": "F.size(F.filter(F.reverse(F.col('arr')), lambda _x: _x < F.lit(0)))"
+    },
+    {
+      "name": "array_contains_zero_distinct_invariant",
+      "code": "F.coalesce(F.array_contains(F.array_distinct(F.col('arr')), 0), F.lit(False))"
+    },
+    {
+      "name": "array_max_reverse_invariant",
+      "code": "F.array_max(F.reverse(F.col('arr')))"
+    },
+    {
+      "name": "size_array_distinct_reverse_invariant",
+      "code": "F.size(F.array_distinct(F.reverse(F.col('arr'))))"
+    },
+    {
+      "name": "size_arrays_zip_reverse",
+      "code": "F.size(F.arrays_zip(F.col('arr'), F.reverse(F.col('arr'))))"
+    },
+    {
+      "name": "exists_negative_array_sort_invariant",
+      "code": "F.coalesce(F.exists(F.col('arr'), lambda _x: F.coalesce(_x < F.lit(0), F.lit(False))), F.lit(False))"
+    },
+    {
+      "name": "forall_non_negative_reverse_invariant",
+      "code": "F.coalesce(F.forall(F.reverse(F.col('arr')), lambda _x: _x >= F.lit(0)), F.lit(False))"
+    },
+    {
+      "name": "exists_negative_reverse_invariant",
+      "code": "F.exists(F.col('arr'), lambda _x: _x.isNotNull() & (_x < F.lit(0)))"
+    },
+    {
+      "name": "count_negative_conditional_aggregate_vs_filter_aggregate",
+      "code": "F.coalesce(F.aggregate(F.col('arr'), F.lit(0), lambda _acc, _x: _acc + F.when(_x < F.lit(0), F.lit(1)).otherwise(F.lit(0))), F.lit(0))"
+    },
+    {
+      "name": "size_flatten_singleton_repeat_transform",
+      "code": "F.size(F.flatten(F.transform(F.col('arr'), lambda _x: F.array_repeat(_x, 1))))"
+    },
+    {
+      "name": "size_sign_partition_vs_non_null_filter",
+      "code": "F.size(F.filter(F.col('arr'), lambda _x: _x < F.lit(0))) + F.size(F.filter(F.col('arr'), lambda _x: _x >= F.lit(0)))"
+    },
+    {
+      "name": "count_null_filter_vs_size_minus_non_null_filter",
+      "code": "F.size(F.filter(F.col('arr'), lambda _x: _x.isNull()))"
+    },
+    {
+      "name": "forall_non_negative_distinct_invariant",
+      "code": "F.coalesce(F.forall(F.col('arr'), lambda _x: _x.isNull() | (_x >= F.lit(0))), F.lit(True))"
+    },
+    {
+      "name": "size_distinct_negative_filter_commute",
+      "code": "F.size(F.filter(F.array_distinct(F.col('arr')), lambda _x: _x < F.lit(0)))"
+    },
+    {
+      "name": "exists_negative_non_null_filter_pushdown",
+      "code": "F.coalesce(F.exists(F.filter(F.col('arr'), lambda _x: _x.isNotNull()), lambda _x: _x < F.lit(0)), F.lit(False))"
+    },
+    {
+      "name": "count_null_filter_vs_aggregate",
+      "code": "F.size(F.filter(F.col('arr'), lambda _x: _x.isNull()))"
+    },
+    {
+      "name": "array_min_sort_invariant",
+      "code": "F.array_min(F.array_sort(F.col('arr')))"
+    },
+    {
+      "name": "array_max_distinct_invariant",
+      "code": "F.array_max(F.array_distinct(F.col('arr')))"
+    },
+    {
+      "name": "exists_positive_vs_array_max_positive",
+      "code": "F.coalesce(F.exists(F.col('arr'), lambda _x: _x > F.lit(0)), F.lit(False))"
+    },
+    {
+      "name": "array_contains_zero_reverse_invariant",
+      "code": "F.coalesce(F.array_contains(F.reverse(F.col('arr')), 0), F.lit(False))"
+    },
+    {
+      "name": "array_contains_zero_sort_invariant",
+      "code": "F.coalesce(F.array_contains(F.array_sort(F.col('arr')), 0), F.lit(False))"
+    },
+    {
+      "name": "forall_non_negative_vs_array_min",
+      "code": "F.coalesce(F.forall(F.col('arr'), lambda _x: _x.isNull() | (_x >= F.lit(0))), F.lit(True))"
+    },
+    {
+      "name": "array_except_empty_vs_distinct_size",
+      "code": "F.size(F.array_except(F.col('arr'), F.array_repeat(F.lit(0), F.lit(0))))"
+    },
+    {
+      "name": "size_array_union_empty_vs_distinct",
+      "code": "F.size(F.array_union(F.col('arr'), F.array().cast('array<int>')))"
+    },
+    {
+      "name": "array_min_reverse_invariant",
+      "code": "F.array_min(F.reverse(F.col('arr')))"
+    },
+    {
+      "name": "size_filter_sort_negative",
+      "code": "F.size(F.filter(F.col('arr'), lambda _x: _x < F.lit(0)))"
+    },
+    {
+      "name": "array_position_zero_double_reverse",
+      "code": "F.array_position(F.reverse(F.reverse(F.col('arr'))), 0)"
+    },
+    {
+      "name": "size_intersect_with_union_self_vs_distinct",
+      "code": "F.size(F.array_intersect(F.col('arr'), F.array_union(F.col('arr'), F.array(F.lit(0)))))"
+    },
+    {
+      "name": "exists_zero_vs_singleton_intersect_size",
+      "code": "F.coalesce(F.exists(F.col('arr'), lambda _x: _x.eqNullSafe(F.lit(0))), F.lit(False))"
+    },
+    {
+      "name": "size_parity_partition_vs_non_null_filter",
+      "code": "F.size(F.filter(F.col('arr'), lambda _x: (_x % F.lit(2)) == F.lit(0))) + F.size(F.filter(F.col('arr'), lambda _x: (_x % F.lit(2)) != F.lit(0)))"
+    },
+    {
+      "name": "forall_non_negative_nulls_as_true_vs_non_null_filter",
+      "code": "F.forall(F.col('arr'), lambda _x: (_x.isNull() | (_x >= F.lit(0))))"
+    },
+    {
+      "name": "size_vs_aggregate_count_all",
+      "code": "F.size(F.coalesce(F.col('arr'), F.array().cast('array<int>')))"
+    },
+    {
+      "name": "size_zip_with_reverse",
+      "code": "F.size(F.zip_with(F.col('arr'), F.reverse(F.col('arr')), lambda _x, _y: _x))"
+    },
+    {
+      "name": "array_position_after_remove_zero_is_zero",
+      "code": "F.coalesce(F.array_position(F.array_remove(F.col('arr'), 0), 0), F.lit(0))"
+    },
+    {
+      "name": "exists_negative_distinct_invariant",
+      "code": "F.exists(F.col('arr'), lambda _x: _x.isNotNull() & (_x < F.lit(0)))"
+    },
+    {
+      "name": "exists_negative_vs_array_min_negative",
+      "code": "F.coalesce(F.exists(F.filter(F.col('arr'), lambda _x: _x.isNotNull()), lambda _x: _x < F.lit(0)), F.lit(False))"
+    },
+    {
+      "name": "null_count_filter_sort_invariant",
+      "code": "F.size(F.filter(F.col('arr'), lambda _x: _x.isNull()))"
+    },
+    {
+      "name": "array_min_non_null_filter_invariant",
+      "code": "F.array_min(F.filter(F.col('arr'), lambda _x: _x.isNotNull()))"
+    },
+    {
+      "name": "array_contains_coalesced_zero_vs_exists_null_or_zero",
+      "code": "F.array_contains(F.transform(F.col('arr'), lambda _x: F.coalesce(_x, F.lit(0))), F.lit(0))"
+    },
+    {
+      "name": "size_array_distinct_idempotent",
+      "code": "F.size(F.array_distinct(F.array_distinct(F.col('arr'))))"
+    },
+    {
+      "name": "size_array_repeat_negative_filter_count",
+      "code": "F.size(F.array_repeat(F.lit(0), F.size(F.filter(F.col('arr'), lambda _x: _x < F.lit(0)))))"
+    },
+    {
+      "name": "size_array_except_by_distinct_is_zero",
+      "code": "F.size(F.array_except(F.col('arr'), F.array_distinct(F.col('arr'))))"
+    },
+    {
+      "name": "size_arrays_zip_self",
+      "code": "F.size(F.arrays_zip(F.col('arr'), F.col('arr')))"
+    },
+    {
+      "name": "size_intersect_distinct_self",
+      "code": "F.size(F.array_intersect(F.col('arr'), F.array_distinct(F.col('arr'))))"
+    },
+    {
+      "name": "size_zero_null_aware_partition_vs_size",
+      "code": "(F.size(F.filter(F.col('arr'), lambda _x: _x == F.lit(0))) + F.size(F.filter(F.col('arr'), lambda _x: _x.isNull() | (_x != F.lit(0)))))"
+    },
+    {
+      "name": "count_zero_filter_vs_aggregate",
+      "code": "F.size(F.filter(F.col('arr'), lambda _x: _x == F.lit(0)))"
+    },
+    {
+      "name": "exists_null_vs_array_except_non_null_filter",
+      "code": "F.coalesce(F.exists(F.col('arr'), lambda _x: _x.isNull()), F.lit(False))"
+    },
+    {
+      "name": "size_array_union_distinct_absorption",
+      "code": "F.size(F.array_union(F.col('arr'), F.array_distinct(F.col('arr'))))"
+    },
+    {
+      "name": "array_min_max_equal_vs_distinct_non_null_at_most_one",
+      "code": "F.coalesce((F.array_min(F.coalesce(F.col('arr'), F.array_repeat(F.lit(0), 0))) == F.array_max(F.coalesce(F.col('arr'), F.array_repeat(F.lit(0), 0)))), F.lit(True))"
+    },
+    {
+      "name": "exists_null_distinct_invariant",
+      "code": "F.coalesce(F.exists(F.col('arr'), lambda _x: _x.isNull()), F.lit(False))"
+    },
+    {
+      "name": "size_intersect_negative_filter_vs_distinct_filter",
+      "code": "F.size(F.array_intersect(F.col('arr'), F.filter(F.col('arr'), lambda _x: _x < F.lit(0))))"
+    },
+    {
+      "name": "exists_negative_null_as_false_vs_aggregate_or",
+      "code": "F.coalesce(F.exists(F.col('arr'), lambda _x: _x < F.lit(0)), F.lit(False))"
+    },
+    {
+      "name": "exists_mirror_equal_zip_with_reverse_swap",
+      "code": "F.coalesce(F.exists(F.zip_with(F.col('arr'), F.reverse(F.col('arr')), lambda _x, _y: _x.eqNullSafe(_y)), lambda _b: _b), F.lit(False))"
+    },
+    {
+      "name": "count_positive_filter_vs_indicator_transform_filter",
+      "code": "F.size(F.filter(F.col('arr'), lambda _x: _x > F.lit(0)))"
+    },
+    {
+      "name": "count_self_zip_null_safe_equality_vs_size",
+      "code": "F.size(F.filter(F.zip_with(F.coalesce(F.col('arr'), F.array().cast('array<int>')), F.coalesce(F.col('arr'), F.array().cast('array<int>')), lambda _x, _y: _x.eqNullSafe(_y)), lambda _b: _b))"
+    },
+    {
+      "name": "exists_null_vs_array_position_is_null_transform",
+      "code": "F.exists(F.col('arr'), lambda _x: _x.isNull())"
+    },
+    {
+      "name": "exists_even_distinct_invariant",
+      "code": "F.exists(F.array_distinct(F.col('arr')), lambda _x: (_x % F.lit(2)) == F.lit(0))"
+    },
+    {
+      "name": "size_intersect_reverse_vs_distinct",
+      "code": "F.size(F.array_intersect(F.col('arr'), F.reverse(F.col('arr'))))"
+    },
+    {
+      "name": "count_mirror_equal_zip_with_reverse_swap",
+      "code": "F.size(F.filter(F.zip_with(F.col('arr'), F.reverse(F.col('arr')), lambda _x, _y: _x.eqNullSafe(_y)), lambda _b: _b))"
+    },
+    {
+      "name": "size_array_union_singleton_commutative",
+      "code": "F.size(F.array_union(F.col('arr'), F.array(F.lit(0))))"
+    },
+    {
+      "name": "forall_even_null_as_true_vs_aggregate_and",
+      "code": "F.coalesce(F.forall(F.col('arr'), lambda _x: ((_x % F.lit(2)) == F.lit(0))), F.lit(True))"
+    },
+    {
+      "name": "count_even_filter_reverse_invariant",
+      "code": "F.size(F.filter(F.col('arr'), lambda _x: (_x % F.lit(2)) == F.lit(0)))"
+    },
+    {
+      "name": "array_max_non_null_filter_invariant",
+      "code": "F.coalesce(F.array_max(F.col('arr')), F.lit(0))"
+    },
+    {
+      "name": "exists_even_null_as_false_vs_array_contains_transform",
+      "code": "F.coalesce(F.exists(F.col('arr'), lambda _x: (_x % F.lit(2)) == F.lit(0)), F.lit(False))"
+    },
+    {
+      "name": "size_array_except_negatives_vs_distinct_non_negative_or_null_filter",
+      "code": "F.size(F.array_except(F.col('arr'), F.filter(F.col('arr'), lambda _x: _x < F.lit(0))))"
+    },
+    {
+      "name": "size_arrays_zip_non_null_filter_vs_size",
+      "code": "F.coalesce(F.size(F.arrays_zip(F.col('arr'), F.filter(F.col('arr'), lambda _x: _x.isNotNull()))), F.lit(-1))"
+    },
+    {
+      "name": "count_self_zip_equality_vs_non_null_filter",
+      "code": "F.size(F.filter(F.zip_with(F.col('arr'), F.col('arr'), lambda _x, _y: _x == _y), lambda _b: _b))"
+    },
+    {
+      "name": "array_position_zero_flatten_singleton_transform",
+      "code": "F.array_position(F.flatten(F.transform(F.col('arr'), lambda _x: F.array(_x))), 0)"
+    },
+    {
+      "name": "size_zip_with_empty_right_vs_size",
+      "code": "F.size(F.zip_with(F.col('arr'), F.array().cast('array<int>'), lambda _x, _y: _x))"
+    },
+    {
+      "name": "size_zip_with_non_null_filter_right_vs_size",
+      "code": "F.size(F.zip_with(F.col('arr'), F.filter(F.col('arr'), lambda _x: _x.isNotNull()), lambda _x, _y: _x))"
+    },
+    {
+      "name": "array_max_sort_invariant",
+      "code": "F.array_max(F.array_sort(F.col('arr')))"
+    },
+    {
+      "name": "count_nulls_via_negative_comparison_transform_vs_filter",
+      "code": "F.size(F.filter(F.transform(F.col('arr'), lambda _x: _x < F.lit(0)), lambda _b: _b.isNull()))"
+    },
+    {
+      "name": "exists_zero_or_one_vs_array_intersect_size",
+      "code": "F.coalesce(F.exists(F.col('arr'), lambda _x: F.coalesce((_x == F.lit(0)) | (_x == F.lit(1)), F.lit(False))), F.lit(False))"
+    },
+    {
+      "name": "size_negative_filter_except_original_is_zero",
+      "code": "F.size(F.array_except(F.filter(F.col('arr'), lambda _x: _x < F.lit(0)), F.col('arr')))"
+    },
+    {
+      "name": "size_zip_with_array_repeat_same_length",
+      "code": "F.size(F.zip_with(F.col('arr'), F.array_repeat(F.lit(0), F.size(F.col('arr'))), lambda _x, _y: _x))"
+    },
+    {
+      "name": "array_position_zero_vs_predicate_transform_position",
+      "code": "F.array_position(F.transform(F.col('arr'), lambda _x: _x == F.lit(0)), True)"
+    },
+    {
+      "name": "exists_null_vs_array_contains_is_null_transform",
+      "code": "F.coalesce(F.exists(F.col('arr'), lambda _x: _x.isNull()), F.lit(False))"
+    },
+    {
+      "name": "count_negative_zip_with_repeat_identity",
+      "code": "F.size(F.filter(F.zip_with(F.col('arr'), F.array_repeat(F.lit(0), F.size(F.col('arr'))), lambda _x, _dummy: _x), lambda _x: _x < F.lit(0)))"
+    },
+    {
+      "name": "count_null_or_negative_filter_vs_aggregate",
+      "code": "F.size(F.filter(F.coalesce(F.col('arr'), F.array().cast('array<int>')), lambda _x: _x.isNull() | (_x < F.lit(0))))"
+    },
+    {
+      "name": "count_even_filter_vs_aggregate",
+      "code": "F.size(F.filter(F.col('arr'), lambda _x: F.coalesce((_x % F.lit(2)) == F.lit(0), F.lit(False))))"
+    },
+    {
+      "name": "count_odd_filter_vs_aggregate",
+      "code": "F.size(F.filter(F.col('arr'), lambda _x: ((_x % F.lit(2)) != F.lit(0))))"
+    },
+    {
+      "name": "exists_negative_flatten_double_repeat_invariant",
+      "code": "F.exists(F.flatten(F.transform(F.col('arr'), lambda _x: F.array_repeat(_x, 2))), lambda _y: _y < F.lit(0))"
+    },
+    {
+      "name": "forall_non_positive_nulls_allowed_vs_array_max",
+      "code": "F.forall(F.col('arr'), lambda _x: _x.isNull() | (_x <= F.lit(0)))"
+    },
+    {
+      "name": "count_non_negative_filter_vs_aggregate",
+      "code": "F.size(F.filter(F.col('arr'), lambda _x: _x >= F.lit(0)))"
+    },
+    {
+      "name": "forall_even_reverse_invariant",
+      "code": "F.coalesce(F.forall(F.col('arr'), lambda _x: ((_x % F.lit(2)) == F.lit(0))), F.lit(False))"
+    },
+    {
+      "name": "count_positive_filter_vs_aggregate",
+      "code": "F.size(F.filter(F.col('arr'), lambda _x: _x > F.lit(0)))"
+    },
+    {
+      "name": "size_flatten_pair_transform_vs_double_flatten",
+      "code": "F.size(F.flatten(F.transform(F.col('arr'), lambda _x: F.array(_x, _x))))"
+    },
+    {
+      "name": "forall_non_zero_nulls_allowed_vs_no_coalesced_zero",
+      "code": "F.forall(F.coalesce(F.col('arr'), F.array().cast('array<int>')), lambda _x: _x.isNull() | (_x != F.lit(0)))"
+    },
+    {
+      "name": "array_position_zero_sorted_vs_negative_count",
+      "code": "F.coalesce(F.array_position(F.array_sort(F.col('arr')), 0), F.lit(0))"
+    }
+  ]
+}

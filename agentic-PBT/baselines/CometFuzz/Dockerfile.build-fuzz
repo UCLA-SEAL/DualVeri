@@ -1,0 +1,49 @@
+# Build the Spark 3.5 / Scala 2.12 CometFuzz JARs.
+
+FROM ubuntu:20.04 AS builder
+
+ARG TARGETARCH
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        openjdk-17-jdk-headless \
+        curl ca-certificates git pkg-config \
+        libssl-dev unzip software-properties-common \
+    && add-apt-repository -y ppa:ubuntu-toolchain-r/test \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends gcc-11 g++-11 make \
+    && update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 110 \
+    && update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 110 \
+    && update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-11 110 \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+ARG PROTOC_VERSION=25.6
+RUN ARCH=$(uname -m) && \
+    if [ "$ARCH" = "aarch64" ]; then PROTOC_ARCH="linux-aarch_64"; \
+    else PROTOC_ARCH="linux-x86_64"; fi && \
+    curl -sLO "https://github.com/protocolbuffers/protobuf/releases/download/v${PROTOC_VERSION}/protoc-${PROTOC_VERSION}-${PROTOC_ARCH}.zip" && \
+    unzip -o "protoc-${PROTOC_VERSION}-${PROTOC_ARCH}.zip" -d /usr/local bin/protoc && \
+    rm "protoc-${PROTOC_VERSION}-${PROTOC_ARCH}.zip"
+
+RUN ln -s /usr/lib/jvm/java-17-openjdk-${TARGETARCH} /usr/lib/jvm/java-17-openjdk
+ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk
+ENV LD_LIBRARY_PATH=${JAVA_HOME}/lib/server
+
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+ENV PATH="/root/.cargo/bin:${PATH}"
+
+WORKDIR /build
+COPY . .
+
+# Step 1: build comet-spark with Rust native libs (needed as compile dep for fuzz module)
+# ulimit -n: Rust parallel builds open many files; Docker default (1024) is too low.
+RUN ulimit -n 65536 && make release-nogit
+
+# Step 2: build comet-fuzz uber-JAR (pure Scala, bundles all non-Spark deps)
+RUN ./mvnw -f fuzz-testing/pom.xml package -DskipTests -Pscala-2.12,spark-3.5
+
+RUN mkdir -p /output
+CMD ["sh", "-c", \
+    "cp spark/target/comet-spark-spark3.5_2.12-*-SNAPSHOT.jar /output/comet-spark.jar && \
+     cp fuzz-testing/target/comet-fuzz-spark3.5_2.12-*-SNAPSHOT-jar-with-dependencies.jar /output/comet-fuzz.jar && \
+     echo 'Done.' && ls -lh /output/"]

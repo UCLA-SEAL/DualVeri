@@ -1,0 +1,1018 @@
+{
+  "version": 1,
+  "kind": "hoe_scope_verdicts",
+  "source": "agentic-PBT/PS1/generated rounds 001-100",
+  "framework": "LeanDBProof HOE rewrite (Expr); typechecked AND semantically verified (runExpr lhs=rhs battery + pinned Spark values, 367 decide goals) in ScopeCheck.lean via `lake env lean`",
+  "count": 100,
+  "counts": {
+    "in_scope": 37,
+    "out_of_scope": 63
+  },
+  "by_category": {
+    "in_scope": 37,
+    "no_primitive": 58,
+    "element_lambda": 5
+  },
+  "verdicts": [
+    {
+      "name": "size_reverse",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.compose (Expr.byName \"arr\") (Expr.compose Expr.reverse Expr.size) ; rhs := Expr.compose (Expr.byName \"arr\") Expr.size",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "count_non_null_filter_vs_aggregate",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "aggregate",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_union_self_vs_distinct_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_union",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_array_sort",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_sort",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_intersect_self_vs_distinct_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_intersect",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_distinct_sort_size_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_sort",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_contains_zero_vs_array_position",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.coalesce (Expr.arrayContains (Expr.byName \"arr\") (Expr.lit (some 0))) (Expr.lit false) ; rhs := Expr.coalesce (Expr.ne (Expr.arrayPosition (Expr.byName \"arr\") (Expr.lit (some 0))) (Expr.lit (none : Option Nat))) (Expr.lit false)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_zip_with_self",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "zip_with",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_except_self_is_empty_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.compose (Expr.arrayExcept (Expr.byName \"arr\") (Expr.byName \"arr\")) Expr.size ; rhs := Expr.lit 0",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_min_distinct_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_min",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_array_remove_zero_vs_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_remove",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_filter_reverse_negative",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.compose (Expr.filter (Expr.compose (Expr.byName \"arr\") Expr.reverse) isNegP) Expr.size ; rhs := Expr.compose (Expr.filter (Expr.byName \"arr\") isNegP) Expr.size",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_contains_zero_distinct_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.coalesce (Expr.arrayContains (Expr.compose (Expr.byName \"arr\") Expr.arrayDistinct) (Expr.lit (some 0))) (Expr.lit false) ; rhs := Expr.coalesce (Expr.arrayContains (Expr.byName \"arr\") (Expr.lit (some 0))) (Expr.lit false)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_max_reverse_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_max",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_array_distinct_reverse_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.compose (Expr.byName \"arr\") (Expr.compose Expr.reverse (Expr.compose Expr.arrayDistinct Expr.size)) ; rhs := Expr.compose (Expr.byName \"arr\") (Expr.compose Expr.arrayDistinct Expr.size)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_arrays_zip_reverse",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "arrays_zip",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "exists_negative_array_sort_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_sort",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "forall_non_negative_reverse_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.coalesce (Expr.forall (Expr.compose (Expr.byName \"arr\") Expr.reverse) (Expr.ge Expr.id (Expr.lit (some 0)))) (Expr.lit false) ; rhs := Expr.coalesce (Expr.forall (Expr.byName \"arr\") (Expr.ge Expr.id (Expr.lit (some 0)))) (Expr.lit false)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "exists_negative_reverse_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.exists (Expr.byName \"arr\") isNegP ; rhs := Expr.exists (Expr.compose (Expr.byName \"arr\") Expr.reverse) isNegP",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "count_negative_conditional_aggregate_vs_filter_aggregate",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "aggregate",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_flatten_singleton_repeat_transform",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.compose (Expr.arrayCompact (Expr.transform (Expr.byName \"arr\") (Expr.arrayRepeat Expr.id (Expr.lit 1)))) (Expr.compose Expr.flatten Expr.size) ; rhs := Expr.compose (Expr.byName \"arr\") Expr.size",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_sign_partition_vs_non_null_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.add (Expr.compose (Expr.filter (Expr.byName \"arr\") isNegP) Expr.size) (Expr.compose (Expr.filter (Expr.byName \"arr\") nonNegP) Expr.size) ; rhs := Expr.compose (Expr.filter (Expr.byName \"arr\") Expr.isNotNull) Expr.size",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "count_null_filter_vs_size_minus_non_null_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.compose (Expr.filter (Expr.byName \"arr\") Expr.isNull) Expr.size ; rhs := Expr.sub (Expr.compose (Expr.byName \"arr\") Expr.size) (Expr.compose (Expr.filter (Expr.byName \"arr\") Expr.isNotNull) Expr.size)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "forall_non_negative_distinct_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.coalesce (Expr.forall (Expr.byName \"arr\") nullOrNonNegP) (Expr.lit true) ; rhs := Expr.coalesce (Expr.forall (Expr.compose (Expr.byName \"arr\") Expr.arrayDistinct) nullOrNonNegP) (Expr.lit true)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_distinct_negative_filter_commute",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.compose (Expr.filter (Expr.compose (Expr.byName \"arr\") Expr.arrayDistinct) isNegP) Expr.size ; rhs := Expr.compose (Expr.compose (Expr.filter (Expr.byName \"arr\") isNegP) Expr.arrayDistinct) Expr.size",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "exists_negative_non_null_filter_pushdown",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.coalesce (Expr.exists (Expr.filter (Expr.byName \"arr\") Expr.isNotNull) (Expr.lt Expr.id (Expr.lit (some 0)))) (Expr.lit false) ; rhs := Expr.coalesce (Expr.exists (Expr.byName \"arr\") isNegP) (Expr.lit false)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "count_null_filter_vs_aggregate",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "aggregate",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_min_sort_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_min/array_sort",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_max_distinct_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_max",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "exists_positive_vs_array_max_positive",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_max",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_contains_zero_reverse_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.coalesce (Expr.arrayContains (Expr.compose (Expr.byName \"arr\") Expr.reverse) (Expr.lit (some 0))) (Expr.lit false) ; rhs := Expr.coalesce (Expr.arrayContains (Expr.byName \"arr\") (Expr.lit (some 0))) (Expr.lit false)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_contains_zero_sort_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_sort",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "forall_non_negative_vs_array_min",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_min",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_except_empty_vs_distinct_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.compose (Expr.arrayExcept (Expr.byName \"arr\") (Expr.arrayRepeat (Expr.lit (0 : Int)) (Expr.lit 0))) Expr.size ; rhs := Expr.compose (Expr.byName \"arr\") (Expr.compose Expr.arrayDistinct Expr.size)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_array_union_empty_vs_distinct",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_union",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_min_reverse_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_min",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_filter_sort_negative",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_sort",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_position_zero_double_reverse",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.arrayPosition (Expr.compose (Expr.byName \"arr\") (Expr.compose Expr.reverse Expr.reverse)) (Expr.lit (some 0)) ; rhs := Expr.arrayPosition (Expr.byName \"arr\") (Expr.lit (some 0))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_intersect_with_union_self_vs_distinct",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_intersect/array_union",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "exists_zero_vs_singleton_intersect_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_intersect",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_parity_partition_vs_non_null_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "element_lambda",
+      "reason": "lambda (_x % 2) == 0 — element modulo needs the element as an Int value; no Mod (Option Int) instance and no Option-unwrap primitive (verified: `example : Mod (Option Int) := inferInstance` fails)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "forall_non_negative_nulls_as_true_vs_non_null_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.forall (Expr.byName \"arr\") nullOrNonNegP ; rhs := Expr.forall (Expr.filter (Expr.byName \"arr\") Expr.isNotNull) (Expr.ge Expr.id (Expr.lit (some 0)))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_vs_aggregate_count_all",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "aggregate",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_zip_with_reverse",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "zip_with",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_position_after_remove_zero_is_zero",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_remove",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "exists_negative_distinct_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.exists (Expr.byName \"arr\") isNegP ; rhs := Expr.exists (Expr.compose (Expr.byName \"arr\") Expr.arrayDistinct) isNegP",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "exists_negative_vs_array_min_negative",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_min",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "null_count_filter_sort_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_sort",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_min_non_null_filter_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_min",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_contains_coalesced_zero_vs_exists_null_or_zero",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.arrayContains (Expr.transform (Expr.byName \"arr\") (Expr.when Expr.isNull (Expr.lit (some 0)) Expr.id)) (Expr.lit (some (some 0))) ; rhs := Expr.exists (Expr.byName \"arr\") (Expr.or Expr.isNull (Expr.eq Expr.id (Expr.lit (some 0))))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_array_distinct_idempotent",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.compose (Expr.byName \"arr\") (Expr.compose Expr.arrayDistinct (Expr.compose Expr.arrayDistinct Expr.size)) ; rhs := Expr.compose (Expr.byName \"arr\") (Expr.compose Expr.arrayDistinct Expr.size)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_array_repeat_negative_filter_count",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.compose (Expr.arrayRepeat (Expr.lit (0 : Int)) (Expr.compose (Expr.compose (Expr.filter (Expr.byName \"arr\") isNegP) Expr.size) Expr.cast)) Expr.size ; rhs := Expr.compose (Expr.filter (Expr.byName \"arr\") isNegP) Expr.size",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_array_except_by_distinct_is_zero",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.compose (Expr.arrayExcept (Expr.byName \"arr\") (Expr.compose (Expr.byName \"arr\") Expr.arrayDistinct)) Expr.size ; rhs := Expr.lit 0",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_arrays_zip_self",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "arrays_zip",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_intersect_distinct_self",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_intersect",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_zero_null_aware_partition_vs_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.add (Expr.compose (Expr.filter (Expr.byName \"arr\") (Expr.eq Expr.id (Expr.lit (some 0)))) Expr.size) (Expr.compose (Expr.filter (Expr.byName \"arr\") (Expr.or Expr.isNull (Expr.ne Expr.id (Expr.lit (some 0))))) Expr.size) ; rhs := Expr.compose (Expr.byName \"arr\") Expr.size",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "count_zero_filter_vs_aggregate",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "aggregate",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "exists_null_vs_array_except_non_null_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.coalesce (Expr.exists (Expr.byName \"arr\") Expr.isNull) (Expr.lit false) ; rhs := Expr.coalesce (Expr.gt (Expr.compose (Expr.arrayExcept (Expr.byName \"arr\") (Expr.filter (Expr.byName \"arr\") Expr.isNotNull)) Expr.size) (Expr.lit 0)) (Expr.lit false)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_array_union_distinct_absorption",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_union",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_min_max_equal_vs_distinct_non_null_at_most_one",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_max/array_min",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "exists_null_distinct_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.coalesce (Expr.exists (Expr.byName \"arr\") Expr.isNull) (Expr.lit false) ; rhs := Expr.coalesce (Expr.exists (Expr.compose (Expr.byName \"arr\") Expr.arrayDistinct) Expr.isNull) (Expr.lit false)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_intersect_negative_filter_vs_distinct_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_intersect",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "exists_negative_null_as_false_vs_aggregate_or",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "aggregate",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "exists_mirror_equal_zip_with_reverse_swap",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "zip_with",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "count_positive_filter_vs_indicator_transform_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.compose (Expr.filter (Expr.byName \"arr\") isPosP) Expr.size ; rhs := Expr.compose (Expr.filter (Expr.transform (Expr.byName \"arr\") (Expr.when isPosP (Expr.lit (1 : Int)) (Expr.lit 0))) (Expr.eq Expr.id (Expr.lit (some 1)))) Expr.size",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "count_self_zip_null_safe_equality_vs_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "zip_with",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "exists_null_vs_array_position_is_null_transform",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.exists (Expr.byName \"arr\") Expr.isNull ; rhs := Expr.ne (Expr.arrayPosition (Expr.transform (Expr.byName \"arr\") Expr.isNull) (Expr.lit (some true))) (Expr.lit (none : Option Nat))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "exists_even_distinct_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "element_lambda",
+      "reason": "lambda (_x % 2) == 0 — no Mod (Option Int) and no Option-unwrap",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_intersect_reverse_vs_distinct",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_intersect",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "count_mirror_equal_zip_with_reverse_swap",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "zip_with",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_array_union_singleton_commutative",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_union",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "forall_even_null_as_true_vs_aggregate_and",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "aggregate",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "count_even_filter_reverse_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "element_lambda",
+      "reason": "lambda (_x % 2) == 0 — no Mod (Option Int) and no Option-unwrap",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_max_non_null_filter_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_max",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "exists_even_null_as_false_vs_array_contains_transform",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "element_lambda",
+      "reason": "lambda (_x % 2) == 0 — no Mod (Option Int) and no Option-unwrap",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_array_except_negatives_vs_distinct_non_negative_or_null_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.compose (Expr.arrayExcept (Expr.byName \"arr\") (Expr.filter (Expr.byName \"arr\") isNegP)) Expr.size ; rhs := Expr.compose (Expr.compose (Expr.filter (Expr.byName \"arr\") nullOrNonNegP) Expr.arrayDistinct) Expr.size",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_arrays_zip_non_null_filter_vs_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "arrays_zip",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "count_self_zip_equality_vs_non_null_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "zip_with",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_position_zero_flatten_singleton_transform",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.arrayPosition (Expr.compose (Expr.arrayCompact (Expr.transform (Expr.byName \"arr\") (Expr.consArr Expr.id Expr.nilArr))) Expr.flatten) (Expr.lit (some (some 0))) ; rhs := Expr.arrayPosition (Expr.byName \"arr\") (Expr.lit (some 0))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_zip_with_empty_right_vs_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "zip_with",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_zip_with_non_null_filter_right_vs_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "zip_with",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_max_sort_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_max/array_sort",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "count_nulls_via_negative_comparison_transform_vs_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.compose (Expr.filter (Expr.transform (Expr.byName \"arr\") (Expr.when Expr.isNull (Expr.lit (none : Option Bool)) (Expr.when (Expr.lt Expr.id (Expr.lit (some 0))) (Expr.lit (some true)) (Expr.lit (some false))))) (Expr.eq Expr.id (Expr.lit (some (none : Option Bool))))) Expr.size ; rhs := Expr.compose (Expr.filter (Expr.byName \"arr\") Expr.isNull) Expr.size",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "exists_zero_or_one_vs_array_intersect_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_intersect",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_negative_filter_except_original_is_zero",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.compose (Expr.arrayExcept (Expr.filter (Expr.byName \"arr\") isNegP) (Expr.byName \"arr\")) Expr.size ; rhs := Expr.lit 0",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_zip_with_array_repeat_same_length",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "zip_with",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_position_zero_vs_predicate_transform_position",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.arrayPosition (Expr.transform (Expr.byName \"arr\") (Expr.eq Expr.id (Expr.lit (some 0)))) (Expr.lit (some true)) ; rhs := Expr.arrayPosition (Expr.byName \"arr\") (Expr.lit (some 0))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "exists_null_vs_array_contains_is_null_transform",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.coalesce (Expr.exists (Expr.byName \"arr\") Expr.isNull) (Expr.lit false) ; rhs := Expr.coalesce (Expr.arrayContains (Expr.transform (Expr.byName \"arr\") Expr.isNull) (Expr.lit (some true))) (Expr.lit false)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "count_negative_zip_with_repeat_identity",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "zip_with",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "count_null_or_negative_filter_vs_aggregate",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "aggregate",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "count_even_filter_vs_aggregate",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "aggregate",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "count_odd_filter_vs_aggregate",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "aggregate",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "exists_negative_flatten_double_repeat_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.exists (Expr.compose (Expr.arrayCompact (Expr.transform (Expr.byName \"arr\") (Expr.arrayRepeat Expr.id (Expr.lit 2)))) Expr.flatten) (Expr.and (Expr.ne Expr.id (Expr.lit (some (none : Option Int)))) (Expr.lt Expr.id (Expr.lit (some (some 0))))) ; rhs := Expr.exists (Expr.byName \"arr\") isNegP",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "forall_non_positive_nulls_allowed_vs_array_max",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_max",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "count_non_negative_filter_vs_aggregate",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "aggregate",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "forall_even_reverse_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "element_lambda",
+      "reason": "lambda (_x % 2) == 0 — no Mod (Option Int) and no Option-unwrap",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "count_positive_filter_vs_aggregate",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "aggregate",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "size_flatten_pair_transform_vs_double_flatten",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.compose (Expr.arrayCompact (Expr.transform (Expr.byName \"arr\") (Expr.consArr Expr.id (Expr.consArr Expr.id Expr.nilArr)))) (Expr.compose Expr.flatten Expr.size) ; rhs := Expr.compose (Expr.concatArray (Expr.byName \"arr\") (Expr.byName \"arr\")) Expr.size",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "forall_non_zero_nulls_allowed_vs_no_coalesced_zero",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "lhs := Expr.forall (Expr.coalesce (Expr.byName \"arr\") Expr.nilArr) (Expr.or Expr.isNull (Expr.ne Expr.id (Expr.lit (some 0)))) ; rhs := Expr.compose (Expr.arrayContains (Expr.transform (Expr.coalesce (Expr.byName \"arr\") Expr.nilArr) (Expr.when Expr.isNull (Expr.lit (some 1)) Expr.id)) (Expr.lit (some (some 0)))) Expr.not",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "array_position_zero_sorted_vs_negative_count",
+      "col_types": [
+        "array<int>"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "array_sort",
+      "decided_by": "claude+lean"
+    }
+  ]
+}

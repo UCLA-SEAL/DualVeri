@@ -1,0 +1,1081 @@
+{
+  "version": 1,
+  "kind": "udf_scope_verdicts",
+  "source": "agentic-PBT/PS2/generated rounds 001-101 (092 dropped, 101 added)",
+  "framework": "LeanDBProof UDF-lifting (Expr); verified in ScopeCheck.lean via `lake env lean`",
+  "count": 100,
+  "counts": {
+    "in_scope": 68,
+    "out_of_scope": 32
+  },
+  "by_category": {
+    "in_scope": 68,
+    "regex": 6,
+    "ieee_float": 12,
+    "no_primitive": 5,
+    "json_csv_map": 6,
+    "crypto": 2,
+    "model_gap": 1
+  },
+  "verdicts": [
+    {
+      "name": "date_day_of_week_iso_remap",
+      "col_types": [
+        "date"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") Expr.dayOfWeek",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_translate_ascii_vowels_delete",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.translate (Expr.byName \"a\") (Expr.lit \"aeiouy\") (Expr.lit \"4310\")",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "date_last_day_of_month_leap_table",
+      "col_types": [
+        "date"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") Expr.lastDay",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_low_byte_bit_count",
+      "col_types": [
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.mod (Expr.byName \"a\") (Expr.lit 256)) Expr.bitCount",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_long_bin_twos_complement",
+      "col_types": [
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") Expr.bin",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_utf8_hex_upper",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") Expr.hex",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_ascii_digits_only_regex_full_match",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": false,
+      "category": "regex",
+      "reason": "rlike",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "date_iso8601_string_by_date_format",
+      "col_types": [
+        "date"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") (Expr.dateFormat \"yyyy-MM-dd\")",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_levenshtein_edit_distance",
+      "col_types": [
+        "string",
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.levenshtein (Expr.byName \"a\") (Expr.byName \"b\")",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "date_next_monday_by_ordinal",
+      "col_types": [
+        "date"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") (Expr.nextDay \"Mon\")",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "double_is_na_n_by_self_inequality",
+      "col_types": [
+        "double"
+      ],
+      "in_scope": false,
+      "category": "ieee_float",
+      "reason": "isnan — no IEEE-754 model",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_width_bucket0_to100_by_tens",
+      "col_types": [
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.widthBucket (Expr.compose (Expr.byName \"a\") (Expr.cast : Expr Int Rat)) (Expr.lit 0) (Expr.lit 100) (Expr.lit 10)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "date_iso_week_of_year_by_isocalendar",
+      "col_types": [
+        "date"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") Expr.weekOfYear",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_factorial_spark_null_range",
+      "col_types": [
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") Expr.factorial",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_find_in_set_comma_index",
+      "col_types": [
+        "string",
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.findInSet (Expr.byName \"a\") (Expr.byName \"b\")",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_overlay_fixed_slice",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.overlay (Expr.byName \"a\") (Expr.lit \"XY\") (Expr.lit 2) (Expr.lit 3)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "date_quarter_by_month_arithmetic",
+      "col_types": [
+        "date"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") Expr.quarter",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "date_days_between_by_date_subtraction",
+      "col_types": [
+        "date",
+        "date"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.dateDiff (Expr.byName \"b\") (Expr.byName \"a\")",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_greatest_null_skipping",
+      "col_types": [
+        "int",
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.greatest (Expr.byName \"a\") (Expr.byName \"b\")",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_first_utf8_byte_by_ascii",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") Expr.ascii",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "date_trunc_year_by_replace",
+      "col_types": [
+        "date"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") (Expr.trunc \"YEAR\")",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_null_safe_equality",
+      "col_types": [
+        "int",
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.when (Expr.and (isNul \"a\") (isNul \"b\")) (Expr.lit true) (Expr.when (Expr.or (isNul \"a\") (isNul \"b\")) (Expr.lit false) (Expr.eq (Expr.byName \"a\") (Expr.byName \"b\")))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "date_unix_epoch_day_by_ordinal",
+      "col_types": [
+        "date"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") Expr.unixDate",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_like_any_char_gap_ato_b",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.like (Expr.byName \"a\") (Expr.lit \"%a_b%\") '\\\\'",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_signed_zero_pad_width8_format",
+      "col_types": [
+        "int"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "format_string (printf format)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_concat_ws_dash_null_skipping",
+      "col_types": [
+        "string",
+        "string",
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.concatWs \"-\" (Expr.byName \"a\") (Expr.concatWs \"-\" (Expr.byName \"b\") (Expr.byName \"c\"))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_l_pad_zero_width7_truncate",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.lpad (Expr.byName \"a\") (Expr.lit 7) (Expr.lit \"0\")",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_pmod100000_bankers_round_tens",
+      "col_types": [
+        "int"
+      ],
+      "in_scope": false,
+      "category": "ieee_float",
+      "reason": "bround — rounding over double",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "date_day_of_year_by_timetuple",
+      "col_types": [
+        "date"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") Expr.dayOfYear",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_utf8_octet_length",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") Expr.octetLength",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_replace_overlapping_a_a_by_b",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.replace (Expr.byName \"a\") (Expr.lit \"aa\") (Expr.lit \"b\")",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_semicolon_field_count_by_split_size",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.split (Expr.byName \"a\") (Expr.lit \";\")) Expr.size",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_finite_map_lookup_by_element_at",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": false,
+      "category": "json_csv_map",
+      "reason": "create_map",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_pmod_million_floor_log2_by_bit_length",
+      "col_types": [
+        "int"
+      ],
+      "in_scope": false,
+      "category": "ieee_float",
+      "reason": "floor(log2) — float log",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "date_month_start_months_between",
+      "col_types": [
+        "date",
+        "date"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.monthsBetween (Expr.byName \"b\") (Expr.byName \"a\")",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_low5_bits_modulo32_by_bit_mask",
+      "col_types": [
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.bitwiseAnd (Expr.byName \"a\") (Expr.lit 31)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_distinct_count3_by_array_distinct",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose arr3i (Expr.compose Expr.arrayDistinct Expr.size)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_utf8_crc32_checksum",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": false,
+      "category": "crypto",
+      "reason": "crc32",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_null_select_string_by_nvl2",
+      "col_types": [
+        "int",
+        "string",
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.when (Expr.compose (Expr.consRow \"x\" (Expr.byName \"x\") Expr.nilRow) (Expr.compose Expr.fst Expr.isNotNull)) (Expr.byName \"y\") (Expr.byName \"z\")",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_url_encode_utf8_form",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") Expr.urlEncode",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "bool_implication_case_when",
+      "col_types": [
+        "bool",
+        "bool"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.when (Expr.byName \"a\") (Expr.byName \"b\") (Expr.lit true)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_signum_by_three_way_comparison",
+      "col_types": [
+        "int"
+      ],
+      "in_scope": false,
+      "category": "ieee_float",
+      "reason": "signum -> double",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_bounded_try_divide_null_on_zero",
+      "col_types": [
+        "int",
+        "int"
+      ],
+      "in_scope": false,
+      "category": "ieee_float",
+      "reason": "try_divide -> double",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "double_nanvl_null_on_replacement_na_n",
+      "col_types": [
+        "double",
+        "double"
+      ],
+      "in_scope": false,
+      "category": "ieee_float",
+      "reason": "nanvl — NaN handling",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_median3_by_array_sort_comparison_network",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.greatest (Expr.least (Expr.byName \"a\") (Expr.byName \"b\")) (Expr.least (Expr.greatest (Expr.byName \"a\") (Expr.byName \"b\")) (Expr.byName \"c\"))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_array_join_pipe_null_replacement",
+      "col_types": [
+        "string",
+        "string",
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.arrayJoin arr3s \"|\" (some \"<NULL>\")",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_elt_one_based_choice3",
+      "col_types": [
+        "int",
+        "string",
+        "string",
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.when (Expr.eq (Expr.byName \"a\") (Expr.lit 1)) (Expr.byName \"b\") (Expr.when (Expr.eq (Expr.byName \"a\") (Expr.lit 2)) (Expr.byName \"c\") (Expr.when (Expr.eq (Expr.byName \"a\") (Expr.lit 3)) (Expr.byName \"d\") Expr.null))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_first_seven_position3_by_array_position",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.arrayPosition arr3i (Expr.lit (some 7))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_array_overlap2_null_aware",
+      "col_types": [
+        "int",
+        "int",
+        "int",
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.arraysOverlap (Expr.consArr (Expr.byName \"a\") (Expr.consArr (Expr.byName \"b\") Expr.nilArr)) (Expr.consArr (Expr.byName \"c\") (Expr.consArr (Expr.byName \"d\") Expr.nilArr))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_locate_a_a_from_third_position",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.locate (Expr.lit \"aa\") (Expr.byName \"a\") (Expr.lit 3)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_collapse_ascii_space_runs_by_regexp_replace",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": false,
+      "category": "regex",
+      "reason": "regexp_replace",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_positive_count3_by_array_filter",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.add (Expr.add (Expr.when (Expr.gt (Expr.byName \"a\") (Expr.lit 0)) (Expr.lit 1) (Expr.lit 0)) (Expr.when (Expr.gt (Expr.byName \"b\") (Expr.lit 0)) (Expr.lit 1) (Expr.lit 0))) (Expr.when (Expr.gt (Expr.byName \"c\") (Expr.lit 0)) (Expr.lit 1) (Expr.lit 0))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_repeat_pmod6_by_python_multiply",
+      "col_types": [
+        "string",
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.repeat (Expr.byName \"a\") (Expr.mod (Expr.byName \"b\") (Expr.lit 6))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_pmod65536_hex_by_conv",
+      "col_types": [
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.conv (Expr.compose (Expr.mod (Expr.byName \"a\") (Expr.lit 65536)) (Expr.cast : Expr Int String)) 10 16) Expr.lower",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_bool_struct_json_null_fields",
+      "col_types": [
+        "int",
+        "bool"
+      ],
+      "in_scope": false,
+      "category": "json_csv_map",
+      "reason": "to_json",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_ascii_class_mask_by_mask",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": false,
+      "category": "regex",
+      "reason": "regexp_replace/mask",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_soundex_ascii_letters",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "soundex",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_at_least_two_non_nulls3",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.ge (Expr.add (Expr.add (Expr.when (isNotNul \"a\") (Expr.lit 1) (Expr.lit 0)) (Expr.when (isNotNul \"b\") (Expr.lit 1) (Expr.lit 0))) (Expr.when (isNotNul \"c\") (Expr.lit 1) (Expr.lit 0))) (Expr.lit 2)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_thousands_grouped_format_number",
+      "col_types": [
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.formatNumber (Expr.compose (Expr.byName \"a\") (Expr.cast : Expr Int Rat)) (Expr.lit 0)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "date_add_seventeen_days_by_ordinal_bounded",
+      "col_types": [
+        "date"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.dateAdd (Expr.byName \"a\") (Expr.lit 17)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_array_min3_null_skipping",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.least (Expr.byName \"a\") (Expr.least (Expr.byName \"b\") (Expr.byName \"c\"))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_modular_ymd_make_date",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.makeDate (Expr.byName \"a\") (Expr.byName \"b\") (Expr.byName \"c\")",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_second_non_null3_by_array_compact",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.arrayCompact arr3i",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_sql_quote_backslash_apostrophe",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") Expr.quote",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "date_month_name_english_by_month_table",
+      "col_types": [
+        "date"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") Expr.monthName",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_any_even3_null_aware_exists",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.or (Expr.eq (Expr.mod (Expr.byName \"a\") (Expr.lit 2)) (Expr.lit 0)) (Expr.or (Expr.eq (Expr.mod (Expr.byName \"b\") (Expr.lit 2)) (Expr.lit 0)) (Expr.eq (Expr.mod (Expr.byName \"c\") (Expr.lit 2)) (Expr.lit 0)))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_null_if_equal_sql_three_valued",
+      "col_types": [
+        "int",
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.when (Expr.eq (Expr.byName \"a\") (Expr.byName \"b\")) Expr.null (Expr.byName \"a\")",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_pmod_million_integer_sqrt_by_sqrt_floor",
+      "col_types": [
+        "int"
+      ],
+      "in_scope": false,
+      "category": "ieee_float",
+      "reason": "floor(sqrt) over double",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_utf8_base64",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") (Expr.compose (Expr.cast : Expr String ByteArray) Expr.base64)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_printable_ascii_chr_by_pmod",
+      "col_types": [
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.add (Expr.mod (Expr.byName \"a\") (Expr.lit 95)) (Expr.lit 32)) Expr.chr",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_pmod100_hypot_disk_predicate",
+      "col_types": [
+        "int",
+        "int"
+      ],
+      "in_scope": false,
+      "category": "ieee_float",
+      "reason": "hypot",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_pmod360_right_angle_by_cos_radians",
+      "col_types": [
+        "int"
+      ],
+      "in_scope": false,
+      "category": "ieee_float",
+      "reason": "cos/radians — transcendental",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_sha256_utf8_hex_by_sha2",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": false,
+      "category": "crypto",
+      "reason": "sha2",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_array_except2_cardinality",
+      "col_types": [
+        "int",
+        "int",
+        "int",
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.arrayExcept (Expr.consArr (Expr.byName \"a\") (Expr.consArr (Expr.byName \"b\") Expr.nilArr)) (Expr.consArr (Expr.byName \"c\") (Expr.consArr (Expr.byName \"d\") Expr.nilArr))) Expr.size",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_literal_aba_regexp_count",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": false,
+      "category": "regex",
+      "reason": "regexp_count",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_any_zero3_by_array_contains",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.or (Expr.eq (Expr.byName \"a\") (Expr.lit 0)) (Expr.or (Expr.eq (Expr.byName \"b\") (Expr.lit 0)) (Expr.eq (Expr.byName \"c\") (Expr.lit 0)))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_sanitized_ascii_init_cap",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": false,
+      "category": "regex",
+      "reason": "regexp_replace",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_first_ascii_digit_run_by_regexp_extract",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": false,
+      "category": "regex",
+      "reason": "regexp_extract",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "date_add_twelve_months_leap_day_clamp",
+      "col_types": [
+        "date"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.addMonths (Expr.byName \"a\") (Expr.lit 12)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_unsigned_right_shift_one_by_twos_complement",
+      "col_types": [
+        "int"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "shiftrightunsigned (fixed-width only)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "double_finite_integral_by_rint",
+      "col_types": [
+        "double"
+      ],
+      "in_scope": false,
+      "category": "ieee_float",
+      "reason": "rint",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_ceil_div_by_seven",
+      "col_types": [
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.div (Expr.compose (Expr.byName \"a\") (Expr.cast : Expr Int Rat)) (Expr.lit 7)) Expr.ceil",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_bitwise_not_twos_complement_identity",
+      "col_types": [
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") Expr.bitwiseNot",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_pmod5_sequence_csv_by_range",
+      "col_types": [
+        "int"
+      ],
+      "in_scope": false,
+      "category": "model_gap",
+      "reason": "sequence -> array_join: List(Option Int) -> List(Option String) element map not expressible",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "bool_sql_and_kleene_truth_table",
+      "col_types": [
+        "bool",
+        "bool"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.when (Expr.or (Expr.eq (Expr.byName \"a\") (Expr.lit false)) (Expr.eq (Expr.byName \"b\") (Expr.lit false))) (Expr.lit false) (Expr.when (Expr.or (Expr.compose (Expr.consRow \"a\" (Expr.byName \"a\") Expr.nilRow) (Expr.compose Expr.fst Expr.isNull)) (Expr.compose (Expr.consRow \"b\" (Expr.byName \"b\") Expr.nilRow) (Expr.compose Expr.fst Expr.isNull))) Expr.null (Expr.lit true))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_second_pipe_field_by_split_part",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.elementAt (Expr.split (Expr.byName \"a\") (Expr.lit \"|\")) (Expr.lit 2)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_triple_csv_null_fields_by_to_csv_struct",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "in_scope": false,
+      "category": "json_csv_map",
+      "reason": "to_csv",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_non_zero_or_null_count3_by_array_remove",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.add (Expr.add (Expr.when (Expr.ne (Expr.byName \"a\") (Expr.lit 0)) (Expr.lit 1) (Expr.lit 0)) (Expr.when (Expr.ne (Expr.byName \"b\") (Expr.lit 0)) (Expr.lit 1) (Expr.lit 0))) (Expr.when (Expr.ne (Expr.byName \"c\") (Expr.lit 0)) (Expr.lit 1) (Expr.lit 0))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_ascii_encode_replace_round_trip",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") (Expr.compose (Expr.cast : Expr String ByteArray) (Expr.cast : Expr ByteArray String))",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "double_outside_unit_interval_by_acos_na_n",
+      "col_types": [
+        "double"
+      ],
+      "in_scope": false,
+      "category": "ieee_float",
+      "reason": "acos — NaN/transcendental",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_unicode_normalize_nfc",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "normalize (unicode NFC)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_array_repeat_join_null_element",
+      "col_types": [
+        "string",
+        "int"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.arrayJoin (Expr.arrayRepeat (Expr.byName \"a\") (Expr.mod (Expr.byName \"b\") (Expr.lit 5))) \"|\" (some \"<NULL>\")",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "date_week_start_monday_by_weekday_date_sub",
+      "col_types": [
+        "date"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.dateSub (Expr.byName \"a\") (Expr.compose (Expr.byName \"a\") Expr.weekDay)",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_json_top_level_target_non_null_by_get_json_object",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": false,
+      "category": "json_csv_map",
+      "reason": "get_json_object",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_ascii_only_by_bit_length_char_length",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.compose (Expr.byName \"a\") Expr.length",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "double_log1p_domain_na_n_boundary",
+      "col_types": [
+        "double"
+      ],
+      "in_scope": false,
+      "category": "ieee_float",
+      "reason": "log1p — NaN/transcendental",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_null_value_count3_by_map_filter",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "in_scope": false,
+      "category": "json_csv_map",
+      "reason": "map_filter / create_map",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_array_insert_middle_join_null_replacement",
+      "col_types": [
+        "string",
+        "string",
+        "string"
+      ],
+      "in_scope": true,
+      "category": "in_scope",
+      "reason": "Expr.arrayJoin (Expr.arrayInsert (Expr.consArr (Expr.byName \"a\") (Expr.consArr (Expr.byName \"c\") Expr.nilArr)) 2 (Expr.byName \"b\")) \"|\" (some \"<NULL>\")",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "string_hex_try_to_binary_validity",
+      "col_types": [
+        "string"
+      ],
+      "in_scope": false,
+      "category": "no_primitive",
+      "reason": "try_to_binary",
+      "decided_by": "claude+lean"
+    },
+    {
+      "name": "int_str_to_map_b_value_by_parsed_pairs",
+      "col_types": [
+        "int",
+        "int"
+      ],
+      "in_scope": false,
+      "category": "json_csv_map",
+      "reason": "str_to_map",
+      "decided_by": "claude+lean"
+    }
+  ]
+}

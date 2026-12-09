@@ -1,0 +1,702 @@
+{
+  "version": 1,
+  "kind": "subsump_op",
+  "source": "agentic-PBT/PS5/generated rounds 001-100 (v2 run, blocklist removed)",
+  "count": 99,
+  "description": "DataFrame operator for each bag-relation pair, keyed by the pair's snake-cased op name. In-scope entries carry the DFOp/Action instance typechecked in ScopeCheck.lean.",
+  "entries": [
+    {
+      "name": "filter",
+      "description": "Keep the rows on which a boolean predicate holds; rows where it is false or undefined are dropped.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.filter (Expr.compose (Expr.byName \"v\") (Expr.gt Expr.id (Expr.lit 0)))"
+    },
+    {
+      "name": "order_by",
+      "description": "Reorder the rows by a list of sort keys; no row is added or removed.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.orderBy [SortKey.byExpr (Expr.byName \"v\") true]"
+    },
+    {
+      "name": "distinct",
+      "description": "Remove duplicate rows, keeping one representative per distinct whole row.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.distinct"
+    },
+    {
+      "name": "drop",
+      "description": "Remove the named columns, keeping every row.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.drop \"v\""
+    },
+    {
+      "name": "select",
+      "description": "Project each row through a row-building expression.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.select (Expr.consRow \"k\" (Expr.byName \"k\") Expr.nilRow)"
+    },
+    {
+      "name": "with_column",
+      "description": "Add a new column, or replace an existing one, computed per row; every input row is kept.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.withColumnAdd \"w\" (Expr.byName \"v\")"
+    },
+    {
+      "name": "with_columns",
+      "description": "Add or replace several columns at once, keeping every row.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.withColumnAdd \"w1\" (Expr.byName \"v\")) (Pipeline.consOp (DFOp.withColumnAdd \"w2\" (Expr.lit (0 : Int))) Pipeline.nil)  -- plural form = pipeline of single-column ops"
+    },
+    {
+      "name": "with_column_renamed",
+      "description": "Rename one column, keeping every row.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.withColumnRenamed \"v\" \"w\"  -- value-level identity: Row is indexed by column types only"
+    },
+    {
+      "name": "with_columns_renamed",
+      "description": "Rename several columns, keeping every row.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.withColumnsRenamed [(\"v\", \"w\")]  -- value-level identity"
+    },
+    {
+      "name": "to_df",
+      "description": "Rename all columns positionally, keeping every row.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.toDF [\"a\", \"b\"] (by rfl)  -- value-level identity"
+    },
+    {
+      "name": "fillna",
+      "description": "Replace null cells of a column with a constant, keeping every row.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.fillna \"v\" (0 : Int)  -- whole-DataFrame scalar form is a pipeline of these"
+    },
+    {
+      "name": "replace",
+      "description": "Replace listed cell values with substitutes, keeping every row.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.replace \"v\" (10 : Int) (99 : Int)"
+    },
+    {
+      "name": "dropna",
+      "description": "Drop rows containing nulls under the chosen policy.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.dropna [Expr.colIsNotNull \"k\", Expr.colIsNotNull \"v\"] 2"
+    },
+    {
+      "name": "limit",
+      "description": "Keep at most the first n rows of the input, in input order.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.limit n"
+    },
+    {
+      "name": "offset",
+      "description": "Skip the first n rows of the input and keep the rest.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.offset n"
+    },
+    {
+      "name": "drop_duplicates",
+      "description": "Keep one representative row (first occurrence) per distinct value of a key expression.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.dropDuplicates (Expr.consRow \"k\" (Expr.byName \"k\") Expr.nilRow)"
+    },
+    {
+      "name": "unpivot",
+      "description": "Wide-to-long reshape: one output row per value column per input row.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.melt extractId [(\"k\", Expr.byName \"k\"), (\"v\", Expr.byName \"v\")] \"variable\" \"value\""
+    },
+    {
+      "name": "explode",
+      "description": "One output row per element of a per-row array; null/empty arrays drop the row.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.explode extractId extractArray \"e\""
+    },
+    {
+      "name": "explode_outer",
+      "description": "One output row per array element; null/empty arrays still yield one null-cell row.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.explodeOuter extractId extractArray \"e\""
+    },
+    {
+      "name": "posexplode",
+      "description": "Array explode with a 0-based position column.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.posexplode extractId extractArray \"p\" \"e\""
+    },
+    {
+      "name": "posexplode_outer",
+      "description": "Positional explode keeping one row for null/empty arrays.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.posexplodeOuter extractId extractArray \"p\" \"e\""
+    },
+    {
+      "name": "inline",
+      "description": "Explode an array of structs, splicing struct fields into the schema.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.inline extractId extractStructArray"
+    },
+    {
+      "name": "inline_outer",
+      "description": "Struct-array explode keeping one all-null row for null/empty arrays.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "DFOp.inlineOuter extractId extractStructArray"
+    },
+    {
+      "name": "pivot_count",
+      "description": "Group, then pivot an explicit value list into count columns.",
+      "in_scope": false,
+      "category": "ambiguous_agg",
+      "out_reason": "out of scope: the pivot aggregate 'count' is under-determined in the (op, bag_rel) pairing — Spark `pivot().count()` is count(*) (Expr.countAll, count of rows per cell), but the bare bag-relation framing does not pin it, and pivot's output columns are themselves data-dependent on the `values` list. The pairing is faithfully provable only under the unstated count(*) reading; agents split between count(*) and count(<col>) (reproduced across re-runs), so the named property is not uniquely determined. The per-group row-count facts are covered by group_by_count / group_by_count_col."
+    },
+    {
+      "name": "group_by_count",
+      "description": "Group by a key; one output row per distinct key carrying the group's row count.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.groupBy key) (Pipeline.consOp (DFOp.agg (Expr.consRow \"c\" Expr.countAll Expr.nilRow)) Pipeline.nil)"
+    },
+    {
+      "name": "group_by_sum",
+      "description": "Group by a key; one output row per key carrying the sum of the group's non-null values.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.groupBy key) (Pipeline.consOp (DFOp.agg (Expr.consRow \"s\" (Expr.sum \"v\") Expr.nilRow)) Pipeline.nil)"
+    },
+    {
+      "name": "group_by_max",
+      "description": "Group by a key; one output row per key carrying the group's maximum non-null value.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.groupBy key) (Pipeline.consOp (DFOp.agg (Expr.consRow \"m\" (Expr.max \"v\") Expr.nilRow)) Pipeline.nil)"
+    },
+    {
+      "name": "group_by_min",
+      "description": "Group by a key; one output row per key carrying the group's minimum non-null value.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.groupBy key) (Pipeline.consOp (DFOp.agg (Expr.consRow \"m\" (Expr.min \"v\") Expr.nilRow)) Pipeline.nil)"
+    },
+    {
+      "name": "group_by_count_distinct",
+      "description": "Group by a key; one output row per key carrying the number of distinct non-null values.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.groupBy key) (Pipeline.consOp (DFOp.agg (Expr.consRow \"c\" (Expr.countDistinct \"v\") Expr.nilRow)) Pipeline.nil)"
+    },
+    {
+      "name": "group_by_sum_distinct",
+      "description": "Group by a key; one output row per key carrying the sum of the distinct non-null values.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.groupBy key) (Pipeline.consOp (DFOp.agg (Expr.consRow \"s\" (Expr.sumDistinct \"v\") Expr.nilRow)) Pipeline.nil)"
+    },
+    {
+      "name": "group_by_collect_list",
+      "description": "Group by a key; one output row per key carrying the list of non-null values.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.groupBy key) (Pipeline.consOp (DFOp.agg (Expr.consRow \"l\" (Expr.collectList \"v\") Expr.nilRow)) Pipeline.nil)"
+    },
+    {
+      "name": "group_by_collect_set",
+      "description": "Group by a key; one output row per key carrying the distinct non-null values.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.groupBy key) (Pipeline.consOp (DFOp.agg (Expr.consRow \"l\" (Expr.collectSet \"v\") Expr.nilRow)) Pipeline.nil)"
+    },
+    {
+      "name": "group_by_count_col",
+      "description": "Group by a key; one output row per key carrying the count of non-null values of a column.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.groupBy key) (Pipeline.consOp (DFOp.agg (Expr.consRow \"c\" (Expr.count \"v\") Expr.nilRow)) Pipeline.nil)"
+    },
+    {
+      "name": "group_by_count_if",
+      "description": "Group by a key; one output row per key carrying the count of rows satisfying a boolean column.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.groupBy key) (Pipeline.consOp (DFOp.agg (Expr.consRow \"c\" (Expr.countIf \"b\") Expr.nilRow)) Pipeline.nil)"
+    },
+    {
+      "name": "group_by_product",
+      "description": "Group by a key; one output row per key carrying the product of the non-null values.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.groupBy key) (Pipeline.consOp (DFOp.agg (Expr.consRow \"p\" (Expr.product \"v\") Expr.nilRow)) Pipeline.nil)"
+    },
+    {
+      "name": "group_by_bool_and",
+      "description": "Group by a key; one output row per key carrying the conjunction of a boolean column.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.groupBy key) (Pipeline.consOp (DFOp.agg (Expr.consRow \"b\" (Expr.boolAnd \"b\") Expr.nilRow)) Pipeline.nil)"
+    },
+    {
+      "name": "group_by_bool_or",
+      "description": "Group by a key; one output row per key carrying the disjunction of a boolean column.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.groupBy key) (Pipeline.consOp (DFOp.agg (Expr.consRow \"b\" (Expr.boolOr \"b\") Expr.nilRow)) Pipeline.nil)"
+    },
+    {
+      "name": "group_by_median",
+      "description": "Group by a key; one output row per key carrying the median of the non-null values.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.groupBy key) (Pipeline.consOp (DFOp.agg (Expr.consRow \"m\" (Expr.median \"v\") Expr.nilRow)) Pipeline.nil)  -- Real-valued; typechecked, not decide-evaluated"
+    },
+    {
+      "name": "agg_count",
+      "description": "One output row carrying the total input row count.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.aggAll (Expr.consRow \"c\" Expr.countAll Expr.nilRow)) Pipeline.nil"
+    },
+    {
+      "name": "agg_sum",
+      "description": "One output row carrying the sum of the non-null values.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.aggAll (Expr.consRow \"s\" (Expr.sum \"v\") Expr.nilRow)) Pipeline.nil"
+    },
+    {
+      "name": "agg_max",
+      "description": "One output row carrying the maximum non-null value.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.aggAll (Expr.consRow \"m\" (Expr.max \"v\") Expr.nilRow)) Pipeline.nil"
+    },
+    {
+      "name": "agg_min",
+      "description": "One output row carrying the minimum non-null value.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.aggAll (Expr.consRow \"m\" (Expr.min \"v\") Expr.nilRow)) Pipeline.nil"
+    },
+    {
+      "name": "agg_avg",
+      "description": "One output row carrying the arithmetic mean of the non-null values.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.aggAll (Expr.consRow \"a\" (Expr.avg \"v\") Expr.nilRow)) Pipeline.nil  -- Real-valued; typechecked, not decide-evaluated"
+    },
+    {
+      "name": "agg_median",
+      "description": "One output row carrying the median of the non-null values.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.aggAll (Expr.consRow \"m\" (Expr.median \"v\") Expr.nilRow)) Pipeline.nil  -- Real-valued; typechecked, not decide-evaluated"
+    },
+    {
+      "name": "agg_collect_list",
+      "description": "One output row carrying the list of all non-null values.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.aggAll (Expr.consRow \"l\" (Expr.collectList \"v\") Expr.nilRow)) Pipeline.nil"
+    },
+    {
+      "name": "agg_collect_set",
+      "description": "One output row carrying the distinct non-null values.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.aggAll (Expr.consRow \"l\" (Expr.collectSet \"v\") Expr.nilRow)) Pipeline.nil"
+    },
+    {
+      "name": "agg_count_if",
+      "description": "One output row carrying the count of rows satisfying a boolean column.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.aggAll (Expr.consRow \"c\" (Expr.countIf \"b\") Expr.nilRow)) Pipeline.nil"
+    },
+    {
+      "name": "agg_product",
+      "description": "One output row carrying the product of the non-null values.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.aggAll (Expr.consRow \"p\" (Expr.product \"v\") Expr.nilRow)) Pipeline.nil"
+    },
+    {
+      "name": "agg_count_col",
+      "description": "One output row carrying the count of non-null values of a column.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.aggAll (Expr.consRow \"c\" (Expr.count \"v\") Expr.nilRow)) Pipeline.nil"
+    },
+    {
+      "name": "agg_count_distinct",
+      "description": "One output row carrying the number of distinct non-null values.",
+      "in_scope": true,
+      "category": "in_scope",
+      "lean_expr": "Pipeline.consOp (DFOp.aggAll (Expr.consRow \"c\" (Expr.countDistinct \"v\") Expr.nilRow)) Pipeline.nil"
+    },
+    {
+      "name": "coalesce",
+      "description": "Reduce the number of physical partitions.",
+      "in_scope": false,
+      "category": "physical_noop",
+      "out_reason": "physical layout only; not modeled"
+    },
+    {
+      "name": "repartition",
+      "description": "Repartition rows across a target partition count.",
+      "in_scope": false,
+      "category": "physical_noop",
+      "out_reason": "physical layout only; not modeled"
+    },
+    {
+      "name": "repartition_by_range",
+      "description": "Repartition rows by a range of a key.",
+      "in_scope": false,
+      "category": "physical_noop",
+      "out_reason": "physical layout only; not modeled"
+    },
+    {
+      "name": "sort_within_partitions",
+      "description": "Sort rows inside each physical partition.",
+      "in_scope": false,
+      "category": "physical_noop",
+      "out_reason": "physical layout only; not modeled"
+    },
+    {
+      "name": "cache",
+      "description": "Mark the input for in-memory caching.",
+      "in_scope": false,
+      "category": "physical_noop",
+      "out_reason": "execution hint; not modeled"
+    },
+    {
+      "name": "persist",
+      "description": "Mark the input for persistence at a storage level.",
+      "in_scope": false,
+      "category": "physical_noop",
+      "out_reason": "execution hint; not modeled"
+    },
+    {
+      "name": "unpersist",
+      "description": "Remove the input's persistence mark.",
+      "in_scope": false,
+      "category": "physical_noop",
+      "out_reason": "execution hint; not modeled"
+    },
+    {
+      "name": "checkpoint",
+      "description": "Materialize the input and truncate its lineage.",
+      "in_scope": false,
+      "category": "physical_noop",
+      "out_reason": "execution plumbing; not modeled"
+    },
+    {
+      "name": "local_checkpoint",
+      "description": "Materialize the input locally and truncate its lineage.",
+      "in_scope": false,
+      "category": "physical_noop",
+      "out_reason": "execution plumbing; not modeled"
+    },
+    {
+      "name": "hint",
+      "description": "Attach an optimizer hint.",
+      "in_scope": false,
+      "category": "physical_noop",
+      "out_reason": "execution hint; not modeled"
+    },
+    {
+      "name": "alias",
+      "description": "Give the input a name for reference in joins.",
+      "in_scope": false,
+      "category": "physical_noop",
+      "out_reason": "naming only; not modeled"
+    },
+    {
+      "name": "sort",
+      "description": "Reorder the rows by sort keys (alias of orderBy).",
+      "in_scope": false,
+      "category": "no_dfop_api",
+      "out_reason": "orderBy alias; the DFOp's doc does not name sort"
+    },
+    {
+      "name": "with_metadata",
+      "description": "Attach metadata to a column, keeping every row.",
+      "in_scope": false,
+      "category": "no_dfop_api",
+      "out_reason": "metadata annotation; not modeled"
+    },
+    {
+      "name": "with_watermark",
+      "description": "Annotate an event-time column for streaming, keeping every row.",
+      "in_scope": false,
+      "category": "no_dfop_api",
+      "out_reason": "streaming annotation; not modeled"
+    },
+    {
+      "name": "observe",
+      "description": "Attach named aggregate observation metrics, keeping every row.",
+      "in_scope": false,
+      "category": "no_dfop_api",
+      "out_reason": "metrics annotation; not modeled"
+    },
+    {
+      "name": "select_expr",
+      "description": "Project rows through SQL-string expressions.",
+      "in_scope": false,
+      "category": "no_dfop_api",
+      "out_reason": "SQL-string variant of select; exact correspondence would substitute DFOp.select"
+    },
+    {
+      "name": "transform",
+      "description": "Apply a caller-supplied DataFrame function (here the identity).",
+      "in_scope": false,
+      "category": "no_dfop_api",
+      "out_reason": "higher-order API plumbing; not modeled"
+    },
+    {
+      "name": "map_in_pandas",
+      "description": "Map row batches through a caller-supplied function (here the identity).",
+      "in_scope": false,
+      "category": "no_dfop_api",
+      "out_reason": "batch-function plumbing; not modeled"
+    },
+    {
+      "name": "to",
+      "description": "Reconcile the input to a target schema, keeping every row.",
+      "in_scope": false,
+      "category": "no_dfop_api",
+      "out_reason": "schema reconciliation; not modeled"
+    },
+    {
+      "name": "sample",
+      "description": "Random sub-bag of the rows at a sampling fraction.",
+      "in_scope": false,
+      "category": "nondeterministic",
+      "out_reason": "seeded randomness; no deterministic model"
+    },
+    {
+      "name": "sample_by",
+      "description": "Stratified random sub-bag by key fractions.",
+      "in_scope": false,
+      "category": "nondeterministic",
+      "out_reason": "seeded randomness; no deterministic model"
+    },
+    {
+      "name": "union",
+      "description": "Concatenation of the two inputs, positionally.",
+      "in_scope": false,
+      "category": "multi_df",
+      "out_reason": "two-input operation; DFOp pipelines are single-input"
+    },
+    {
+      "name": "union_by_name",
+      "description": "Concatenation of the two inputs, matching columns by name.",
+      "in_scope": false,
+      "category": "multi_df",
+      "out_reason": "two-input operation; DFOp pipelines are single-input"
+    },
+    {
+      "name": "intersect",
+      "description": "Distinct rows present in both inputs.",
+      "in_scope": false,
+      "category": "multi_df",
+      "out_reason": "two-input set operation; DFOp pipelines are single-input"
+    },
+    {
+      "name": "intersect_all",
+      "description": "Rows present in both inputs, with min multiplicity.",
+      "in_scope": false,
+      "category": "multi_df",
+      "out_reason": "two-input set operation; DFOp pipelines are single-input"
+    },
+    {
+      "name": "except_all",
+      "description": "Bag difference of the left input minus the right input.",
+      "in_scope": false,
+      "category": "multi_df",
+      "out_reason": "two-input set operation; DFOp pipelines are single-input"
+    },
+    {
+      "name": "subtract",
+      "description": "Distinct rows of the left input not present in the right input.",
+      "in_scope": false,
+      "category": "multi_df",
+      "out_reason": "two-input set operation; DFOp pipelines are single-input"
+    },
+    {
+      "name": "join_inner",
+      "description": "Concatenated row pairs matching on the join key.",
+      "in_scope": false,
+      "category": "multi_df",
+      "out_reason": "two-input join; DFOp pipelines are single-input"
+    },
+    {
+      "name": "join_left_semi",
+      "description": "Left rows with at least one key match on the right.",
+      "in_scope": false,
+      "category": "multi_df",
+      "out_reason": "two-input join; DFOp pipelines are single-input"
+    },
+    {
+      "name": "join_left_anti",
+      "description": "Left rows with no key match on the right.",
+      "in_scope": false,
+      "category": "multi_df",
+      "out_reason": "two-input join; DFOp pipelines are single-input"
+    },
+    {
+      "name": "join_left_outer",
+      "description": "Inner matches plus null-extended unmatched left rows.",
+      "in_scope": false,
+      "category": "multi_df",
+      "out_reason": "two-input join; DFOp pipelines are single-input"
+    },
+    {
+      "name": "join_right_outer",
+      "description": "Inner matches plus null-extended unmatched right rows.",
+      "in_scope": false,
+      "category": "multi_df",
+      "out_reason": "two-input join; DFOp pipelines are single-input"
+    },
+    {
+      "name": "join_full_outer",
+      "description": "Inner matches plus null-extended unmatched rows of both sides.",
+      "in_scope": false,
+      "category": "multi_df",
+      "out_reason": "two-input join; DFOp pipelines are single-input"
+    },
+    {
+      "name": "rollup_agg",
+      "description": "Aggregate over the key prefixes with a grouping_id marker.",
+      "in_scope": false,
+      "category": "no_aggregator_expr",
+      "out_reason": "the round's claim includes grouping_id(), which has no Expr counterpart"
+    },
+    {
+      "name": "cube_agg",
+      "description": "Aggregate over all grouping subsets of the key columns, with a grouping_id marker.",
+      "in_scope": false,
+      "category": "no_aggregator_expr",
+      "out_reason": "the round's claim includes grouping_id(), which has no Expr counterpart"
+    },
+    {
+      "name": "group_by_stddev",
+      "description": "Group by a key; sample standard deviation per group.",
+      "in_scope": false,
+      "category": "no_aggregator_expr",
+      "out_reason": "no sample-stddev aggregator Expr"
+    },
+    {
+      "name": "group_by_variance",
+      "description": "Group by a key; sample variance per group.",
+      "in_scope": false,
+      "category": "no_aggregator_expr",
+      "out_reason": "no sample-variance aggregator Expr"
+    },
+    {
+      "name": "group_by_var_pop",
+      "description": "Group by a key; population variance per group.",
+      "in_scope": false,
+      "category": "no_aggregator_expr",
+      "out_reason": "no population-variance aggregator Expr"
+    },
+    {
+      "name": "agg_stddev",
+      "description": "Global sample standard deviation.",
+      "in_scope": false,
+      "category": "no_aggregator_expr",
+      "out_reason": "no sample-stddev aggregator Expr"
+    },
+    {
+      "name": "agg_variance",
+      "description": "Global sample variance.",
+      "in_scope": false,
+      "category": "no_aggregator_expr",
+      "out_reason": "no sample-variance aggregator Expr"
+    },
+    {
+      "name": "agg_kurtosis",
+      "description": "Global kurtosis.",
+      "in_scope": false,
+      "category": "no_aggregator_expr",
+      "out_reason": "no kurtosis aggregator Expr"
+    },
+    {
+      "name": "agg_skewness",
+      "description": "Global skewness.",
+      "in_scope": false,
+      "category": "no_aggregator_expr",
+      "out_reason": "no skewness aggregator Expr"
+    },
+    {
+      "name": "summary",
+      "description": "Statistics table over the input columns.",
+      "in_scope": false,
+      "category": "stat",
+      "out_reason": "the modeled summary op carries caller-supplied rows; the statistic VALUES the round asserts are not computed"
+    },
+    {
+      "name": "describe",
+      "description": "Default statistics table over the input columns.",
+      "in_scope": false,
+      "category": "stat",
+      "out_reason": "the modeled summary op carries caller-supplied rows; the statistic VALUES the round asserts are not computed"
+    },
+    {
+      "name": "stat_freq_items",
+      "description": "Single-row report of frequent items per column.",
+      "in_scope": false,
+      "category": "stat",
+      "out_reason": "stat helper; no DFOp counterpart"
+    },
+    {
+      "name": "stat_crosstab",
+      "description": "Contingency counts of two columns.",
+      "in_scope": false,
+      "category": "stat",
+      "out_reason": "data-dependent output schema (values-omitted pivot); not expressible in a typed model"
+    },
+    {
+      "name": "row_number",
+      "description": "Add a sequential row number over a window ordering.",
+      "in_scope": false,
+      "category": "window",
+      "out_reason": "window functions are not modeled in Expr/DFOp"
+    },
+    {
+      "name": "dense_rank",
+      "description": "Add a dense rank over a window ordering.",
+      "in_scope": false,
+      "category": "window",
+      "out_reason": "window functions are not modeled in Expr/DFOp"
+    },
+    {
+      "name": "rank",
+      "description": "Add a gapped rank over a window ordering.",
+      "in_scope": false,
+      "category": "window",
+      "out_reason": "window functions are not modeled in Expr/DFOp"
+    }
+  ]
+}

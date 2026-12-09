@@ -1,0 +1,5 @@
+# P86 — ArrayAggSortedSizeFlattenEqualsGlobalSortedSize
+
+**statement**: `array_size(sort_array(flatten(collect_list(partition_array_agg))))` equals `array_size(sort_array(array_agg(val)))` globally, because sorting does not change array size, and the total size of elements in per-key arrays equals the global array size after flattening.
+
+**notes**: Returns a floating-point result; use tolerance ε_abs = ε_rel = 1e-6 if needed, but this is an integer size check. val_types = int; `sort_array` ascending is applied before `array_size`; since size is order-insensitive, this reduces to the same size invariant as the plain flatten. If the input is empty, both sides are 0 — vacuously satisfied.

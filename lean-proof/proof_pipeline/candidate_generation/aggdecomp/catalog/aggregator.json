@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "kind": "aggdecomp_aggregator_generalized",
+  "description": "Abstract per-group aggregator math for the AggDecomp aggregation-decomposition family, generalized from agentic-PBT/PS3/generated rounds 001-100. Each entry is the abstract operation applied identically on the whole table and on each partition. Each entry records `in_scope` (faithful Expr encoding typechecks in LeanDBProof/ScopeCheck.lean) with `lean_expr`, or `out_reason` when not representable.",
+  "entries": [
+    {
+      "name": "count_distinct",
+      "description": "Number of distinct non-null values in the column.",
+      "in_scope": true,
+      "lean_expr": "Expr.countDistinct \"v\""
+    },
+    {
+      "name": "count_if",
+      "description": "Number of rows for which a boolean predicate evaluates to true; rows where it is false or null are not counted.",
+      "in_scope": true,
+      "lean_expr": "Expr.countIf \"b\"  (bool col);  compose (filter (collectList \"v\") (gt id (lit 0))) size  (predicate)"
+    },
+    {
+      "name": "regr_count",
+      "description": "Number of non-null values of a column applied to itself, regr_count(x, x): the count of rows where the column is non-null.",
+      "in_scope": true,
+      "lean_expr": "Expr.pairwiseAgg \"v\" \"v\" (fun _ _ => 1)"
+    },
+    {
+      "name": "var_pop",
+      "description": "Population variance of the non-null values (mean of squared deviations from the mean); null when there are no non-null values.",
+      "in_scope": true,
+      "lean_expr": "moment row (n,Σx,Σx²); varPopOf = Σx²/n − (Σx/n)²"
+    },
+    {
+      "name": "stddev_pop",
+      "description": "Population standard deviation of the non-null values (square root of the population variance); null when there are no non-null values.",
+      "in_scope": true,
+      "lean_expr": "moment row; Real.sqrt (varPopOf)"
+    },
+    {
+      "name": "avg",
+      "description": "Arithmetic mean of the non-null values; null when there are no non-null values.",
+      "in_scope": true,
+      "lean_expr": "Expr.avg \"v\""
+    },
+    {
+      "name": "median",
+      "description": "Median (50th percentile) of the non-null values, interpolating for even counts; null when there are no non-null values.",
+      "in_scope": true,
+      "lean_expr": "Expr.median \"v\""
+    },
+    {
+      "name": "regr_sxx",
+      "description": "Corrected sum of squares of a column applied to itself, regr_sxx(x, x) = Σ(xᵢ − x̄)² over the non-null values; non-negative; null when there are no non-null values.",
+      "in_scope": true,
+      "lean_expr": "moment row; sxxOf = Σ(x−x̄)²"
+    },
+    {
+      "name": "regr_avgx",
+      "description": "Mean of a column applied to itself, regr_avgx(x, x) = average of x over the rows where x is non-null.",
+      "in_scope": true,
+      "lean_expr": "moment row; meanOf = Σx/n"
+    },
+    {
+      "name": "regr_avgy",
+      "description": "Mean of a column applied to itself, regr_avgy(x, x) = average of x over the rows where x is non-null.",
+      "in_scope": true,
+      "lean_expr": "moment row; meanOf = Σx/n"
+    },
+    {
+      "name": "min_by",
+      "description": "The value of the payload column taken from the row that minimizes the ordering column; null when there is no non-null ordering key.",
+      "in_scope": true,
+      "lean_expr": "Expr.min \"v\"  (self-ordering min_by(v,v) = min)"
+    },
+    {
+      "name": "max_by",
+      "description": "The value of the payload column taken from the row that maximizes the ordering column; null when there is no non-null ordering key.",
+      "in_scope": true,
+      "lean_expr": "Expr.max \"v\""
+    },
+    {
+      "name": "regr_syy",
+      "description": "Corrected sum of squares of a column applied to itself, regr_syy(x, x) = Σ(xᵢ − x̄)² over the non-null values; non-negative; null when there are no non-null values.",
+      "in_scope": true,
+      "lean_expr": "moment row; sxxOf = Σ(x−x̄)²"
+    },
+    {
+      "name": "try_avg",
+      "description": "Arithmetic mean of the non-null values, returning null instead of raising on numeric overflow.",
+      "in_scope": false,
+      "out_reason": "overflow→null not representable in the unbounded-Int/Real model"
+    },
+    {
+      "name": "sum_distinct",
+      "description": "Sum of the distinct non-null values in the column; null when there are no non-null values.",
+      "in_scope": true,
+      "lean_expr": "Expr.sumDistinct \"v\""
+    },
+    {
+      "name": "sum_distinct_nonneg",
+      "description": "Sum of the distinct non-null values in the column, under the precondition that every value is non-negative (≥ 0); null when there are no non-null values. The non-negativity is what makes the per-partition distinct sums bounded by the global distinct sum.",
+      "in_scope": true,
+      "lean_expr": "Expr.sumDistinct \"v\"  (non-negativity is an input precondition)"
+    },
+    {
+      "name": "covar_pop",
+      "description": "Population self-covariance, covar_pop(x, x), which equals the population variance of the non-null values; null when there are no non-null values.",
+      "in_scope": true,
+      "lean_expr": "moment row; varPopOf  (covar_pop(v,v) = var_pop)"
+    },
+    {
+      "name": "percentile_approx_p0",
+      "description": "Approximate 0th percentile of the non-null values, percentile_approx(x, 0.0), i.e. the minimum non-null value; null when there are no non-null values.",
+      "in_scope": true,
+      "lean_expr": "Expr.min \"v\"  (0th percentile = minimum)"
+    },
+    {
+      "name": "percentile_approx_p1",
+      "description": "Approximate 100th percentile of the non-null values, percentile_approx(x, 1.0), i.e. the maximum non-null value; null when there are no non-null values.",
+      "in_scope": true,
+      "lean_expr": "Expr.max \"v\"  (100th percentile = maximum)"
+    },
+    {
+      "name": "regr_sxy",
+      "description": "Self cross-deviation sum of a column applied to itself, regr_sxy(x, x) = Σ(xᵢ − x̄)², equal to the corrected sum of squares; non-negative; null when there are no non-null values.",
+      "in_scope": true,
+      "lean_expr": "moment row; sxxOf = Σ(x−x̄)²"
+    },
+    {
+      "name": "first_ignore_nulls",
+      "description": "The first non-null value in row order; null only when every value is null.",
+      "in_scope": false,
+      "out_reason": "order-dependent — nondeterministic without ORDER BY; list order is a meaningless artifact"
+    },
+    {
+      "name": "last_ignore_nulls",
+      "description": "The last non-null value in row order; null only when every value is null.",
+      "in_scope": false,
+      "out_reason": "order-dependent — nondeterministic without ORDER BY"
+    },
+    {
+      "name": "corr",
+      "description": "Self-correlation, corr(x, x): exactly 1.0 when the column has at least two distinct non-null values, otherwise null.",
+      "in_scope": true,
+      "lean_expr": "moment row; corrSelfOf = 1 when var>0 else none"
+    },
+    {
+      "name": "regr_slope",
+      "description": "Slope of regressing a column on itself, regr_slope(x, x): exactly 1.0 when defined (the column has at least two distinct non-null values), otherwise null.",
+      "in_scope": true,
+      "lean_expr": "moment row; regrSlopeSelfOf = 1 when var>0"
+    },
+    {
+      "name": "regr_r2",
+      "description": "Coefficient of determination (R²) of regressing a column on itself, regr_r2(x, x): exactly 1.0 when defined, otherwise null.",
+      "in_scope": true,
+      "lean_expr": "moment row; regrR2SelfOf = 1 when var>0"
+    },
+    {
+      "name": "mode",
+      "description": "The most frequent non-null value, breaking ties deterministically by choosing the smallest such value; null when there are no non-null values.",
+      "in_scope": true,
+      "lean_expr": "Expr.mode \"v\"  (deterministic=True → lowest on tie)"
+    },
+    {
+      "name": "product",
+      "description": "Product of all non-null values; null when there are no non-null values.",
+      "in_scope": true,
+      "lean_expr": "Expr.product \"v\""
+    },
+    {
+      "name": "any_value",
+      "description": "An arbitrary non-null value from the column (selection is not deterministic); null only when every value is null.",
+      "in_scope": false,
+      "out_reason": "nondeterministic — not a function of the data, no faithful value"
+    },
+    {
+      "name": "skewness",
+      "description": "Skewness of the non-null values; null when there are no non-null contributing values.",
+      "in_scope": true,
+      "lean_expr": "moment row; skewnessOf = m3/σ³ (σ=0 → none)"
+    },
+    {
+      "name": "regr_intercept",
+      "description": "Intercept of regressing a column on itself, regr_intercept(x, x): exactly 0.0 when defined (the column has at least two distinct non-null values), otherwise null.",
+      "in_scope": true,
+      "lean_expr": "moment row; regrInterceptSelfOf = 0 when var>0"
+    },
+    {
+      "name": "stddev_samp",
+      "description": "Sample standard deviation of the non-null values (Bessel-corrected); null when fewer than two non-null values are present.",
+      "in_scope": true,
+      "lean_expr": "moment row; Real.sqrt (varSampOf)"
+    },
+    {
+      "name": "var_samp",
+      "description": "Sample variance of the non-null values (Bessel-corrected, dividing by n−1); null when fewer than two non-null values are present.",
+      "in_scope": true,
+      "lean_expr": "moment row; varSampOf = (Σx²−(Σx)²/n)/(n−1)"
+    },
+    {
+      "name": "kurtosis",
+      "description": "Excess kurtosis of the non-null values; null when there are no non-null contributing values.",
+      "in_scope": true,
+      "lean_expr": "moment row; kurtosisOf = m4/σ⁴ − 3 (σ=0 → none)"
+    },
+    {
+      "name": "covar_samp",
+      "description": "Sample self-covariance, covar_samp(x, x), which equals the sample variance (dividing by n−1) of the non-null values; null when fewer than two non-null values are present.",
+      "in_scope": true,
+      "lean_expr": "moment row; varSampOf  (covar_samp(v,v) = var_samp)"
+    },
+    {
+      "name": "try_sum_nonneg",
+      "description": "Overflow-safe sum of the non-negative values of the column (negative values and nulls are excluded from the sum, e.g. via a `when(val >= 0)` projection); null when there are no such values or on numeric overflow.",
+      "in_scope": false,
+      "out_reason": "overflow→null not representable"
+    },
+    {
+      "name": "try_sum_nonnull_nonneg",
+      "description": "Overflow-safe sum of the column under the precondition that every value is non-null and non-negative; null only on numeric overflow. The non-null assumption means a per-partition sum is null only via overflow (never via an all-null group), and non-negativity means no per-partition sum exceeds the global sum.",
+      "in_scope": false,
+      "out_reason": "overflow→null not representable"
+    },
+    {
+      "name": "last_respect_nulls",
+      "description": "The last value in row order, without skipping nulls (the result may be null even when non-null values exist).",
+      "in_scope": false,
+      "out_reason": "order-dependent — nondeterministic without ORDER BY"
+    },
+    {
+      "name": "first_respect_nulls",
+      "description": "The first value in row order, without skipping nulls (the result may be null even when non-null values exist).",
+      "in_scope": false,
+      "out_reason": "order-dependent — nondeterministic without ORDER BY"
+    },
+    {
+      "name": "array_agg",
+      "description": "Collect all non-null values of the column into a bag (multiset), preserving multiplicity but not order.",
+      "in_scope": true,
+      "lean_expr": "Expr.collectList \"v\""
+    }
+  ]
+}

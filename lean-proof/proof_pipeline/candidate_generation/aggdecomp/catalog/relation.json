@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "kind": "aggdecomp_relation_generalized",
+  "description": "Abstract relation predicates between the global aggregator result and the recombined value. All in-scope (plain Lean Props).",
+  "entries": [
+    {
+      "name": "geq",
+      "description": "The global aggregator result is greater than or equal to the recombined value; a null recombined value (no defined partition) is a vacuous pass, as is a null global value.",
+      "in_scope": true,
+      "lean_expr": "match aggVal a, r with | some av, some rv => av ≥ rv | _,_ => True"
+    },
+    {
+      "name": "eq",
+      "description": "The global aggregator result equals the recombined value exactly; both being null counts as equal.",
+      "in_scope": true,
+      "lean_expr": "aggVal a = r"
+    },
+    {
+      "name": "bounded",
+      "description": "The global aggregator result lies between the recombined minimum and maximum inclusively (min ≤ a ≤ max); when both bounds are null the global value must also be null.",
+      "in_scope": true,
+      "lean_expr": "some av, some (lo,hi) => lo ≤ av ∧ av ≤ hi | _,_ => True"
+    },
+    {
+      "name": "null_iff_empty",
+      "description": "The global aggregator result is null if and only if the recombined list of defined per-partition results is empty (no partition produced a non-null result).",
+      "in_scope": true,
+      "lean_expr": "(aggVal a = none) ↔ (r = [])"
+    },
+    {
+      "name": "zero_iff_max_zero",
+      "description": "The global aggregator result equals zero if and only if the recombined maximum is zero or null (no partition produced a positive result).",
+      "in_scope": true,
+      "lean_expr": "(aggVal a = some 0) ↔ (r = some 0 ∨ r = none)"
+    },
+    {
+      "name": "nonempty_implies_defined",
+      "description": "If at least one per-partition result is defined (the recombined list is non-empty), then the global aggregator result is also defined (non-null).",
+      "in_scope": true,
+      "lean_expr": "r ≠ [] → aggVal a ≠ none"
+    },
+    {
+      "name": "nonempty_implies_defined_nonneg",
+      "description": "If at least one per-partition result is defined, then the global aggregator result is defined and non-negative (≥ 0).",
+      "in_scope": true,
+      "lean_expr": "r ≠ [] → (aggVal a ≠ none ∧ ∀ v, aggVal a = some v → v ≥ 0)"
+    },
+    {
+      "name": "nonempty_implies_defined_geq_neg2",
+      "description": "If at least one per-partition result is defined, then the global aggregator result is defined and at least −2.",
+      "in_scope": true,
+      "lean_expr": "r ≠ [] → (∀ v, statOf a = some v → v ≥ -2)"
+    },
+    {
+      "name": "membership_ignore_nulls",
+      "description": "Either the global aggregator result is null and the recombined list of defined per-partition results is empty, or the global result is non-null and occurs among that list.",
+      "in_scope": true,
+      "lean_expr": "(aggVal a = none ∧ r = []) ∨ (∃ v, aggVal a = some v ∧ v ∈ r)"
+    },
+    {
+      "name": "nonnull_member",
+      "description": "If the global aggregator result is non-null, it occurs among the recombined list of defined per-partition results; a null global result passes vacuously.",
+      "in_scope": true,
+      "lean_expr": "∀ v, aggVal a = some v → v ∈ r"
+    },
+    {
+      "name": "nullsafe_member",
+      "description": "If the global aggregator result is non-null, it occurs among the non-null per-partition results; if the global result is null, then at least one per-partition result was null.",
+      "in_scope": true,
+      "lean_expr": "(∀ v, aggVal a = some v → v ∈ r.1) ∧ (aggVal a = none → r.2 = true)"
+    },
+    {
+      "name": "defined_max_implies_eq",
+      "description": "If the recombined maximum over defined per-partition results is non-null, then the global aggregator result is non-null and equals that maximum.",
+      "in_scope": true,
+      "lean_expr": "∀ rv, r = some rv → aggVal a = some rv"
+    },
+    {
+      "name": "defined_min_implies_eq",
+      "description": "If the recombined minimum over defined per-partition results is non-null, then the global aggregator result is non-null and equals that minimum.",
+      "in_scope": true,
+      "lean_expr": "∀ rv, r = some rv → aggVal a = some rv"
+    },
+    {
+      "name": "all_defined_equal",
+      "description": "If the recombined list of defined per-partition results is non-empty, then the global aggregator result is non-null and equals every element of the list.",
+      "in_scope": true,
+      "lean_expr": "r ≠ [] → (∃ v, aggVal a = some v ∧ ∀ x ∈ r, x = v)"
+    },
+    {
+      "name": "uniform_implies_eq",
+      "description": "If the recombined list of defined per-partition results is empty, the global result is null; if all of its elements share a single value, the global result equals that value; otherwise the relation holds vacuously.",
+      "in_scope": true,
+      "lean_expr": "(r = [] → aggVal a = none) ∧ (∀ v, r ≠ [] → (∀ x ∈ r, x = v) → aggVal a = some v)"
+    },
+    {
+      "name": "all_positive_implies_positive",
+      "description": "If the recombined list of defined per-partition results is non-empty and every element is strictly positive (and none is NaN), then the global aggregator result is defined, non-NaN, and strictly positive.",
+      "in_scope": true,
+      "lean_expr": "∀ lo hi, r = some (lo,hi) → lo > 0 → (∃ v, aggVal a = some v ∧ v > 0)"
+    },
+    {
+      "name": "all_one_implies_one",
+      "description": "If the recombined list of defined per-partition results is non-empty and every element equals one, then the global aggregator result equals one.",
+      "in_scope": true,
+      "lean_expr": "∀ lo hi, r = some (lo,hi) → (lo=1 ∧ hi=1) → aggVal a = some 1"
+    },
+    {
+      "name": "global_defined_implies_all_defined",
+      "description": "If the global aggregator result is non-null, then every per-partition result is non-null (the count of defined results equals the total number of partitions).",
+      "in_scope": true,
+      "lean_expr": "aggVal a ≠ none → r.1 = r.2"
+    },
+    {
+      "name": "sort_eq",
+      "description": "Apply sort_array to both the global array and the flattened per-partition array, then compare the two arrays elementwise (both empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).Perm r"
+    },
+    {
+      "name": "size_eq",
+      "description": "Apply array_size to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).length = r.length"
+    },
+    {
+      "name": "max_eq",
+      "description": "Apply array_max to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).max? = r.max?"
+    },
+    {
+      "name": "min_eq",
+      "description": "Apply array_min to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).min? = r.min?"
+    },
+    {
+      "name": "distinct_size_eq",
+      "description": "Apply array_distinct → array_size to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).dedup.length = r.dedup.length"
+    },
+    {
+      "name": "compact_size_eq",
+      "description": "Apply array_compact → array_size to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).length = r.length"
+    },
+    {
+      "name": "distinct_sort_eq",
+      "description": "Apply array_distinct → sort_array to both the global array and the flattened per-partition array, then compare the two arrays elementwise (both empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).dedup.Perm r.dedup"
+    },
+    {
+      "name": "compact_distinct_size_eq",
+      "description": "Apply array_compact → array_distinct → array_size to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).dedup.length = r.dedup.length"
+    },
+    {
+      "name": "compact_distinct_max_eq",
+      "description": "Apply array_compact → array_distinct → array_max to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).max? = r.max?"
+    },
+    {
+      "name": "compact_distinct_min_eq",
+      "description": "Apply array_compact → array_distinct → array_min to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).min? = r.min?"
+    },
+    {
+      "name": "sort_min_eq",
+      "description": "Apply sort_array → array_min to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).min? = r.min?"
+    },
+    {
+      "name": "sort_max_eq",
+      "description": "Apply sort_array → array_max to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).max? = r.max?"
+    },
+    {
+      "name": "compact_sort_eq",
+      "description": "Apply array_compact → sort_array to both the global array and the flattened per-partition array, then compare the two arrays elementwise (both empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).Perm r"
+    },
+    {
+      "name": "distinct_max_eq",
+      "description": "Apply array_distinct → array_max to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).max? = r.max?"
+    },
+    {
+      "name": "distinct_min_eq",
+      "description": "Apply array_distinct → array_min to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).min? = r.min?"
+    },
+    {
+      "name": "compact_distinct_sort_eq",
+      "description": "Apply array_compact → array_distinct → sort_array to both the global array and the flattened per-partition array, then compare the two arrays elementwise (both empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).dedup.Perm r.dedup"
+    },
+    {
+      "name": "compact_max_eq",
+      "description": "Apply array_compact → array_max to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).max? = r.max?"
+    },
+    {
+      "name": "compact_min_eq",
+      "description": "Apply array_compact → array_min to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).min? = r.min?"
+    },
+    {
+      "name": "shuffle_size_eq",
+      "description": "Apply shuffle → array_size to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).length = r.length"
+    },
+    {
+      "name": "sort_size_eq",
+      "description": "Apply sort_array → array_size to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).length = r.length"
+    },
+    {
+      "name": "shuffle_distinct_size_eq",
+      "description": "Apply shuffle → array_distinct → array_size to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).dedup.length = r.dedup.length"
+    },
+    {
+      "name": "sort_distinct_min_eq",
+      "description": "Apply sort_array → array_distinct → array_min to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).min? = r.min?"
+    },
+    {
+      "name": "distinct_sort_max_eq",
+      "description": "Apply array_distinct → sort_array → array_max to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).max? = r.max?"
+    },
+    {
+      "name": "compact_shuffle_size_eq",
+      "description": "Apply array_compact → shuffle → array_size to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).length = r.length"
+    },
+    {
+      "name": "sort_distinct_size_eq",
+      "description": "Apply sort_array → array_distinct → array_size to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).dedup.length = r.dedup.length"
+    },
+    {
+      "name": "compact_sort_size_eq",
+      "description": "Apply array_compact → sort_array → array_size to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).length = r.length"
+    },
+    {
+      "name": "shuffle_max_eq",
+      "description": "Apply shuffle → array_max to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).max? = r.max?"
+    },
+    {
+      "name": "shuffle_min_eq",
+      "description": "Apply shuffle → array_min to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).min? = r.min?"
+    },
+    {
+      "name": "sort_compact_max_eq",
+      "description": "Apply sort_array → array_compact → array_max to both the global array and the flattened per-partition array, then compare the resulting scalars for equality (both null/empty = equal).",
+      "in_scope": true,
+      "lean_expr": "(aggBag a).max? = r.max?"
+    }
+  ]
+}

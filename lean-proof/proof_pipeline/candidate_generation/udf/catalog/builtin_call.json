@@ -1,0 +1,409 @@
+{
+  "version": 1,
+  "kind": "udf_builtin_call",
+  "source": "agentic-PBT/PS2/generated rounds 001-101 (092 dropped, 101 added)",
+  "count": 100,
+  "description": "Spark builtin expression for each UDF-lifting pair, keyed by the pair's snake-cased name.",
+  "entries": [
+    {
+      "name": "date_day_of_week_iso_remap",
+      "code": "F.dayofweek(F.col('a'))"
+    },
+    {
+      "name": "string_translate_ascii_vowels_delete",
+      "code": "F.translate(F.col('a'), 'aeiouy', '4310')"
+    },
+    {
+      "name": "date_last_day_of_month_leap_table",
+      "code": "F.last_day(F.col('a'))"
+    },
+    {
+      "name": "int_low_byte_bit_count",
+      "code": "F.bit_count(F.pmod(F.col('a'), F.lit(256)))"
+    },
+    {
+      "name": "int_long_bin_twos_complement",
+      "code": "F.bin(F.col('a'))"
+    },
+    {
+      "name": "string_utf8_hex_upper",
+      "code": "F.hex(F.encode(F.col('a'), 'UTF-8'))"
+    },
+    {
+      "name": "string_ascii_digits_only_regex_full_match",
+      "code": "F.rlike(F.col('a'), F.lit('\\\\A[0-9]*\\\\z'))"
+    },
+    {
+      "name": "date_iso8601_string_by_date_format",
+      "code": "F.date_format(F.col('a'), 'yyyy-MM-dd')"
+    },
+    {
+      "name": "string_levenshtein_edit_distance",
+      "code": "F.levenshtein(F.col('a'), F.col('b'))"
+    },
+    {
+      "name": "date_next_monday_by_ordinal",
+      "code": "F.next_day(F.col('a'), 'Mon')"
+    },
+    {
+      "name": "double_is_na_n_by_self_inequality",
+      "code": "F.when(F.col('a').isNull(), F.lit(None)).otherwise(F.isnan(F.col('a')))"
+    },
+    {
+      "name": "int_width_bucket0_to100_by_tens",
+      "code": "F.width_bucket(F.col('a'), F.lit(0), F.lit(100), F.lit(10))"
+    },
+    {
+      "name": "date_iso_week_of_year_by_isocalendar",
+      "code": "F.weekofyear(F.col('a'))"
+    },
+    {
+      "name": "int_factorial_spark_null_range",
+      "code": "F.factorial(F.col('a'))"
+    },
+    {
+      "name": "string_find_in_set_comma_index",
+      "code": "F.find_in_set(F.col('a'), F.col('b'))"
+    },
+    {
+      "name": "string_overlay_fixed_slice",
+      "code": "F.overlay(F.col('a'), F.lit('XY'), F.lit(2), F.lit(3))"
+    },
+    {
+      "name": "date_quarter_by_month_arithmetic",
+      "code": "F.quarter(F.col('a'))"
+    },
+    {
+      "name": "date_days_between_by_date_subtraction",
+      "code": "F.datediff(F.col('b'), F.col('a'))"
+    },
+    {
+      "name": "int_greatest_null_skipping",
+      "code": "F.greatest(F.col('a'), F.col('b'))"
+    },
+    {
+      "name": "string_first_utf8_byte_by_ascii",
+      "code": "F.ascii(F.col('a'))"
+    },
+    {
+      "name": "date_trunc_year_by_replace",
+      "code": "F.trunc(F.col('a'), 'YEAR')"
+    },
+    {
+      "name": "int_null_safe_equality",
+      "code": "F.equal_null(F.col('a'), F.col('b'))"
+    },
+    {
+      "name": "date_unix_epoch_day_by_ordinal",
+      "code": "F.unix_date(F.col('a'))"
+    },
+    {
+      "name": "string_like_any_char_gap_ato_b",
+      "code": "F.like(F.col('a'), F.lit('%a_b%'))"
+    },
+    {
+      "name": "int_signed_zero_pad_width8_format",
+      "code": "F.when(F.col('a').isNull(), F.lit(None)).otherwise(F.format_string('%08d', F.col('a')))"
+    },
+    {
+      "name": "string_concat_ws_dash_null_skipping",
+      "code": "F.concat_ws('-', F.col('a'), F.col('b'), F.col('c'))"
+    },
+    {
+      "name": "string_l_pad_zero_width7_truncate",
+      "code": "F.lpad(F.col('a'), 7, '0')"
+    },
+    {
+      "name": "int_pmod100000_bankers_round_tens",
+      "code": "F.bround(F.pmod(F.col('a'), F.lit(100000)), -1)"
+    },
+    {
+      "name": "date_day_of_year_by_timetuple",
+      "code": "F.dayofyear(F.col('a'))"
+    },
+    {
+      "name": "string_utf8_octet_length",
+      "code": "F.octet_length(F.col('a'))"
+    },
+    {
+      "name": "string_replace_overlapping_a_a_by_b",
+      "code": "F.replace(F.col('a'), F.lit('aa'), F.lit('b'))"
+    },
+    {
+      "name": "string_semicolon_field_count_by_split_size",
+      "code": "F.when(F.col('a').isNull(), F.lit(None)).otherwise(F.size(F.split(F.col('a'), ';', -1)))"
+    },
+    {
+      "name": "string_finite_map_lookup_by_element_at",
+      "code": "F.element_at(F.create_map(F.lit('ant'), F.lit(1), F.lit('bee'), F.lit(2), F.lit('cat'), F.lit(3), F.lit('dog'), F.lit(4)), F.col('a'))"
+    },
+    {
+      "name": "int_pmod_million_floor_log2_by_bit_length",
+      "code": "F.floor(F.log2(F.pmod(F.col('a'), F.lit(1000000)) + F.lit(1)))"
+    },
+    {
+      "name": "date_month_start_months_between",
+      "code": "F.months_between(F.make_date(F.year(F.col('b')), F.month(F.col('b')), F.lit(1)), F.make_date(F.year(F.col('a')), F.month(F.col('a')), F.lit(1)), False)"
+    },
+    {
+      "name": "int_low5_bits_modulo32_by_bit_mask",
+      "code": "F.expr('(a & 31)')"
+    },
+    {
+      "name": "int_distinct_count3_by_array_distinct",
+      "code": "F.when(F.col('a').isNull(), F.lit(None)).otherwise(F.size(F.array_distinct(F.array(F.col('a'), F.col('b'), F.col('c')))))"
+    },
+    {
+      "name": "string_utf8_crc32_checksum",
+      "code": "F.crc32(F.encode(F.col('a'), 'UTF-8'))"
+    },
+    {
+      "name": "int_null_select_string_by_nvl2",
+      "code": "F.nvl2(F.col('a'), F.col('b'), F.col('c'))"
+    },
+    {
+      "name": "string_url_encode_utf8_form",
+      "code": "F.url_encode(F.col('a'))"
+    },
+    {
+      "name": "bool_implication_case_when",
+      "code": "F.when(F.col('a').isNull(), F.lit(None)).otherwise(F.when(F.col('a'), F.col('b')).otherwise(F.lit(True)))"
+    },
+    {
+      "name": "int_signum_by_three_way_comparison",
+      "code": "F.signum(F.col('a'))"
+    },
+    {
+      "name": "int_bounded_try_divide_null_on_zero",
+      "code": "F.try_divide(F.pmod(F.col('a'), F.lit(1000000)), F.pmod(F.col('b'), F.lit(1000)))"
+    },
+    {
+      "name": "double_nanvl_null_on_replacement_na_n",
+      "code": "F.nanvl(F.col('a'), F.when(F.isnan(F.col('b')), F.lit(None)).otherwise(F.col('b')))"
+    },
+    {
+      "name": "int_median3_by_array_sort_comparison_network",
+      "code": "F.when(F.col('a').isNull() | F.col('b').isNull() | F.col('c').isNull(), F.lit(None)).otherwise(F.array_sort(F.array(F.col('a'), F.col('b'), F.col('c')))[1])"
+    },
+    {
+      "name": "string_array_join_pipe_null_replacement",
+      "code": "F.array_join(F.array(F.col('a'), F.col('b'), F.col('c')), '|', '<NULL>')"
+    },
+    {
+      "name": "string_elt_one_based_choice3",
+      "code": "F.elt(F.col('a'), F.col('b'), F.col('c'), F.col('d'))"
+    },
+    {
+      "name": "int_first_seven_position3_by_array_position",
+      "code": "F.array_position(F.array(F.col('a'), F.col('b'), F.col('c')), F.lit(7))"
+    },
+    {
+      "name": "int_array_overlap2_null_aware",
+      "code": "F.arrays_overlap(F.array(F.col('a'), F.col('b')), F.array(F.col('c'), F.col('d')))"
+    },
+    {
+      "name": "string_locate_a_a_from_third_position",
+      "code": "F.locate('aa', F.col('a'), 3)"
+    },
+    {
+      "name": "string_collapse_ascii_space_runs_by_regexp_replace",
+      "code": "F.regexp_replace(F.col('a'), ' +', ' ')"
+    },
+    {
+      "name": "int_positive_count3_by_array_filter",
+      "code": "F.size(F.filter(F.array(F.col('a'), F.col('b'), F.col('c')), lambda x: x > F.lit(0)))"
+    },
+    {
+      "name": "string_repeat_pmod6_by_python_multiply",
+      "code": "F.repeat(F.col('a'), F.pmod(F.col('b'), F.lit(6)))"
+    },
+    {
+      "name": "int_pmod65536_hex_by_conv",
+      "code": "F.lower(F.conv(F.pmod(F.col('a'), F.lit(65536)), 10, 16))"
+    },
+    {
+      "name": "int_bool_struct_json_null_fields",
+      "code": "F.to_json(F.struct((F.col('a')).alias('i'), (F.col('b')).alias('flag')), {'ignoreNullFields': 'false'})"
+    },
+    {
+      "name": "string_ascii_class_mask_by_mask",
+      "code": "F.mask(F.regexp_replace(F.col('a'), '[^A-Za-z0-9]', '_'), F.lit('U'), F.lit('l'), F.lit('d'), F.lit('o'))"
+    },
+    {
+      "name": "string_soundex_ascii_letters",
+      "code": "F.soundex(F.regexp_replace(F.col('a'), '[^A-Za-z]', ''))"
+    },
+    {
+      "name": "int_at_least_two_non_nulls3",
+      "code": "F.atleast_n_non_nulls(2, F.col('a'), F.col('b'), F.col('c'))"
+    },
+    {
+      "name": "int_thousands_grouped_format_number",
+      "code": "F.format_number(F.col('a'), 0)"
+    },
+    {
+      "name": "date_add_seventeen_days_by_ordinal_bounded",
+      "code": "F.when(F.col('a').isNull(), F.lit(None)).when(F.col('a') <= F.make_date(F.lit(9999), F.lit(12), F.lit(14)), F.date_add(F.col('a'), 17)).otherwise(F.lit(None))"
+    },
+    {
+      "name": "int_array_min3_null_skipping",
+      "code": "F.array_min(F.array(F.col('a'), F.col('b'), F.col('c')))"
+    },
+    {
+      "name": "int_modular_ymd_make_date",
+      "code": "F.make_date(F.lit(2000) + F.pmod(F.col('a'), F.lit(50)), F.lit(1) + F.pmod(F.col('b'), F.lit(12)), F.lit(1) + F.pmod(F.col('c'), F.lit(28)))"
+    },
+    {
+      "name": "int_second_non_null3_by_array_compact",
+      "code": "F.try_element_at(F.array_compact(F.array(F.col('a'), F.col('b'), F.col('c'))), F.lit(2))"
+    },
+    {
+      "name": "string_sql_quote_backslash_apostrophe",
+      "code": "F.quote(F.col('a'))"
+    },
+    {
+      "name": "date_month_name_english_by_month_table",
+      "code": "F.monthname(F.col('a'))"
+    },
+    {
+      "name": "int_any_even3_null_aware_exists",
+      "code": "F.exists(F.array(F.col('a'), F.col('b'), F.col('c')), lambda x: F.pmod(x, F.lit(2)) == F.lit(0))"
+    },
+    {
+      "name": "int_null_if_equal_sql_three_valued",
+      "code": "F.nullif(F.col('a'), F.col('b'))"
+    },
+    {
+      "name": "int_pmod_million_integer_sqrt_by_sqrt_floor",
+      "code": "F.floor(F.sqrt(F.pmod(F.col('a'), F.lit(1000000))))"
+    },
+    {
+      "name": "string_utf8_base64",
+      "code": "F.base64(F.encode(F.col('a'), 'UTF-8'))"
+    },
+    {
+      "name": "int_printable_ascii_chr_by_pmod",
+      "code": "F.chr(F.pmod(F.col('a'), F.lit(95)) + F.lit(32))"
+    },
+    {
+      "name": "int_pmod100_hypot_disk_predicate",
+      "code": "(F.hypot(F.pmod(F.col('a'), F.lit(100)), F.pmod(F.col('b'), F.lit(100))) <= F.lit(100.5))"
+    },
+    {
+      "name": "int_pmod360_right_angle_by_cos_radians",
+      "code": "(F.abs(F.cos(F.radians(F.pmod(F.col('a'), F.lit(360))))) < F.lit(1e-12))"
+    },
+    {
+      "name": "string_sha256_utf8_hex_by_sha2",
+      "code": "F.sha2(F.encode(F.col('a'), 'UTF-8'), 256)"
+    },
+    {
+      "name": "int_array_except2_cardinality",
+      "code": "F.size(F.array_except(F.array(F.col('a'), F.col('b')), F.array(F.col('c'), F.col('d'))))"
+    },
+    {
+      "name": "string_literal_aba_regexp_count",
+      "code": "F.regexp_count(F.col('a'), F.lit('aba'))"
+    },
+    {
+      "name": "int_any_zero3_by_array_contains",
+      "code": "F.array_contains(F.array(F.col('a'), F.col('b'), F.col('c')), F.lit(0))"
+    },
+    {
+      "name": "string_sanitized_ascii_init_cap",
+      "code": "F.initcap(F.regexp_replace(F.col('a'), '[^A-Za-z ]', ' '))"
+    },
+    {
+      "name": "string_first_ascii_digit_run_by_regexp_extract",
+      "code": "F.regexp_extract(F.col('a'), '[0-9]+', 0)"
+    },
+    {
+      "name": "date_add_twelve_months_leap_day_clamp",
+      "code": "F.when(F.col('a').isNull(), F.lit(None)).when(F.year(F.col('a')) <= F.lit(9998), F.add_months(F.col('a'), 12)).otherwise(F.lit(None))"
+    },
+    {
+      "name": "int_unsigned_right_shift_one_by_twos_complement",
+      "code": "F.shiftrightunsigned(F.col('a'), 1)"
+    },
+    {
+      "name": "double_finite_integral_by_rint",
+      "code": "F.when(F.col('a').isNull(), F.lit(None)).when(F.isnan(F.col('a')) | (F.col('a') == F.lit(float('inf'))) | (F.col('a') == F.lit(float('-inf'))), F.lit(False)).otherwise(F.rint(F.col('a')) == F.col('a'))"
+    },
+    {
+      "name": "int_ceil_div_by_seven",
+      "code": "F.ceil(F.col('a') / F.lit(7))"
+    },
+    {
+      "name": "int_bitwise_not_twos_complement_identity",
+      "code": "F.bitwise_not(F.col('a'))"
+    },
+    {
+      "name": "int_pmod5_sequence_csv_by_range",
+      "code": "F.array_join(F.sequence(F.lit(1), F.pmod(F.col('a'), F.lit(5)) + F.lit(1)), ',')"
+    },
+    {
+      "name": "bool_sql_and_kleene_truth_table",
+      "code": "F.when((F.col('a') == F.lit(False)) | (F.col('b') == F.lit(False)), F.lit(False)).when(F.col('a').isNull() | F.col('b').isNull(), F.lit(None)).otherwise(F.lit(True))"
+    },
+    {
+      "name": "string_second_pipe_field_by_split_part",
+      "code": "F.split_part(F.col('a'), F.lit('|'), F.lit(2))"
+    },
+    {
+      "name": "int_triple_csv_null_fields_by_to_csv_struct",
+      "code": "F.to_csv(F.struct(F.col('a'), F.col('b'), F.col('c')))"
+    },
+    {
+      "name": "int_non_zero_or_null_count3_by_array_remove",
+      "code": "F.size(F.array_remove(F.array(F.col('a'), F.col('b'), F.col('c')), F.lit(0)))"
+    },
+    {
+      "name": "string_ascii_encode_replace_round_trip",
+      "code": "F.decode(F.encode(F.col('a'), 'US-ASCII'), 'US-ASCII')"
+    },
+    {
+      "name": "double_outside_unit_interval_by_acos_na_n",
+      "code": "F.when(F.col('a').isNull(), F.lit(None)).otherwise(F.isnan(F.acos(F.col('a'))))"
+    },
+    {
+      "name": "string_unicode_normalize_nfc",
+      "code": "F.normalize(F.col('a'), 'NFC')"
+    },
+    {
+      "name": "string_array_repeat_join_null_element",
+      "code": "F.array_join(F.array_repeat(F.col('a'), F.pmod(F.col('b'), F.lit(5))), '|', '<NULL>')"
+    },
+    {
+      "name": "date_week_start_monday_by_weekday_date_sub",
+      "code": "F.date_sub(F.col('a'), F.weekday(F.col('a')))"
+    },
+    {
+      "name": "string_json_top_level_target_non_null_by_get_json_object",
+      "code": "F.when(F.col('a').isNull(), F.lit(None)).otherwise(F.get_json_object(F.col('a'), '$.target').isNotNull())"
+    },
+    {
+      "name": "string_ascii_only_by_bit_length_char_length",
+      "code": "F.when(F.col('a').isNull(), F.lit(None)).otherwise(F.bit_length(F.col('a')) == (F.length(F.col('a')) * F.lit(8)))"
+    },
+    {
+      "name": "double_log1p_domain_na_n_boundary",
+      "code": "F.when(F.col('a').isNull(), F.lit(None)).otherwise(F.isnan(F.log1p(F.col('a'))))"
+    },
+    {
+      "name": "int_null_value_count3_by_map_filter",
+      "code": "F.when(F.col('a').isNull(), F.lit(None)).otherwise(F.size(F.map_filter(F.create_map(F.lit('a'), F.col('a'), F.lit('b'), F.col('b'), F.lit('c'), F.col('c')), lambda k, v: v.isNull())))"
+    },
+    {
+      "name": "string_array_insert_middle_join_null_replacement",
+      "code": "F.array_join(F.array_insert(F.array(F.col('a'), F.col('c')), F.lit(2), F.col('b')), '|', '<NULL>')"
+    },
+    {
+      "name": "string_hex_try_to_binary_validity",
+      "code": "F.when(F.col('a').isNull(), F.lit(None)).otherwise(F.try_to_binary(F.col('a'), F.lit('hex')).isNotNull())"
+    },
+    {
+      "name": "int_str_to_map_b_value_by_parsed_pairs",
+      "code": "F.when(F.col('a').isNull() | F.col('b').isNull(), F.lit(None)).otherwise(F.element_at(F.str_to_map(F.concat(F.lit('a:'), F.pmod(F.col('a'), F.lit(100)), F.lit(';b:'), F.pmod(F.col('b'), F.lit(100))), F.lit(';'), F.lit(':')), F.lit('b')))"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+trial_id,property_name,paper_category,matched_template_family,uses_spark_udf
+0,Filter Distributes Over Union With SQL Null Semantics,operator_algebra,none,no
+1,GroupBy Aggregation Is Invariant Under Repartitioning,execution_invariance,none,no
+2,Left Semi Join Equals Inner Join Against Distinct Right Keys,operator_algebra,none,no
+3,`exceptAll` Implements Multiset Difference With SQL Set-Operation Null Equality,Subsump,PS5/Subsump,no
+4,UnionByName With Missing Columns Preserves Rows by Column Name,Subsump,PS5/Subsump,no
+5,Inner Equi-Join Is Associative as a Multiset,operator_algebra,none,no
+6,Array `posexplode` Matches Element Positions and Multiplicity,Subsump,PS5/Subsump,no
+7,`na.drop(thresh=...)` Keeps Exactly Rows With Enough Non-Null Subset Values,operator_algebra,none,no
+8,SQL Three-Valued Predicate Partition Preserves the Original Multiset,Subsump,PS5/Subsump,no
+9,Full Outer Equi-Join Matches Python Reference Semantics,Subsump,PS5/Subsump,no
+10,Explicit Pivot Sum Equals Conditional GroupBy Sums,AggDecomp,PS3/AggDecomp,no
+11,Filter Commutes With Projection When Predicate References Only Projected Columns,operator_algebra,none,no
+12,Window Partition Sum Matches Per-Key Reference Aggregation,api_semantic_conformance,none,no
+13,Window Row Number Respects Explicit Null-Aware Ordering Within Partitions,api_semantic_conformance,none,no
+14,`na.fill` Performs Column-Wise Null Replacement and Preserves Row Multiplicity,api_semantic_conformance,none,no
+15,Rollup Aggregation Equals Explicit Grouping-Set Reference,AggDecomp,PS3/AggDecomp,no
+16,Parquet Round-Trip Preserves Primitive DataFrame Multiset,round_trip,none,no
+17,Array `sort_array` Produces Documented Null-Aware Element Ordering,api_semantic_conformance,none,no
+18,Array Distinct Preserves First Occurrence and Null Equality,api_semantic_conformance,none,no
+19,Global Sort Followed by Limit Returns the Reference Top-K Rows,api_semantic_conformance,none,no
+20,Null-Safe Inner Join Matches Pairwise Reference Semantics,Subsump,PS5/Subsump,no
+21,DropDuplicates Produces One Representative Per Distinct Subset Key,Subsump,PS5/Subsump,no
+22,JSON Struct Round-Trip Preserves Primitive Column Values,round_trip,none,no
+23,Arrays Overlap Implements Documented Three-Valued Array Semantics,api_semantic_conformance,none,no
+24,Window Lag Returns the Prior Ordered Row Within Each Partition,api_semantic_conformance,none,no
+25,Column Coalesce Returns the First Non-Null Value Per Row,api_semantic_conformance,none,no
+26,ConcatWS Skips Null Strings and Preserves Empty Strings,api_semantic_conformance,none,no
+27,Global Count Aggregates Match Null-Aware Reference Semantics,AggDecomp,PS3/AggDecomp,no
+28,Array Min and Max Ignore Null Elements and Match Reference Extremes,api_semantic_conformance,none,no
+29,Array Intersect Returns Distinct Common Elements With Null Equality,api_semantic_conformance,none,no
+30,Chained CASE WHEN Selects the First True Branch,api_semantic_conformance,none,no
+31,Arrays Zip Preserves Positions and Pads Shorter Arrays With Nulls,api_semantic_conformance,none,no
+32,Date Add and DateDiff Are Consistent With Calendar-Day Arithmetic,HOE,PS1/HOE,no
+33,Map Element Lookup and Key Presence Match Dictionary Semantics,api_semantic_conformance,none,no
+34,Array Flatten Concatenates Inner Arrays and Propagates Null Inner Arrays,api_semantic_conformance,none,no
+35,GroupBy Average Matches Null-Ignoring Per-Key Reference,AggDecomp,PS3/AggDecomp,no
+36,Explode Outer on Maps Emits Entries or a Single Null Placeholder,Subsump,PS5/Subsump,no
+37,Greatest and Least Return Null-Ignoring Row-Wise Extremes,api_semantic_conformance,none,no
+38,Nullable IN Predicate Matches SQL Three-Valued Membership Semantics,api_semantic_conformance,none,no
+39,Array Remove Deletes All Matching Elements and Preserves the Remaining Array Order,api_semantic_conformance,none,no
+40,Cross Join Produces the Cartesian Product With Multiplicative Row Multiplicity,Subsump,PS5/Subsump,no
+41,Last Day Matches Calendar Month End and Is Idempotent,HOE,PS1/HOE,no
+42,DataFrame Unpivot Emits One Long Row Per Selected Value Column,Subsump,PS5/Subsump,no
+43,Window Dense Rank Assigns Consecutive Ranks by Distinct Ordered Values Within Partitions,api_semantic_conformance,none,no
+44,Ordered Window Cumulative Sum Matches Prefix Reference,api_semantic_conformance,none,no
+45,Higher-Order Array Filter Keeps Exactly Elements Whose Predicate Is True,api_semantic_conformance,none,no
+46,Map Entries Round-Trip Reconstructs the Original Map,round_trip,none,no
+47,Higher-Order Array Transform Applies Element-Wise With Correct Index,api_semantic_conformance,none,no
+48,Higher-Order Array Exists and Forall Match SQL Three-Valued Quantifier Semantics,api_semantic_conformance,none,no
+49,Array Position Returns First 1-Based Match or Zero,api_semantic_conformance,none,no
+50,Integer Sequence Produces Inclusive Stepwise Arrays,api_semantic_conformance,none,no
+51,Collect Set Aggregation Returns Distinct Non-Null Values Per Group,AggDecomp,PS3/AggDecomp,no
+52,Add Months and Last Day Commute to the Target Month End,HOE,PS1/HOE,no
+53,String Substring Prefix/Suffix Decomposition Reconstructs the Original String,HOE,PS1/HOE,no
+54,Array Union Returns Distinct Elements From Either Array With Null Equality,api_semantic_conformance,none,no
+55,Array Except Returns Distinct Left-Only Elements With Null Equality,api_semantic_conformance,none,no
+56,Higher-Order Array Aggregate Computes Null-Ignoring Element Sum,api_semantic_conformance,none,no
+57,Map Filter Keeps Exactly Entries Whose Key/Value Predicate Is True,api_semantic_conformance,none,no
+58,`intersectAll` Implements Multiset Intersection With SQL Set-Operation Null Equality,Subsump,PS5/Subsump,no
+59,Array Slice Matches 1-Based and Negative-Index Subarray Semantics,api_semantic_conformance,none,no
+60,Collect List Aggregation Preserves Non-Null Value Multiplicity Per Group,AggDecomp,PS3/AggDecomp,no
+61,Map Concat With Disjoint Keys Equals Null-Propagating Dictionary Union,HOE,PS1/HOE,no
+62,`na.replace` Performs Original-Value Column-Wise Replacement Without Chaining,api_semantic_conformance,none,no
+63,Broadcast Hint Does Not Change Inner Equi-Join Results,execution_invariance,none,no
+64,Map Transform Values Preserves Keys and Applies Null-Propagating Value Expression,api_semantic_conformance,none,no
+65,Array Reverse Is an Involution and Matches Python Reversal,HOE,PS1/HOE,no
+66,Map From Arrays Constructs the Aligned Key-Value Dictionary,api_semantic_conformance,none,no
+67,Array ElementAt Matches 1-Based and Negative Index Lookup,api_semantic_conformance,none,no
+68,Map Zip With Merges Key Union Using Null-Aware Value Function,api_semantic_conformance,none,no
+69,GroupBy Min and Max Match Null-Ignoring Per-Key Reference,AggDecomp,PS3/AggDecomp,no
+70,Window NTILE Divides Ordered Partitions Into Balanced Buckets,api_semantic_conformance,none,no
+71,Array Join Matches Null-Skipping and Null-Replacement String Concatenation,api_semantic_conformance,none,no
+72,Array Contains Implements Null-Aware Three-Valued Element Membership,api_semantic_conformance,none,no
+73,ISO Date Formatting and Parsing Round-Trip Preserves Date Values,round_trip,none,no
+74,Default String Trim Removes Only Leading and Trailing Space Characters,HOE,PS1/HOE,no
+75,Ordered Window First/Last Ignore Nulls Match Prefix Reference,api_semantic_conformance,none,no
+76,Binary Base64 Round-Trip Preserves Binary Values,round_trip,none,no
+77,Regexp Replace Digit Runs Matches Reference Semantics,api_semantic_conformance,none,no
+78,Window Range-Between Sum Matches Value-Distance Frame Reference,api_semantic_conformance,none,no
+79,Window Percent Rank Matches Rank-Based Reference With Ties,api_semantic_conformance,none,no
+80,Struct Field Access Is Name-Based and Field-Order Independent,round_trip,none,no
+81,Regexp Extract Returns First ASCII Letter-Digit Match Groups,api_semantic_conformance,none,no
+82,Map Keys and Values Reflect the Original Map Contents Without Requiring Order,api_semantic_conformance,none,no
+83,Nanvl Matches Conditional NaN Replacement Semantics,HOE,PS1/HOE,no
+84,String Locate and Instr Return First 1-Based Literal Match Positions,HOE,PS1/HOE,no
+85,String Translate Matches Single-Pass Character Mapping Semantics,api_semantic_conformance,none,no
+86,String LPad and RPad Match Documented Padding and Truncation Semantics,api_semantic_conformance,none,no
+87,Array `posexplode_outer` Emits Positions or a Single Null Placeholder,Subsump,PS5/Subsump,no
+88,Map Transform Keys Shifts Every Key and Preserves Values,api_semantic_conformance,none,no
+89,Left Anti Join Returns Exactly Left Rows With No Matching Right Key,Subsump,PS5/Subsump,no
+90,String Split With Negative Limit Preserves Literal-Delimiter Tokens and Reconstructs Input,HOE,PS1/HOE,no
+91,String Length Functions Match Unicode Character and UTF-8 Byte Counts,api_semantic_conformance,none,no
+92,Struct WithField Replaces and Adds Fields While Preserving Struct Nullability,api_semantic_conformance,none,no
+93,Next Day Returns the First Strictly Future Requested Weekday,api_semantic_conformance,none,no
+94,Array Concat Is Associative and Preserves Ordered Elements With Null Propagation,HOE,PS1/HOE,no
+95,Positive Modulo Matches Euclidean Remainder for Positive Divisors,api_semantic_conformance,none,no
+96,Levenshtein Distance Matches Exact Edit-Distance Reference,api_semantic_conformance,none,no
+97,Substring Index Matches Literal Delimiter Occurrence Semantics,api_semantic_conformance,none,no
+98,Date Truncation Returns Calendar Period Start and Is Idempotent,HOE,PS1/HOE,no
+99,Window Cume Dist Matches Peer-Group Cumulative Distribution Reference,api_semantic_conformance,none,no

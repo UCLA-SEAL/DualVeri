@@ -1,0 +1,16 @@
+bulk_run
+bulk_run_*
+experiments
+RQ2/datafusion-comet
+RQ2/jars/
+RQ2/diversity/plans/*
+RQ2/diversity/comet_data/*.parquet
+RQ2/diversity/semantic_exprs/*
+RQ2/diversity/operators/*
+RQ2/diversity/unique_plans/*
+RQ2/coverage/dumps/*/dump_*.exec
+RQ2/coverage/dumps/*/*.exec
+RQ2/coverage/dumps/*/*.log
+*.jar
+__pycache__/
+*.pyc

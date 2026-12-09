@@ -1,0 +1,105 @@
+class P72InlineArrayStructRowsFlattenFields(OperatorSpec):
+    op_name = "inline"
+    min_version = "3.4"
+    is_binary = False
+
+    def decide_parameters(self, ctx=None, sink_name="", **kwargs):
+        import random
+        self._i0 = random.randint(-100, 100)
+        self._i1 = random.randint(-100, 100)
+        self._s0 = random.choice(["alpha", "beta", "", "spark", "inline"])
+        self._s1 = random.choice(["gamma", "delta", "struct", "array", ""])
+        return self
+
+    def emit_listing_check(self, sink, indented, q2_expr=""):
+        _i0 = getattr(self, "_i0", 1)
+        _i1 = getattr(self, "_i1", 2)
+        _s0 = getattr(self, "_s0", "alpha")
+        _s1 = getattr(self, "_s1", "beta")
+        return [
+            f"_p72_i0 = {_i0!r}",
+            f"_p72_i1 = {_i1!r}",
+            f"_p72_s0 = {_s0!r}",
+            f"_p72_s1 = {_s1!r}",
+            "",
+            "def _p72_qname(_name):",
+            "    return '`' + _name.replace('`', '``') + '`'",
+            "",
+            "def _p72_fresh(_base, _taken):",
+            "    _name = _base",
+            "    while _name in _taken:",
+            "        _name = _name + '_x'",
+            "    _taken.add(_name)",
+            "    return _name",
+            "",
+            "def _p72_with_array(_df):",
+            "    _cols = list(_df.columns)",
+            "    _taken = set(_cols)",
+            "    _arr_name = _p72_fresh('__p72_arr', _taken)",
+            "    _f0 = _p72_fresh('__p72_f0', _taken)",
+            "    _f1 = _p72_fresh('__p72_f1', _taken)",
+            "    _arr_type = ArrayType(StructType([",
+            "        StructField(_f0, IntegerType(), True),",
+            "        StructField(_f1, StringType(), True),",
+            "    ]), True)",
+            "    _st0 = F.struct(",
+            "        F.lit(_p72_i0).cast('int').alias(_f0),",
+            "        F.lit(_p72_s0).cast('string').alias(_f1),",
+            "    )",
+            "    _st1 = F.struct(",
+            "        F.lit(_p72_i1).cast('int').alias(_f0),",
+            "        F.lit(_p72_s1).cast('string').alias(_f1),",
+            "    )",
+            "    _null_arr = F.lit(None).cast(_arr_type)",
+            "    _empty_arr = F.array().cast(_arr_type)",
+            "    _one_arr = F.array(_st0).cast(_arr_type)",
+            "    _two_arr = F.array(_st0, _st1).cast(_arr_type)",
+            "    if _cols and len(set(_cols)) == len(_cols):",
+            "        _hash_inputs = [",
+            "            F.coalesce(F.col(_p72_qname(_c)).cast('string'), F.lit('<NULL>'))",
+            "            for _c in _cols",
+            "        ]",
+            "        _bucket = F.pmod(F.xxhash64(*_hash_inputs), F.lit(4))",
+            "    else:",
+            "        _bucket = F.lit(3)",
+            "    _arr_expr = (F.when(_bucket == F.lit(0), _null_arr)",
+            "                 .when(_bucket == F.lit(1), _empty_arr)",
+            "                 .when(_bucket == F.lit(2), _one_arr)",
+            "                 .otherwise(_two_arr))",
+            "    return _df.select('*', _arr_expr.alias(_arr_name)), _arr_name, _f0, _f1",
+            "",
+            "def _p72_actual(_df):",
+            "    _df2, _arr_name, _f0, _f1 = _p72_with_array(_df)",
+            "    return _df2.select('*', F.inline(F.col(_p72_qname(_arr_name))))",
+            "",
+            "def _p72_expected(_df):",
+            "    _df2, _arr_name, _f0, _f1 = _p72_with_array(_df)",
+            "    _s_taken = set(_df2.columns)",
+            "    _s_taken.add(_f0)",
+            "    _s_taken.add(_f1)",
+            "    _s_name = _p72_fresh('__p72_struct', _s_taken)",
+            "    _exploded = _df2.select('*', F.explode(F.col(_p72_qname(_arr_name))).alias(_s_name))",
+            "    return (_exploded",
+            "            .select('*',",
+            "                    F.col(_p72_qname(_s_name) + '.' + _p72_qname(_f0)).alias(_f0),",
+            "                    F.col(_p72_qname(_s_name) + '.' + _p72_qname(_f1)).alias(_f1))",
+            "            .drop(_s_name))",
+            "",
+            "def _run_q():",
+            *indented,
+            f"    _base = {sink}.cache()",
+            "    _base.count()",
+            "    try:",
+            "        _actual = _p72_actual(_base).collect()",
+            "        _expected = _p72_expected(_base).collect()",
+            "    finally:",
+            "        _base.unpersist()",
+            "    return _actual, _expected",
+            "",
+            "from pbt.util import compare_collected",
+            "_actual, _expected = _run_q()",
+            "assert len(_actual) == len(_expected), (",
+            "    f'inline listing violated: count {len(_actual)} != expected {len(_expected)}')",
+            "_ok, _msg = compare_collected(_actual, _expected)",
+            "assert _ok, f'inline listing violated: {_msg}'",
+        ]

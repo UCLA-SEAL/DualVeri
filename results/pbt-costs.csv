@@ -1,0 +1,13 @@
+family,configuration,reported_cost_usd_per_property
+HOE,Template,0.027
+HOE,GenOnly,0.120
+HOE,NoTemp,0.175
+UDF,Template,0.034
+UDF,GenOnly,0.160
+UDF,NoTemp,0.197
+AggDecomp,Template,0.061
+AggDecomp,GenOnly,0.125
+AggDecomp,NoTemp,0.152
+Subsump,Template,0.151
+Subsump,GenOnly,0.169
+Subsump,NoTemp,0.197

@@ -1,0 +1,10 @@
+pyspark==4.1.1
+pyarrow==24.0.0
+matplotlib==3.10.8
+numpy==2.4.3
+openai==2.32.0
+strands-agents[openai]==1.45.0
+hypothesis==6.152.1
+mcp==1.28.1
+rich==15.0.0
+uv==0.13.13

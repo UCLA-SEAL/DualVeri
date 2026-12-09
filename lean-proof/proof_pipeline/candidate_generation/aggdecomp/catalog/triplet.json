@@ -1,0 +1,818 @@
+{
+  "version": 1,
+  "kind": "aggdecomp_triplet_generalized",
+  "description": "Round-to-triplet mapping for agentic-PBT/PS3/generated rounds 001-100. Each entry references one aggregator, recombine, and relation entry.",
+  "entries": [
+    {
+      "aggregator": "count_distinct",
+      "recombine": "array_max",
+      "relation": "geq",
+      "round_number": "round_001",
+      "round_name": "CountDistinctGeqPartitionMax",
+      "in_scope": true
+    },
+    {
+      "aggregator": "count_if",
+      "recombine": "array_max",
+      "relation": "geq",
+      "round_number": "round_002",
+      "round_name": "CountIfGeqPartitionMax",
+      "in_scope": true
+    },
+    {
+      "aggregator": "regr_count",
+      "recombine": "array_max",
+      "relation": "geq",
+      "round_number": "round_003",
+      "round_name": "RegrCountGeqPartitionMax",
+      "in_scope": true
+    },
+    {
+      "aggregator": "var_pop",
+      "recombine": "array_min",
+      "relation": "geq",
+      "round_number": "round_004",
+      "round_name": "VarPopGeqPartitionMin",
+      "in_scope": true
+    },
+    {
+      "aggregator": "stddev_pop",
+      "recombine": "array_min",
+      "relation": "geq",
+      "round_number": "round_005",
+      "round_name": "StddevPopGeqPartitionMin",
+      "in_scope": true
+    },
+    {
+      "aggregator": "avg",
+      "recombine": "min_max_bounds",
+      "relation": "bounded",
+      "round_number": "round_006",
+      "round_name": "AvgBoundedByPartitionAvgs",
+      "in_scope": true
+    },
+    {
+      "aggregator": "median",
+      "recombine": "min_max_bounds",
+      "relation": "bounded",
+      "round_number": "round_007",
+      "round_name": "MedianBoundedByPartitionMedians",
+      "in_scope": true
+    },
+    {
+      "aggregator": "regr_sxx",
+      "recombine": "array_max",
+      "relation": "geq",
+      "round_number": "round_008",
+      "round_name": "RegrSxxGeqPartitionMax",
+      "in_scope": true
+    },
+    {
+      "aggregator": "regr_avgx",
+      "recombine": "min_max_bounds",
+      "relation": "bounded",
+      "round_number": "round_009",
+      "round_name": "RegrAvgxBoundedByPartitionRegrAvgx",
+      "in_scope": true
+    },
+    {
+      "aggregator": "regr_avgy",
+      "recombine": "min_max_bounds",
+      "relation": "bounded",
+      "round_number": "round_010",
+      "round_name": "RegrAvgyBoundedByPartitionRegrAvgy",
+      "in_scope": true
+    },
+    {
+      "aggregator": "min_by",
+      "recombine": "array_min",
+      "relation": "eq",
+      "round_number": "round_011",
+      "round_name": "MinBySelfEqualsPartitionMinBySelf",
+      "in_scope": true
+    },
+    {
+      "aggregator": "max_by",
+      "recombine": "array_max",
+      "relation": "eq",
+      "round_number": "round_012",
+      "round_name": "MaxBySelfEqualsPartitionMaxBySelf",
+      "in_scope": true
+    },
+    {
+      "aggregator": "regr_syy",
+      "recombine": "array_max",
+      "relation": "geq",
+      "round_number": "round_013",
+      "round_name": "RegrSyyGeqPartitionMax",
+      "in_scope": true
+    },
+    {
+      "aggregator": "try_avg",
+      "recombine": "min_max_bounds",
+      "relation": "bounded",
+      "round_number": "round_014",
+      "round_name": "TryAvgBoundedByPartitionTryAvgs",
+      "in_scope": false,
+      "out_reason": "aggregator 'try_avg': overflow→null not representable in the unbounded-Int/Real model"
+    },
+    {
+      "aggregator": "sum_distinct_nonneg",
+      "recombine": "array_max",
+      "relation": "geq",
+      "round_number": "round_015",
+      "round_name": "SumDistinctNonNegativeGeqPartitionMax",
+      "in_scope": true
+    },
+    {
+      "aggregator": "covar_pop",
+      "recombine": "array_min",
+      "relation": "geq",
+      "round_number": "round_016",
+      "round_name": "CovarPopSelfGeqPartitionMin",
+      "in_scope": true
+    },
+    {
+      "aggregator": "percentile_approx_p0",
+      "recombine": "array_min",
+      "relation": "eq",
+      "round_number": "round_017",
+      "round_name": "PercentileApproxZeroEqualsPartitionMin",
+      "in_scope": true
+    },
+    {
+      "aggregator": "regr_sxy",
+      "recombine": "array_max",
+      "relation": "geq",
+      "round_number": "round_018",
+      "round_name": "RegrSxySelfGeqPartitionMax",
+      "in_scope": true
+    },
+    {
+      "aggregator": "first_ignore_nulls",
+      "recombine": "compact_list",
+      "relation": "membership_ignore_nulls",
+      "round_number": "round_019",
+      "round_name": "FirstIgnoreNullsInPartitionFirsts",
+      "in_scope": false,
+      "out_reason": "aggregator 'first_ignore_nulls': order-dependent — nondeterministic without ORDER BY; list order is a meaningless artifact"
+    },
+    {
+      "aggregator": "last_ignore_nulls",
+      "recombine": "compact_list",
+      "relation": "membership_ignore_nulls",
+      "round_number": "round_020",
+      "round_name": "LastIgnoreNullsInPartitionLasts",
+      "in_scope": false,
+      "out_reason": "aggregator 'last_ignore_nulls': order-dependent — nondeterministic without ORDER BY"
+    },
+    {
+      "aggregator": "corr",
+      "recombine": "array_max",
+      "relation": "defined_max_implies_eq",
+      "round_number": "round_021",
+      "round_name": "CorrSelfDefinedPartitionImpliesGlobalCorr",
+      "in_scope": true
+    },
+    {
+      "aggregator": "regr_slope",
+      "recombine": "array_max",
+      "relation": "defined_max_implies_eq",
+      "round_number": "round_022",
+      "round_name": "RegrSlopeSelfDefinedPartitionEqualsGlobal",
+      "in_scope": true
+    },
+    {
+      "aggregator": "regr_r2",
+      "recombine": "array_min",
+      "relation": "defined_min_implies_eq",
+      "round_number": "round_023",
+      "round_name": "RegrR2SelfDefinedPartitionImpliesGlobalR2One",
+      "in_scope": true
+    },
+    {
+      "aggregator": "mode",
+      "recombine": "compact_distinct_list",
+      "relation": "uniform_implies_eq",
+      "round_number": "round_024",
+      "round_name": "ModeDeterministicUniformPartitionModesEqualsGlobal",
+      "in_scope": true
+    },
+    {
+      "aggregator": "product",
+      "recombine": "min_max_bounds",
+      "relation": "all_positive_implies_positive",
+      "round_number": "round_025",
+      "round_name": "ProductPositivePartitionProductsImpliesGlobalPositive",
+      "in_scope": true
+    },
+    {
+      "aggregator": "any_value",
+      "recombine": "compact_list",
+      "relation": "null_iff_empty",
+      "round_number": "round_026",
+      "round_name": "AnyValueIgnoreNullsNullIffPartitionAnyValuesEmpty",
+      "in_scope": false,
+      "out_reason": "aggregator 'any_value': nondeterministic — not a function of the data, no faithful value"
+    },
+    {
+      "aggregator": "skewness",
+      "recombine": "compact_list",
+      "relation": "nonempty_implies_defined",
+      "round_number": "round_027",
+      "round_name": "SkewnessDefinedPartitionImpliesGlobalDefined",
+      "in_scope": true
+    },
+    {
+      "aggregator": "regr_intercept",
+      "recombine": "compact_list",
+      "relation": "all_defined_equal",
+      "round_number": "round_028",
+      "round_name": "RegrInterceptSelfDefinedPartitionsEqualGlobal",
+      "in_scope": true
+    },
+    {
+      "aggregator": "stddev_samp",
+      "recombine": "compact_list",
+      "relation": "nonempty_implies_defined",
+      "round_number": "round_029",
+      "round_name": "StddevSampDefinedIfAnyPartitionStddevSampDefined",
+      "in_scope": true
+    },
+    {
+      "aggregator": "var_samp",
+      "recombine": "compact_list",
+      "relation": "nonempty_implies_defined",
+      "round_number": "round_030",
+      "round_name": "VarSampDefinedIfAnyPartitionVarSampDefined",
+      "in_scope": true
+    },
+    {
+      "aggregator": "kurtosis",
+      "recombine": "compact_list",
+      "relation": "nonempty_implies_defined",
+      "round_number": "round_031",
+      "round_name": "KurtosisDefinedPartitionImpliesGlobalDefined",
+      "in_scope": true
+    },
+    {
+      "aggregator": "covar_samp",
+      "recombine": "compact_list",
+      "relation": "nonempty_implies_defined",
+      "round_number": "round_032",
+      "round_name": "CovarSampSelfDefinedIfAnyPartitionCovarSampDefined",
+      "in_scope": true
+    },
+    {
+      "aggregator": "try_sum_nonneg",
+      "recombine": "array_max",
+      "relation": "geq",
+      "round_number": "round_033",
+      "round_name": "TrySumNonNegativeProjectionDefinedGeqPartitionMax",
+      "in_scope": false,
+      "out_reason": "aggregator 'try_sum_nonneg': overflow→null not representable"
+    },
+    {
+      "aggregator": "percentile_approx_p1",
+      "recombine": "array_max",
+      "relation": "eq",
+      "round_number": "round_034",
+      "round_name": "PercentileApproxOneEqualsPartitionMax",
+      "in_scope": true
+    },
+    {
+      "aggregator": "count_if",
+      "recombine": "array_max",
+      "relation": "zero_iff_max_zero",
+      "round_number": "round_035",
+      "round_name": "CountIfPositiveZeroIffPartitionMaxZero",
+      "in_scope": true
+    },
+    {
+      "aggregator": "stddev_pop",
+      "recombine": "compact_list",
+      "relation": "null_iff_empty",
+      "round_number": "round_036",
+      "round_name": "StddevPopNullIffNoPartitionStddevPop",
+      "in_scope": true
+    },
+    {
+      "aggregator": "avg",
+      "recombine": "compact_list",
+      "relation": "null_iff_empty",
+      "round_number": "round_037",
+      "round_name": "AvgNullIffNoPartitionAvg",
+      "in_scope": true
+    },
+    {
+      "aggregator": "count_distinct",
+      "recombine": "array_max",
+      "relation": "zero_iff_max_zero",
+      "round_number": "round_038",
+      "round_name": "CountDistinctZeroIffPartitionMaxZero",
+      "in_scope": true
+    },
+    {
+      "aggregator": "covar_pop",
+      "recombine": "compact_list",
+      "relation": "null_iff_empty",
+      "round_number": "round_039",
+      "round_name": "CovarPopSelfDefinedIffAnyPartitionCovarPopDefined",
+      "in_scope": true
+    },
+    {
+      "aggregator": "regr_count",
+      "recombine": "array_max",
+      "relation": "zero_iff_max_zero",
+      "round_number": "round_040",
+      "round_name": "RegrCountSelfZeroIffPartitionMaxZero",
+      "in_scope": true
+    },
+    {
+      "aggregator": "var_pop",
+      "recombine": "compact_list",
+      "relation": "null_iff_empty",
+      "round_number": "round_041",
+      "round_name": "VarPopNullIffNoPartitionVarPop",
+      "in_scope": true
+    },
+    {
+      "aggregator": "median",
+      "recombine": "compact_list",
+      "relation": "null_iff_empty",
+      "round_number": "round_042",
+      "round_name": "MedianNullIffNoPartitionMedian",
+      "in_scope": true
+    },
+    {
+      "aggregator": "product",
+      "recombine": "compact_list",
+      "relation": "null_iff_empty",
+      "round_number": "round_043",
+      "round_name": "ProductNullIffPartitionProductsAllNull",
+      "in_scope": true
+    },
+    {
+      "aggregator": "first_ignore_nulls",
+      "recombine": "compact_list",
+      "relation": "null_iff_empty",
+      "round_number": "round_044",
+      "round_name": "FirstIgnoreNullsNullIffPartitionFirstsEmpty",
+      "in_scope": false,
+      "out_reason": "aggregator 'first_ignore_nulls': order-dependent — nondeterministic without ORDER BY; list order is a meaningless artifact"
+    },
+    {
+      "aggregator": "regr_avgx",
+      "recombine": "compact_list",
+      "relation": "null_iff_empty",
+      "round_number": "round_045",
+      "round_name": "RegrAvgxSelfNullIffPartitionRegrAvgxsEmpty",
+      "in_scope": true
+    },
+    {
+      "aggregator": "sum_distinct",
+      "recombine": "compact_list",
+      "relation": "null_iff_empty",
+      "round_number": "round_046",
+      "round_name": "SumDistinctNullIffPartitionSumDistinctsEmpty",
+      "in_scope": true
+    },
+    {
+      "aggregator": "regr_avgy",
+      "recombine": "compact_list",
+      "relation": "null_iff_empty",
+      "round_number": "round_047",
+      "round_name": "RegrAvgySelfNullIffPartitionRegrAvgysEmpty",
+      "in_scope": true
+    },
+    {
+      "aggregator": "regr_syy",
+      "recombine": "compact_list",
+      "relation": "null_iff_empty",
+      "round_number": "round_048",
+      "round_name": "RegrSyySelfNullIffPartitionRegrSyysEmpty",
+      "in_scope": true
+    },
+    {
+      "aggregator": "regr_sxx",
+      "recombine": "compact_list",
+      "relation": "null_iff_empty",
+      "round_number": "round_049",
+      "round_name": "RegrSxxNullIffPartitionRegrSxxsEmpty",
+      "in_scope": true
+    },
+    {
+      "aggregator": "mode",
+      "recombine": "min_max_bounds",
+      "relation": "bounded",
+      "round_number": "round_050",
+      "round_name": "ModeBooleanDeterministicBoundedByPartitionModes",
+      "in_scope": true
+    },
+    {
+      "aggregator": "regr_sxy",
+      "recombine": "compact_list",
+      "relation": "null_iff_empty",
+      "round_number": "round_051",
+      "round_name": "RegrSxySelfNullIffPartitionRegrSxysEmpty",
+      "in_scope": true
+    },
+    {
+      "aggregator": "try_avg",
+      "recombine": "compact_list",
+      "relation": "null_iff_empty",
+      "round_number": "round_052",
+      "round_name": "TryAvgNullIffPartitionTryAvgsEmpty",
+      "in_scope": false,
+      "out_reason": "aggregator 'try_avg': overflow→null not representable in the unbounded-Int/Real model"
+    },
+    {
+      "aggregator": "last_respect_nulls",
+      "recombine": "compact_list_and_null_flag",
+      "relation": "nullsafe_member",
+      "round_number": "round_053",
+      "round_name": "LastRespectNullsInPartitionLasts",
+      "in_scope": false,
+      "out_reason": "aggregator 'last_respect_nulls': order-dependent — nondeterministic without ORDER BY"
+    },
+    {
+      "aggregator": "max_by",
+      "recombine": "compact_list",
+      "relation": "null_iff_empty",
+      "round_number": "round_054",
+      "round_name": "MaxBySelfNullIffPartitionMaxBysEmpty",
+      "in_scope": true
+    },
+    {
+      "aggregator": "min_by",
+      "recombine": "compact_list",
+      "relation": "null_iff_empty",
+      "round_number": "round_055",
+      "round_name": "MinBySelfNullIffPartitionMinBysEmpty",
+      "in_scope": true
+    },
+    {
+      "aggregator": "var_samp",
+      "recombine": "compact_list",
+      "relation": "nonempty_implies_defined_nonneg",
+      "round_number": "round_056",
+      "round_name": "VarSampAnyPartitionDefinedImpliesGlobalNonNegative",
+      "in_scope": true
+    },
+    {
+      "aggregator": "try_sum_nonnull_nonneg",
+      "recombine": "defined_count_and_total",
+      "relation": "global_defined_implies_all_defined",
+      "round_number": "round_057",
+      "round_name": "TrySumNonNegativeGlobalDefinedImpliesPartitionsDefined",
+      "in_scope": false,
+      "out_reason": "aggregator 'try_sum_nonnull_nonneg': overflow→null not representable"
+    },
+    {
+      "aggregator": "covar_samp",
+      "recombine": "compact_list",
+      "relation": "nonempty_implies_defined_nonneg",
+      "round_number": "round_058",
+      "round_name": "CovarSampSelfAnyPartitionDefinedImpliesGlobalNonNegative",
+      "in_scope": true
+    },
+    {
+      "aggregator": "stddev_samp",
+      "recombine": "compact_list",
+      "relation": "nonempty_implies_defined_nonneg",
+      "round_number": "round_059",
+      "round_name": "StddevSampPartitionDefinedImpliesGlobalNonNegative",
+      "in_scope": true
+    },
+    {
+      "aggregator": "regr_r2",
+      "recombine": "array_max",
+      "relation": "defined_max_implies_eq",
+      "round_number": "round_060",
+      "round_name": "RegrR2SelfDefinedPartitionMaxEqualsGlobal",
+      "in_scope": true
+    },
+    {
+      "aggregator": "skewness",
+      "recombine": "compact_list",
+      "relation": "null_iff_empty",
+      "round_number": "round_061",
+      "round_name": "SkewnessNullIffPartitionSkewnessesEmpty",
+      "in_scope": true
+    },
+    {
+      "aggregator": "regr_intercept",
+      "recombine": "array_min",
+      "relation": "defined_min_implies_eq",
+      "round_number": "round_062",
+      "round_name": "RegrInterceptSelfAnyPartitionDefinedEqualsPartitionMin",
+      "in_scope": true
+    },
+    {
+      "aggregator": "regr_slope",
+      "recombine": "array_max",
+      "relation": "defined_max_implies_eq",
+      "round_number": "round_063",
+      "round_name": "RegrSlopeSelfAnyPartitionDefinedEqualsPartitionMax",
+      "in_scope": true
+    },
+    {
+      "aggregator": "kurtosis",
+      "recombine": "compact_list",
+      "relation": "nonempty_implies_defined_geq_neg2",
+      "round_number": "round_064",
+      "round_name": "KurtosisAnyPartitionDefinedImpliesGlobalAtLeastMinusTwo",
+      "in_scope": true
+    },
+    {
+      "aggregator": "any_value",
+      "recombine": "compact_distinct_list",
+      "relation": "membership_ignore_nulls",
+      "round_number": "round_065",
+      "round_name": "AnyValueIgnoreNullsMemberOfPartitionAnyValues",
+      "in_scope": false,
+      "out_reason": "aggregator 'any_value': nondeterministic — not a function of the data, no faithful value"
+    },
+    {
+      "aggregator": "corr",
+      "recombine": "array_min",
+      "relation": "defined_min_implies_eq",
+      "round_number": "round_066",
+      "round_name": "CorrSelfNondegeneratePartitionsEqualsPartitionMin",
+      "in_scope": true
+    },
+    {
+      "aggregator": "mode",
+      "recombine": "compact_list",
+      "relation": "null_iff_empty",
+      "round_number": "round_067",
+      "round_name": "ModeDeterministicNullIffPartitionModesEmpty",
+      "in_scope": true
+    },
+    {
+      "aggregator": "product",
+      "recombine": "min_max_bounds",
+      "relation": "all_one_implies_one",
+      "round_number": "round_068",
+      "round_name": "ProductOneIfPartitionProductsAllOne",
+      "in_scope": true
+    },
+    {
+      "aggregator": "avg",
+      "recombine": "compact_distinct_list",
+      "relation": "uniform_implies_eq",
+      "round_number": "round_069",
+      "round_name": "AvgUniformPartitionAvgsEqualsGlobal",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "sort_eq",
+      "round_number": "round_070",
+      "round_name": "ArrayAggSortedFlattenEqualsGlobal",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "size_eq",
+      "round_number": "round_071",
+      "round_name": "ArrayAggSizeFlattenEqualsGlobalSize",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "max_eq",
+      "round_number": "round_072",
+      "round_name": "ArrayAggMaxFlattenEqualsGlobalMax",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "min_eq",
+      "round_number": "round_073",
+      "round_name": "ArrayAggMinFlattenEqualsGlobalMin",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "distinct_size_eq",
+      "round_number": "round_074",
+      "round_name": "ArrayAggDistinctSizeFlattenEqualsGlobalDistinctSize",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "compact_size_eq",
+      "round_number": "round_075",
+      "round_name": "ArrayAggCompactFlattenSizeEqualsGlobalCompactSize",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "distinct_sort_eq",
+      "round_number": "round_076",
+      "round_name": "ArrayAggDistinctSortedFlattenEqualsGlobalDistinctSorted",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "compact_distinct_size_eq",
+      "round_number": "round_077",
+      "round_name": "ArrayAggCompactDistinctSizeFlattenEqualsGlobalCompactDistinctSize",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "compact_distinct_max_eq",
+      "round_number": "round_078",
+      "round_name": "ArrayAggCompactDistinctMaxFlattenEqualsGlobalCompactDistinctMax",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "compact_distinct_min_eq",
+      "round_number": "round_079",
+      "round_name": "ArrayAggCompactDistinctMinFlattenEqualsGlobalCompactDistinctMin",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "sort_min_eq",
+      "round_number": "round_080",
+      "round_name": "ArrayAggSortedMinFlattenEqualsGlobalSortedMin",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "sort_max_eq",
+      "round_number": "round_081",
+      "round_name": "ArrayAggSortedMaxFlattenEqualsGlobalSortedMax",
+      "in_scope": true
+    },
+    {
+      "aggregator": "first_respect_nulls",
+      "recombine": "compact_list",
+      "relation": "nonnull_member",
+      "round_number": "round_082",
+      "round_name": "FirstRespectNullsNonNullMemberOfPartitionFirsts",
+      "in_scope": false,
+      "out_reason": "aggregator 'first_respect_nulls': order-dependent — nondeterministic without ORDER BY"
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "compact_sort_eq",
+      "round_number": "round_083",
+      "round_name": "ArrayAggCompactSortedFlattenEqualsGlobalCompactSorted",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "distinct_max_eq",
+      "round_number": "round_084",
+      "round_name": "ArrayAggDistinctMaxFlattenEqualsGlobalDistinctMax",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "distinct_min_eq",
+      "round_number": "round_085",
+      "round_name": "ArrayAggDistinctMinFlattenEqualsGlobalDistinctMin",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "compact_distinct_sort_eq",
+      "round_number": "round_086",
+      "round_name": "ArrayAggCompactDistinctSortedFlattenEqualsGlobalCompactDistinctSorted",
+      "in_scope": true
+    },
+    {
+      "aggregator": "median",
+      "recombine": "compact_list",
+      "relation": "uniform_implies_eq",
+      "round_number": "round_087",
+      "round_name": "MedianUniformPartitionMediansEqualsGlobal",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "compact_max_eq",
+      "round_number": "round_088",
+      "round_name": "ArrayAggCompactMaxFlattenEqualsGlobalCompactMax",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "compact_min_eq",
+      "round_number": "round_089",
+      "round_name": "ArrayAggCompactMinFlattenEqualsGlobalCompactMin",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "shuffle_size_eq",
+      "round_number": "round_090",
+      "round_name": "ArrayAggShuffleFlattenSizeEqualsGlobalShuffleSize",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "sort_size_eq",
+      "round_number": "round_091",
+      "round_name": "ArrayAggSortedSizeFlattenEqualsGlobalSortedSize",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "shuffle_distinct_size_eq",
+      "round_number": "round_092",
+      "round_name": "ArrayAggShuffleDistinctSizeFlattenEqualsGlobalShuffleDistinctSize",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "sort_distinct_min_eq",
+      "round_number": "round_093",
+      "round_name": "ArrayAggSortedDistinctMinFlattenEqualsGlobalSortedDistinctMin",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "distinct_sort_max_eq",
+      "round_number": "round_094",
+      "round_name": "ArrayAggSortedDistinctMaxFlattenEqualsGlobalSortedDistinctMax",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "compact_shuffle_size_eq",
+      "round_number": "round_095",
+      "round_name": "ArrayAggCompactShuffleSizeFlattenEqualsGlobalCompactShuffleSize",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "sort_distinct_size_eq",
+      "round_number": "round_096",
+      "round_name": "ArrayAggSortedDistinctSizeFlattenEqualsGlobalSortedDistinctSize",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "compact_sort_size_eq",
+      "round_number": "round_097",
+      "round_name": "ArrayAggCompactSortedSizeFlattenEqualsGlobalCompactSortedSize",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "shuffle_max_eq",
+      "round_number": "round_098",
+      "round_name": "ArrayAggShuffleMaxFlattenEqualsGlobalShuffleMax",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "shuffle_min_eq",
+      "round_number": "round_099",
+      "round_name": "ArrayAggShuffleMinFlattenEqualsGlobalShuffleMin",
+      "in_scope": true
+    },
+    {
+      "aggregator": "array_agg",
+      "recombine": "flatten",
+      "relation": "sort_compact_max_eq",
+      "round_number": "round_100",
+      "round_name": "ArrayAggCompactSortedMaxFlattenEqualsGlobalCompactSortedMax",
+      "in_scope": true
+    }
+  ]
+}

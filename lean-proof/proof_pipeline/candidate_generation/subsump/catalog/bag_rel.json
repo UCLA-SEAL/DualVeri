@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "kind": "subsump_bag_rel",
+  "source": "agentic-PBT/PS5/generated rounds 001-100 (v2 run, blocklist removed)",
+  "count": 18,
+  "description": "Bag (multiset) relation between the input rows and the suffix output, keyed by the pair's relation name. In-scope entries carry the rel predicate typechecked in ScopeCheck.lean.",
+  "entries": [
+    {
+      "name": "bag_eq",
+      "description": "The output rows equal the input rows as a multiset; only order may change.",
+      "in_scope": true,
+      "lean_expr": "fun d out => out.Perm d"
+    },
+    {
+      "name": "bag_sub",
+      "description": "Every output row is an input row, with multiplicity at most its input multiplicity.",
+      "in_scope": true,
+      "lean_expr": "fun d out => out.Subperm d"
+    },
+    {
+      "name": "bag_super_proj",
+      "description": "Projecting the output rows back to the input schema yields exactly the input multiset (the added columns carry the extra data).",
+      "in_scope": true,
+      "lean_expr": "fun d out => (out.map projBack).Perm d"
+    },
+    {
+      "name": "bag_eq_per_row_map",
+      "description": "The output multiset equals the input multiset with a fixed per-row transform applied (projection or value substitution).",
+      "in_scope": true,
+      "lean_expr": "fun d out => out.Perm (d.map f)"
+    },
+    {
+      "name": "bag_eq_row_expansion",
+      "description": "The output multiset equals the input rows expanded per row according to the operator's element list, preserving multiplicities.",
+      "in_scope": true,
+      "lean_expr": "fun d out => out.Perm (d.flatMap expand)"
+    },
+    {
+      "name": "bag_eq_grouped_aggregate",
+      "description": "One output row per distinct grouping key, carrying that group's aggregate value over its input rows.",
+      "in_scope": true,
+      "lean_expr": "fun d out => out.Perm (((Database.groupBy keyFn d)).map (fun g => Row.append _ _ g.key (aggRow g.subDB)))"
+    },
+    {
+      "name": "bag_eq_global_aggregate",
+      "description": "Exactly one output row carrying the aggregate over all input rows.",
+      "in_scope": true,
+      "lean_expr": "fun d out => out = [(runExpr aggregator d).getD (Row.allNull _)]"
+    },
+    {
+      "name": "bag_value_membership",
+      "description": "Every value emitted in the output column occurs among the input column's values.",
+      "in_scope": true,
+      "lean_expr": "fun d out => ∀ v ∈ colVals out, v ∈ colVals d"
+    },
+    {
+      "name": "summary_count_values",
+      "description": "The statistics table's count row carries each column's non-null input count.",
+      "in_scope": false,
+      "out_reason": "the modeled summary op carries caller-supplied rows; statistic values are not computed, so the relation cannot be connected to the op"
+    },
+    {
+      "name": "bag_union_left_right",
+      "description": "The output multiset is the bag union of the two inputs' rows.",
+      "in_scope": false,
+      "out_reason": "two-input relation; the lift skeleton's rel is single-input"
+    },
+    {
+      "name": "bag_intersect_distinct",
+      "description": "Distinct rows occurring in both inputs, multiplicity one.",
+      "in_scope": false,
+      "out_reason": "two-input relation; the lift skeleton's rel is single-input"
+    },
+    {
+      "name": "bag_intersect_min_multiplicity",
+      "description": "Rows occurring in both inputs, with the minimum of the two multiplicities.",
+      "in_scope": false,
+      "out_reason": "two-input relation; the lift skeleton's rel is single-input"
+    },
+    {
+      "name": "bag_diff_multiset",
+      "description": "The bag difference of the left input's rows minus the right input's rows.",
+      "in_scope": false,
+      "out_reason": "two-input relation; the lift skeleton's rel is single-input"
+    },
+    {
+      "name": "bag_diff_distinct",
+      "description": "Distinct left rows whose value does not occur in the right input.",
+      "in_scope": false,
+      "out_reason": "two-input relation; the lift skeleton's rel is single-input"
+    },
+    {
+      "name": "bag_sub_left_matched",
+      "description": "A sub-bag of the left input: the rows whose join key matches the right input.",
+      "in_scope": false,
+      "out_reason": "two-input relation; the lift skeleton's rel is single-input"
+    },
+    {
+      "name": "bag_sub_left_unmatched",
+      "description": "A sub-bag of the left input: the rows whose join key has no right match.",
+      "in_scope": false,
+      "out_reason": "two-input relation; the lift skeleton's rel is single-input"
+    },
+    {
+      "name": "bag_join_inner_pairs",
+      "description": "One concatenated output row per matching left/right row pair.",
+      "in_scope": false,
+      "out_reason": "two-input relation; the lift skeleton's rel is single-input"
+    },
+    {
+      "name": "bag_join_outer_extended",
+      "description": "All matching pairs plus one null-extended row per unmatched row of the outer side(s).",
+      "in_scope": false,
+      "out_reason": "two-input relation; the lift skeleton's rel is single-input"
+    }
+  ]
+}

@@ -1,0 +1,1268 @@
+{
+  "version": 1,
+  "kind": "udf_pair",
+  "source": "agentic-PBT/PS2/generated rounds 001-101 (092 dropped, 101 added)",
+  "count": 100,
+  "description": "Round-to-pair mapping for agentic-PBT/PS2/generated rounds 001-101 (092 dropped, 101 added). Each pair references one builtin_call and one udf_lambda entry (same name); the relation is implicit null/NaN-aware equality.",
+  "pairs": [
+    {
+      "name": "date_day_of_week_iso_remap",
+      "builtin_call": "date_day_of_week_iso_remap",
+      "udf_lambda": "date_day_of_week_iso_remap",
+      "col_types": [
+        "date"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_001",
+      "source_name": "DateDayOfWeekIsoRemap"
+    },
+    {
+      "name": "string_translate_ascii_vowels_delete",
+      "builtin_call": "string_translate_ascii_vowels_delete",
+      "udf_lambda": "string_translate_ascii_vowels_delete",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_002",
+      "source_name": "StringTranslateAsciiVowelsDelete"
+    },
+    {
+      "name": "date_last_day_of_month_leap_table",
+      "builtin_call": "date_last_day_of_month_leap_table",
+      "udf_lambda": "date_last_day_of_month_leap_table",
+      "col_types": [
+        "date"
+      ],
+      "output_type": "date",
+      "in_scope": true,
+      "source": "round_003",
+      "source_name": "DateLastDayOfMonthLeapTable"
+    },
+    {
+      "name": "int_low_byte_bit_count",
+      "builtin_call": "int_low_byte_bit_count",
+      "udf_lambda": "int_low_byte_bit_count",
+      "col_types": [
+        "int"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_004",
+      "source_name": "IntLowByteBitCount"
+    },
+    {
+      "name": "int_long_bin_twos_complement",
+      "builtin_call": "int_long_bin_twos_complement",
+      "udf_lambda": "int_long_bin_twos_complement",
+      "col_types": [
+        "int"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_005",
+      "source_name": "IntLongBinTwosComplement"
+    },
+    {
+      "name": "string_utf8_hex_upper",
+      "builtin_call": "string_utf8_hex_upper",
+      "udf_lambda": "string_utf8_hex_upper",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_006",
+      "source_name": "StringUtf8HexUpper"
+    },
+    {
+      "name": "string_ascii_digits_only_regex_full_match",
+      "builtin_call": "string_ascii_digits_only_regex_full_match",
+      "udf_lambda": "string_ascii_digits_only_regex_full_match",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_007",
+      "source_name": "StringAsciiDigitsOnlyRegexFullMatch"
+    },
+    {
+      "name": "date_iso8601_string_by_date_format",
+      "builtin_call": "date_iso8601_string_by_date_format",
+      "udf_lambda": "date_iso8601_string_by_date_format",
+      "col_types": [
+        "date"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_008",
+      "source_name": "DateIso8601StringByDateFormat"
+    },
+    {
+      "name": "string_levenshtein_edit_distance",
+      "builtin_call": "string_levenshtein_edit_distance",
+      "udf_lambda": "string_levenshtein_edit_distance",
+      "col_types": [
+        "string",
+        "string"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_009",
+      "source_name": "StringLevenshteinEditDistance"
+    },
+    {
+      "name": "date_next_monday_by_ordinal",
+      "builtin_call": "date_next_monday_by_ordinal",
+      "udf_lambda": "date_next_monday_by_ordinal",
+      "col_types": [
+        "date"
+      ],
+      "output_type": "date",
+      "in_scope": true,
+      "source": "round_010",
+      "source_name": "DateNextMondayByOrdinal"
+    },
+    {
+      "name": "double_is_na_n_by_self_inequality",
+      "builtin_call": "double_is_na_n_by_self_inequality",
+      "udf_lambda": "double_is_na_n_by_self_inequality",
+      "col_types": [
+        "double"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_011",
+      "source_name": "DoubleIsNaNBySelfInequality"
+    },
+    {
+      "name": "int_width_bucket0_to100_by_tens",
+      "builtin_call": "int_width_bucket0_to100_by_tens",
+      "udf_lambda": "int_width_bucket0_to100_by_tens",
+      "col_types": [
+        "int"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_012",
+      "source_name": "IntWidthBucket0To100ByTens"
+    },
+    {
+      "name": "date_iso_week_of_year_by_isocalendar",
+      "builtin_call": "date_iso_week_of_year_by_isocalendar",
+      "udf_lambda": "date_iso_week_of_year_by_isocalendar",
+      "col_types": [
+        "date"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_013",
+      "source_name": "DateIsoWeekOfYearByIsocalendar"
+    },
+    {
+      "name": "int_factorial_spark_null_range",
+      "builtin_call": "int_factorial_spark_null_range",
+      "udf_lambda": "int_factorial_spark_null_range",
+      "col_types": [
+        "int"
+      ],
+      "output_type": "long",
+      "in_scope": true,
+      "source": "round_014",
+      "source_name": "IntFactorialSparkNullRange"
+    },
+    {
+      "name": "string_find_in_set_comma_index",
+      "builtin_call": "string_find_in_set_comma_index",
+      "udf_lambda": "string_find_in_set_comma_index",
+      "col_types": [
+        "string",
+        "string"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_015",
+      "source_name": "StringFindInSetCommaIndex"
+    },
+    {
+      "name": "string_overlay_fixed_slice",
+      "builtin_call": "string_overlay_fixed_slice",
+      "udf_lambda": "string_overlay_fixed_slice",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_016",
+      "source_name": "StringOverlayFixedSlice"
+    },
+    {
+      "name": "date_quarter_by_month_arithmetic",
+      "builtin_call": "date_quarter_by_month_arithmetic",
+      "udf_lambda": "date_quarter_by_month_arithmetic",
+      "col_types": [
+        "date"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_017",
+      "source_name": "DateQuarterByMonthArithmetic"
+    },
+    {
+      "name": "date_days_between_by_date_subtraction",
+      "builtin_call": "date_days_between_by_date_subtraction",
+      "udf_lambda": "date_days_between_by_date_subtraction",
+      "col_types": [
+        "date",
+        "date"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_018",
+      "source_name": "DateDaysBetweenByDateSubtraction"
+    },
+    {
+      "name": "int_greatest_null_skipping",
+      "builtin_call": "int_greatest_null_skipping",
+      "udf_lambda": "int_greatest_null_skipping",
+      "col_types": [
+        "int",
+        "int"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_019",
+      "source_name": "IntGreatestNullSkipping"
+    },
+    {
+      "name": "string_first_utf8_byte_by_ascii",
+      "builtin_call": "string_first_utf8_byte_by_ascii",
+      "udf_lambda": "string_first_utf8_byte_by_ascii",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_020",
+      "source_name": "StringFirstUtf8ByteByAscii"
+    },
+    {
+      "name": "date_trunc_year_by_replace",
+      "builtin_call": "date_trunc_year_by_replace",
+      "udf_lambda": "date_trunc_year_by_replace",
+      "col_types": [
+        "date"
+      ],
+      "output_type": "date",
+      "in_scope": true,
+      "source": "round_021",
+      "source_name": "DateTruncYearByReplace"
+    },
+    {
+      "name": "int_null_safe_equality",
+      "builtin_call": "int_null_safe_equality",
+      "udf_lambda": "int_null_safe_equality",
+      "col_types": [
+        "int",
+        "int"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_022",
+      "source_name": "IntNullSafeEquality"
+    },
+    {
+      "name": "date_unix_epoch_day_by_ordinal",
+      "builtin_call": "date_unix_epoch_day_by_ordinal",
+      "udf_lambda": "date_unix_epoch_day_by_ordinal",
+      "col_types": [
+        "date"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_023",
+      "source_name": "DateUnixEpochDayByOrdinal"
+    },
+    {
+      "name": "string_like_any_char_gap_ato_b",
+      "builtin_call": "string_like_any_char_gap_ato_b",
+      "udf_lambda": "string_like_any_char_gap_ato_b",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_024",
+      "source_name": "StringLikeAnyCharGapAtoB"
+    },
+    {
+      "name": "int_signed_zero_pad_width8_format",
+      "builtin_call": "int_signed_zero_pad_width8_format",
+      "udf_lambda": "int_signed_zero_pad_width8_format",
+      "col_types": [
+        "int"
+      ],
+      "output_type": "string",
+      "in_scope": false,
+      "source": "round_025",
+      "source_name": "IntSignedZeroPadWidth8Format"
+    },
+    {
+      "name": "string_concat_ws_dash_null_skipping",
+      "builtin_call": "string_concat_ws_dash_null_skipping",
+      "udf_lambda": "string_concat_ws_dash_null_skipping",
+      "col_types": [
+        "string",
+        "string",
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_026",
+      "source_name": "StringConcatWsDashNullSkipping"
+    },
+    {
+      "name": "string_l_pad_zero_width7_truncate",
+      "builtin_call": "string_l_pad_zero_width7_truncate",
+      "udf_lambda": "string_l_pad_zero_width7_truncate",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_027",
+      "source_name": "StringLPadZeroWidth7Truncate"
+    },
+    {
+      "name": "int_pmod100000_bankers_round_tens",
+      "builtin_call": "int_pmod100000_bankers_round_tens",
+      "udf_lambda": "int_pmod100000_bankers_round_tens",
+      "col_types": [
+        "int"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_028",
+      "source_name": "IntPmod100000BankersRoundTens"
+    },
+    {
+      "name": "date_day_of_year_by_timetuple",
+      "builtin_call": "date_day_of_year_by_timetuple",
+      "udf_lambda": "date_day_of_year_by_timetuple",
+      "col_types": [
+        "date"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_029",
+      "source_name": "DateDayOfYearByTimetuple"
+    },
+    {
+      "name": "string_utf8_octet_length",
+      "builtin_call": "string_utf8_octet_length",
+      "udf_lambda": "string_utf8_octet_length",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_030",
+      "source_name": "StringUtf8OctetLength"
+    },
+    {
+      "name": "string_replace_overlapping_a_a_by_b",
+      "builtin_call": "string_replace_overlapping_a_a_by_b",
+      "udf_lambda": "string_replace_overlapping_a_a_by_b",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_031",
+      "source_name": "StringReplaceOverlappingAAByB"
+    },
+    {
+      "name": "string_semicolon_field_count_by_split_size",
+      "builtin_call": "string_semicolon_field_count_by_split_size",
+      "udf_lambda": "string_semicolon_field_count_by_split_size",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_032",
+      "source_name": "StringSemicolonFieldCountBySplitSize"
+    },
+    {
+      "name": "string_finite_map_lookup_by_element_at",
+      "builtin_call": "string_finite_map_lookup_by_element_at",
+      "udf_lambda": "string_finite_map_lookup_by_element_at",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_033",
+      "source_name": "StringFiniteMapLookupByElementAt"
+    },
+    {
+      "name": "int_pmod_million_floor_log2_by_bit_length",
+      "builtin_call": "int_pmod_million_floor_log2_by_bit_length",
+      "udf_lambda": "int_pmod_million_floor_log2_by_bit_length",
+      "col_types": [
+        "int"
+      ],
+      "output_type": "long",
+      "in_scope": false,
+      "source": "round_034",
+      "source_name": "IntPmodMillionFloorLog2ByBitLength"
+    },
+    {
+      "name": "date_month_start_months_between",
+      "builtin_call": "date_month_start_months_between",
+      "udf_lambda": "date_month_start_months_between",
+      "col_types": [
+        "date",
+        "date"
+      ],
+      "output_type": "double",
+      "in_scope": true,
+      "source": "round_035",
+      "source_name": "DateMonthStartMonthsBetween"
+    },
+    {
+      "name": "int_low5_bits_modulo32_by_bit_mask",
+      "builtin_call": "int_low5_bits_modulo32_by_bit_mask",
+      "udf_lambda": "int_low5_bits_modulo32_by_bit_mask",
+      "col_types": [
+        "int"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_036",
+      "source_name": "IntLow5BitsModulo32ByBitMask"
+    },
+    {
+      "name": "int_distinct_count3_by_array_distinct",
+      "builtin_call": "int_distinct_count3_by_array_distinct",
+      "udf_lambda": "int_distinct_count3_by_array_distinct",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_037",
+      "source_name": "IntDistinctCount3ByArrayDistinct"
+    },
+    {
+      "name": "string_utf8_crc32_checksum",
+      "builtin_call": "string_utf8_crc32_checksum",
+      "udf_lambda": "string_utf8_crc32_checksum",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "long",
+      "in_scope": false,
+      "source": "round_038",
+      "source_name": "StringUtf8Crc32Checksum"
+    },
+    {
+      "name": "int_null_select_string_by_nvl2",
+      "builtin_call": "int_null_select_string_by_nvl2",
+      "udf_lambda": "int_null_select_string_by_nvl2",
+      "col_types": [
+        "int",
+        "string",
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_039",
+      "source_name": "IntNullSelectStringByNvl2"
+    },
+    {
+      "name": "string_url_encode_utf8_form",
+      "builtin_call": "string_url_encode_utf8_form",
+      "udf_lambda": "string_url_encode_utf8_form",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_040",
+      "source_name": "StringUrlEncodeUtf8Form"
+    },
+    {
+      "name": "bool_implication_case_when",
+      "builtin_call": "bool_implication_case_when",
+      "udf_lambda": "bool_implication_case_when",
+      "col_types": [
+        "bool",
+        "bool"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_041",
+      "source_name": "BoolImplicationCaseWhen"
+    },
+    {
+      "name": "int_signum_by_three_way_comparison",
+      "builtin_call": "int_signum_by_three_way_comparison",
+      "udf_lambda": "int_signum_by_three_way_comparison",
+      "col_types": [
+        "int"
+      ],
+      "output_type": "double",
+      "in_scope": false,
+      "source": "round_042",
+      "source_name": "IntSignumByThreeWayComparison"
+    },
+    {
+      "name": "int_bounded_try_divide_null_on_zero",
+      "builtin_call": "int_bounded_try_divide_null_on_zero",
+      "udf_lambda": "int_bounded_try_divide_null_on_zero",
+      "col_types": [
+        "int",
+        "int"
+      ],
+      "output_type": "double",
+      "in_scope": false,
+      "source": "round_043",
+      "source_name": "IntBoundedTryDivideNullOnZero"
+    },
+    {
+      "name": "double_nanvl_null_on_replacement_na_n",
+      "builtin_call": "double_nanvl_null_on_replacement_na_n",
+      "udf_lambda": "double_nanvl_null_on_replacement_na_n",
+      "col_types": [
+        "double",
+        "double"
+      ],
+      "output_type": "double",
+      "in_scope": false,
+      "source": "round_044",
+      "source_name": "DoubleNanvlNullOnReplacementNaN"
+    },
+    {
+      "name": "int_median3_by_array_sort_comparison_network",
+      "builtin_call": "int_median3_by_array_sort_comparison_network",
+      "udf_lambda": "int_median3_by_array_sort_comparison_network",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "output_type": "long",
+      "in_scope": true,
+      "source": "round_045",
+      "source_name": "IntMedian3ByArraySortComparisonNetwork"
+    },
+    {
+      "name": "string_array_join_pipe_null_replacement",
+      "builtin_call": "string_array_join_pipe_null_replacement",
+      "udf_lambda": "string_array_join_pipe_null_replacement",
+      "col_types": [
+        "string",
+        "string",
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_046",
+      "source_name": "StringArrayJoinPipeNullReplacement"
+    },
+    {
+      "name": "string_elt_one_based_choice3",
+      "builtin_call": "string_elt_one_based_choice3",
+      "udf_lambda": "string_elt_one_based_choice3",
+      "col_types": [
+        "int",
+        "string",
+        "string",
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_047",
+      "source_name": "StringEltOneBasedChoice3"
+    },
+    {
+      "name": "int_first_seven_position3_by_array_position",
+      "builtin_call": "int_first_seven_position3_by_array_position",
+      "udf_lambda": "int_first_seven_position3_by_array_position",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_048",
+      "source_name": "IntFirstSevenPosition3ByArrayPosition"
+    },
+    {
+      "name": "int_array_overlap2_null_aware",
+      "builtin_call": "int_array_overlap2_null_aware",
+      "udf_lambda": "int_array_overlap2_null_aware",
+      "col_types": [
+        "int",
+        "int",
+        "int",
+        "int"
+      ],
+      "output_type": "",
+      "in_scope": true,
+      "source": "round_049",
+      "source_name": "IntArrayOverlap2NullAware"
+    },
+    {
+      "name": "string_locate_a_a_from_third_position",
+      "builtin_call": "string_locate_a_a_from_third_position",
+      "udf_lambda": "string_locate_a_a_from_third_position",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_050",
+      "source_name": "StringLocateAAFromThirdPosition"
+    },
+    {
+      "name": "string_collapse_ascii_space_runs_by_regexp_replace",
+      "builtin_call": "string_collapse_ascii_space_runs_by_regexp_replace",
+      "udf_lambda": "string_collapse_ascii_space_runs_by_regexp_replace",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": false,
+      "source": "round_051",
+      "source_name": "StringCollapseAsciiSpaceRunsByRegexpReplace"
+    },
+    {
+      "name": "int_positive_count3_by_array_filter",
+      "builtin_call": "int_positive_count3_by_array_filter",
+      "udf_lambda": "int_positive_count3_by_array_filter",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_052",
+      "source_name": "IntPositiveCount3ByArrayFilter"
+    },
+    {
+      "name": "string_repeat_pmod6_by_python_multiply",
+      "builtin_call": "string_repeat_pmod6_by_python_multiply",
+      "udf_lambda": "string_repeat_pmod6_by_python_multiply",
+      "col_types": [
+        "string",
+        "int"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_053",
+      "source_name": "StringRepeatPmod6ByPythonMultiply"
+    },
+    {
+      "name": "int_pmod65536_hex_by_conv",
+      "builtin_call": "int_pmod65536_hex_by_conv",
+      "udf_lambda": "int_pmod65536_hex_by_conv",
+      "col_types": [
+        "int"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_054",
+      "source_name": "IntPmod65536HexByConv"
+    },
+    {
+      "name": "int_bool_struct_json_null_fields",
+      "builtin_call": "int_bool_struct_json_null_fields",
+      "udf_lambda": "int_bool_struct_json_null_fields",
+      "col_types": [
+        "int",
+        "bool"
+      ],
+      "output_type": "string",
+      "in_scope": false,
+      "source": "round_055",
+      "source_name": "IntBoolStructJsonNullFields"
+    },
+    {
+      "name": "string_ascii_class_mask_by_mask",
+      "builtin_call": "string_ascii_class_mask_by_mask",
+      "udf_lambda": "string_ascii_class_mask_by_mask",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": false,
+      "source": "round_056",
+      "source_name": "StringAsciiClassMaskByMask"
+    },
+    {
+      "name": "string_soundex_ascii_letters",
+      "builtin_call": "string_soundex_ascii_letters",
+      "udf_lambda": "string_soundex_ascii_letters",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": false,
+      "source": "round_057",
+      "source_name": "StringSoundexAsciiLetters"
+    },
+    {
+      "name": "int_at_least_two_non_nulls3",
+      "builtin_call": "int_at_least_two_non_nulls3",
+      "udf_lambda": "int_at_least_two_non_nulls3",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_058",
+      "source_name": "IntAtLeastTwoNonNulls3"
+    },
+    {
+      "name": "int_thousands_grouped_format_number",
+      "builtin_call": "int_thousands_grouped_format_number",
+      "udf_lambda": "int_thousands_grouped_format_number",
+      "col_types": [
+        "int"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_059",
+      "source_name": "IntThousandsGroupedFormatNumber"
+    },
+    {
+      "name": "date_add_seventeen_days_by_ordinal_bounded",
+      "builtin_call": "date_add_seventeen_days_by_ordinal_bounded",
+      "udf_lambda": "date_add_seventeen_days_by_ordinal_bounded",
+      "col_types": [
+        "date"
+      ],
+      "output_type": "date",
+      "in_scope": true,
+      "source": "round_060",
+      "source_name": "DateAddSeventeenDaysByOrdinalBounded"
+    },
+    {
+      "name": "int_array_min3_null_skipping",
+      "builtin_call": "int_array_min3_null_skipping",
+      "udf_lambda": "int_array_min3_null_skipping",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_061",
+      "source_name": "IntArrayMin3NullSkipping"
+    },
+    {
+      "name": "int_modular_ymd_make_date",
+      "builtin_call": "int_modular_ymd_make_date",
+      "udf_lambda": "int_modular_ymd_make_date",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "output_type": "date",
+      "in_scope": true,
+      "source": "round_062",
+      "source_name": "IntModularYmdMakeDate"
+    },
+    {
+      "name": "int_second_non_null3_by_array_compact",
+      "builtin_call": "int_second_non_null3_by_array_compact",
+      "udf_lambda": "int_second_non_null3_by_array_compact",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_063",
+      "source_name": "IntSecondNonNull3ByArrayCompact"
+    },
+    {
+      "name": "string_sql_quote_backslash_apostrophe",
+      "builtin_call": "string_sql_quote_backslash_apostrophe",
+      "udf_lambda": "string_sql_quote_backslash_apostrophe",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_064",
+      "source_name": "StringSqlQuoteBackslashApostrophe"
+    },
+    {
+      "name": "date_month_name_english_by_month_table",
+      "builtin_call": "date_month_name_english_by_month_table",
+      "udf_lambda": "date_month_name_english_by_month_table",
+      "col_types": [
+        "date"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_065",
+      "source_name": "DateMonthNameEnglishByMonthTable"
+    },
+    {
+      "name": "int_any_even3_null_aware_exists",
+      "builtin_call": "int_any_even3_null_aware_exists",
+      "udf_lambda": "int_any_even3_null_aware_exists",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_066",
+      "source_name": "IntAnyEven3NullAwareExists"
+    },
+    {
+      "name": "int_null_if_equal_sql_three_valued",
+      "builtin_call": "int_null_if_equal_sql_three_valued",
+      "udf_lambda": "int_null_if_equal_sql_three_valued",
+      "col_types": [
+        "int",
+        "int"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_067",
+      "source_name": "IntNullIfEqualSqlThreeValued"
+    },
+    {
+      "name": "int_pmod_million_integer_sqrt_by_sqrt_floor",
+      "builtin_call": "int_pmod_million_integer_sqrt_by_sqrt_floor",
+      "udf_lambda": "int_pmod_million_integer_sqrt_by_sqrt_floor",
+      "col_types": [
+        "int"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_068",
+      "source_name": "IntPmodMillionIntegerSqrtBySqrtFloor"
+    },
+    {
+      "name": "string_utf8_base64",
+      "builtin_call": "string_utf8_base64",
+      "udf_lambda": "string_utf8_base64",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_069",
+      "source_name": "StringUtf8Base64"
+    },
+    {
+      "name": "int_printable_ascii_chr_by_pmod",
+      "builtin_call": "int_printable_ascii_chr_by_pmod",
+      "udf_lambda": "int_printable_ascii_chr_by_pmod",
+      "col_types": [
+        "int"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_070",
+      "source_name": "IntPrintableAsciiChrByPmod"
+    },
+    {
+      "name": "int_pmod100_hypot_disk_predicate",
+      "builtin_call": "int_pmod100_hypot_disk_predicate",
+      "udf_lambda": "int_pmod100_hypot_disk_predicate",
+      "col_types": [
+        "int",
+        "int"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_071",
+      "source_name": "IntPmod100HypotDiskPredicate"
+    },
+    {
+      "name": "int_pmod360_right_angle_by_cos_radians",
+      "builtin_call": "int_pmod360_right_angle_by_cos_radians",
+      "udf_lambda": "int_pmod360_right_angle_by_cos_radians",
+      "col_types": [
+        "int"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_072",
+      "source_name": "IntPmod360RightAngleByCosRadians"
+    },
+    {
+      "name": "string_sha256_utf8_hex_by_sha2",
+      "builtin_call": "string_sha256_utf8_hex_by_sha2",
+      "udf_lambda": "string_sha256_utf8_hex_by_sha2",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": false,
+      "source": "round_073",
+      "source_name": "StringSha256Utf8HexBySha2"
+    },
+    {
+      "name": "int_array_except2_cardinality",
+      "builtin_call": "int_array_except2_cardinality",
+      "udf_lambda": "int_array_except2_cardinality",
+      "col_types": [
+        "int",
+        "int",
+        "int",
+        "int"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_074",
+      "source_name": "IntArrayExcept2Cardinality"
+    },
+    {
+      "name": "string_literal_aba_regexp_count",
+      "builtin_call": "string_literal_aba_regexp_count",
+      "udf_lambda": "string_literal_aba_regexp_count",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_075",
+      "source_name": "StringLiteralAbaRegexpCount"
+    },
+    {
+      "name": "int_any_zero3_by_array_contains",
+      "builtin_call": "int_any_zero3_by_array_contains",
+      "udf_lambda": "int_any_zero3_by_array_contains",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_076",
+      "source_name": "IntAnyZero3ByArrayContains"
+    },
+    {
+      "name": "string_sanitized_ascii_init_cap",
+      "builtin_call": "string_sanitized_ascii_init_cap",
+      "udf_lambda": "string_sanitized_ascii_init_cap",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": false,
+      "source": "round_077",
+      "source_name": "StringSanitizedAsciiInitCap"
+    },
+    {
+      "name": "string_first_ascii_digit_run_by_regexp_extract",
+      "builtin_call": "string_first_ascii_digit_run_by_regexp_extract",
+      "udf_lambda": "string_first_ascii_digit_run_by_regexp_extract",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": false,
+      "source": "round_078",
+      "source_name": "StringFirstAsciiDigitRunByRegexpExtract"
+    },
+    {
+      "name": "date_add_twelve_months_leap_day_clamp",
+      "builtin_call": "date_add_twelve_months_leap_day_clamp",
+      "udf_lambda": "date_add_twelve_months_leap_day_clamp",
+      "col_types": [
+        "date"
+      ],
+      "output_type": "date",
+      "in_scope": true,
+      "source": "round_079",
+      "source_name": "DateAddTwelveMonthsLeapDayClamp"
+    },
+    {
+      "name": "int_unsigned_right_shift_one_by_twos_complement",
+      "builtin_call": "int_unsigned_right_shift_one_by_twos_complement",
+      "udf_lambda": "int_unsigned_right_shift_one_by_twos_complement",
+      "col_types": [
+        "int"
+      ],
+      "output_type": "long",
+      "in_scope": false,
+      "source": "round_080",
+      "source_name": "IntUnsignedRightShiftOneByTwosComplement"
+    },
+    {
+      "name": "double_finite_integral_by_rint",
+      "builtin_call": "double_finite_integral_by_rint",
+      "udf_lambda": "double_finite_integral_by_rint",
+      "col_types": [
+        "double"
+      ],
+      "output_type": "boolean",
+      "in_scope": false,
+      "source": "round_081",
+      "source_name": "DoubleFiniteIntegralByRint"
+    },
+    {
+      "name": "int_ceil_div_by_seven",
+      "builtin_call": "int_ceil_div_by_seven",
+      "udf_lambda": "int_ceil_div_by_seven",
+      "col_types": [
+        "int"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_082",
+      "source_name": "IntCeilDivBySeven"
+    },
+    {
+      "name": "int_bitwise_not_twos_complement_identity",
+      "builtin_call": "int_bitwise_not_twos_complement_identity",
+      "udf_lambda": "int_bitwise_not_twos_complement_identity",
+      "col_types": [
+        "int"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_083",
+      "source_name": "IntBitwiseNotTwosComplementIdentity"
+    },
+    {
+      "name": "int_pmod5_sequence_csv_by_range",
+      "builtin_call": "int_pmod5_sequence_csv_by_range",
+      "udf_lambda": "int_pmod5_sequence_csv_by_range",
+      "col_types": [
+        "int"
+      ],
+      "output_type": "string",
+      "in_scope": false,
+      "source": "round_084",
+      "source_name": "IntPmod5SequenceCsvByRange"
+    },
+    {
+      "name": "bool_sql_and_kleene_truth_table",
+      "builtin_call": "bool_sql_and_kleene_truth_table",
+      "udf_lambda": "bool_sql_and_kleene_truth_table",
+      "col_types": [
+        "bool",
+        "bool"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_085",
+      "source_name": "BoolSqlAndKleeneTruthTable"
+    },
+    {
+      "name": "string_second_pipe_field_by_split_part",
+      "builtin_call": "string_second_pipe_field_by_split_part",
+      "udf_lambda": "string_second_pipe_field_by_split_part",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_086",
+      "source_name": "StringSecondPipeFieldBySplitPart"
+    },
+    {
+      "name": "int_triple_csv_null_fields_by_to_csv_struct",
+      "builtin_call": "int_triple_csv_null_fields_by_to_csv_struct",
+      "udf_lambda": "int_triple_csv_null_fields_by_to_csv_struct",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "output_type": "string",
+      "in_scope": false,
+      "source": "round_087",
+      "source_name": "IntTripleCsvNullFieldsByToCsvStruct"
+    },
+    {
+      "name": "int_non_zero_or_null_count3_by_array_remove",
+      "builtin_call": "int_non_zero_or_null_count3_by_array_remove",
+      "udf_lambda": "int_non_zero_or_null_count3_by_array_remove",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_088",
+      "source_name": "IntNonZeroOrNullCount3ByArrayRemove"
+    },
+    {
+      "name": "string_ascii_encode_replace_round_trip",
+      "builtin_call": "string_ascii_encode_replace_round_trip",
+      "udf_lambda": "string_ascii_encode_replace_round_trip",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_089",
+      "source_name": "StringAsciiEncodeReplaceRoundTrip"
+    },
+    {
+      "name": "double_outside_unit_interval_by_acos_na_n",
+      "builtin_call": "double_outside_unit_interval_by_acos_na_n",
+      "udf_lambda": "double_outside_unit_interval_by_acos_na_n",
+      "col_types": [
+        "double"
+      ],
+      "output_type": "",
+      "in_scope": false,
+      "source": "round_090",
+      "source_name": "DoubleOutsideUnitIntervalByAcosNaN"
+    },
+    {
+      "name": "string_unicode_normalize_nfc",
+      "builtin_call": "string_unicode_normalize_nfc",
+      "udf_lambda": "string_unicode_normalize_nfc",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": false,
+      "source": "round_091",
+      "source_name": "StringUnicodeNormalizeNfc"
+    },
+    {
+      "name": "string_array_repeat_join_null_element",
+      "builtin_call": "string_array_repeat_join_null_element",
+      "udf_lambda": "string_array_repeat_join_null_element",
+      "col_types": [
+        "string",
+        "int"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_093",
+      "source_name": "StringArrayRepeatJoinNullElement"
+    },
+    {
+      "name": "date_week_start_monday_by_weekday_date_sub",
+      "builtin_call": "date_week_start_monday_by_weekday_date_sub",
+      "udf_lambda": "date_week_start_monday_by_weekday_date_sub",
+      "col_types": [
+        "date"
+      ],
+      "output_type": "date",
+      "in_scope": true,
+      "source": "round_094",
+      "source_name": "DateWeekStartMondayByWeekdayDateSub"
+    },
+    {
+      "name": "string_json_top_level_target_non_null_by_get_json_object",
+      "builtin_call": "string_json_top_level_target_non_null_by_get_json_object",
+      "udf_lambda": "string_json_top_level_target_non_null_by_get_json_object",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_095",
+      "source_name": "StringJsonTopLevelTargetNonNullByGetJsonObject"
+    },
+    {
+      "name": "string_ascii_only_by_bit_length_char_length",
+      "builtin_call": "string_ascii_only_by_bit_length_char_length",
+      "udf_lambda": "string_ascii_only_by_bit_length_char_length",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_096",
+      "source_name": "StringAsciiOnlyByBitLengthCharLength"
+    },
+    {
+      "name": "double_log1p_domain_na_n_boundary",
+      "builtin_call": "double_log1p_domain_na_n_boundary",
+      "udf_lambda": "double_log1p_domain_na_n_boundary",
+      "col_types": [
+        "double"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_097",
+      "source_name": "DoubleLog1pDomainNaNBoundary"
+    },
+    {
+      "name": "int_null_value_count3_by_map_filter",
+      "builtin_call": "int_null_value_count3_by_map_filter",
+      "udf_lambda": "int_null_value_count3_by_map_filter",
+      "col_types": [
+        "int",
+        "int",
+        "int"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_098",
+      "source_name": "IntNullValueCount3ByMapFilter"
+    },
+    {
+      "name": "string_array_insert_middle_join_null_replacement",
+      "builtin_call": "string_array_insert_middle_join_null_replacement",
+      "udf_lambda": "string_array_insert_middle_join_null_replacement",
+      "col_types": [
+        "string",
+        "string",
+        "string"
+      ],
+      "output_type": "string",
+      "in_scope": true,
+      "source": "round_099",
+      "source_name": "StringArrayInsertMiddleJoinNullReplacement"
+    },
+    {
+      "name": "string_hex_try_to_binary_validity",
+      "builtin_call": "string_hex_try_to_binary_validity",
+      "udf_lambda": "string_hex_try_to_binary_validity",
+      "col_types": [
+        "string"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_100",
+      "source_name": "StringHexTryToBinaryValidity"
+    },
+    {
+      "name": "int_str_to_map_b_value_by_parsed_pairs",
+      "builtin_call": "int_str_to_map_b_value_by_parsed_pairs",
+      "udf_lambda": "int_str_to_map_b_value_by_parsed_pairs",
+      "col_types": [
+        "int",
+        "int"
+      ],
+      "output_type": "string",
+      "in_scope": false,
+      "source": "round_101",
+      "source_name": "IntStrToMapBValueByParsedPairs"
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+{
+  "version": 1,
+  "kind": "udf_udf_lambda",
+  "source": "agentic-PBT/PS2/generated rounds 001-101 (092 dropped, 101 added)",
+  "count": 100,
+  "description": "Equivalent Python UDF for each UDF-lifting pair, keyed by the pair's snake-cased name.",
+  "entries": [
+    {
+      "name": "date_day_of_week_iso_remap",
+      "code": "F.udf(lambda x: None if x is None else (x.isoweekday() % 7) + 1, IntegerType())(F.col('a'))"
+    },
+    {
+      "name": "string_translate_ascii_vowels_delete",
+      "code": "F.udf(lambda x: None if x is None else x.translate({97: 52, 101: 51, 105: 49, 111: 48, 117: None, 121: None}), StringType())(F.col('a'))"
+    },
+    {
+      "name": "date_last_day_of_month_leap_table",
+      "code": "F.udf(lambda x: None if x is None else x.replace(day=(29 if (x.month == 2 and (x.year % 4 == 0 and (x.year % 100 != 0 or x.year % 400 == 0))) else (28 if x.month == 2 else (30 if x.month in (4, 6, 9, 11) else 31)))), DateType())(F.col('a'))"
+    },
+    {
+      "name": "int_low_byte_bit_count",
+      "code": "F.udf(lambda x: None if x is None else (x % 256).bit_count(), IntegerType())(F.col('a'))"
+    },
+    {
+      "name": "int_long_bin_twos_complement",
+      "code": "F.udf(lambda x: None if x is None else (bin(x)[2:] if x >= 0 else bin(x + (1 << 64))[2:]), StringType())(F.col('a'))"
+    },
+    {
+      "name": "string_utf8_hex_upper",
+      "code": "F.udf(lambda x: None if x is None else x.encode('utf-8').hex().upper(), StringType())(F.col('a'))"
+    },
+    {
+      "name": "string_ascii_digits_only_regex_full_match",
+      "code": "F.udf(lambda x: None if x is None else all('0' <= c <= '9' for c in x), BooleanType())(F.col('a'))"
+    },
+    {
+      "name": "date_iso8601_string_by_date_format",
+      "code": "F.udf(lambda x: None if x is None else x.isoformat(), StringType())(F.col('a'))"
+    },
+    {
+      "name": "string_levenshtein_edit_distance",
+      "code": "F.udf(lambda x, y: None if x is None or y is None else (lambda reduce: reduce(lambda prev, cx: reduce(lambda row, j_cy: row + [min(row[-1] + 1, prev[j_cy[0] + 1] + 1, prev[j_cy[0]] + (0 if cx == j_cy[1] else 1))], enumerate(y), [prev[0] + 1]), x, list(range(len(y) + 1)))[-1])(__import__('functools').reduce), IntegerType())(F.col('a'), F.col('b'))"
+    },
+    {
+      "name": "date_next_monday_by_ordinal",
+      "code": "F.udf(lambda x: None if x is None else x.__class__.fromordinal(x.toordinal() + (((0 - x.weekday()) % 7) or 7)), DateType())(F.col('a'))"
+    },
+    {
+      "name": "double_is_na_n_by_self_inequality",
+      "code": "F.udf(lambda x: None if x is None else x != x, BooleanType())(F.col('a'))"
+    },
+    {
+      "name": "int_width_bucket0_to100_by_tens",
+      "code": "F.udf(lambda x: None if x is None else (0 if x < 0 else (11 if x >= 100 else (x // 10) + 1)), IntegerType())(F.col('a'))"
+    },
+    {
+      "name": "date_iso_week_of_year_by_isocalendar",
+      "code": "F.udf(lambda x: None if x is None else x.isocalendar()[1], IntegerType())(F.col('a'))"
+    },
+    {
+      "name": "int_factorial_spark_null_range",
+      "code": "F.udf(lambda x: None if x is None else (None if x < 0 or x > 20 else (1, 1, 2, 6, 24, 120, 720, 5040, 40320, 362880, 3628800, 39916800, 479001600, 6227020800, 87178291200, 1307674368000, 20922789888000, 355687428096000, 6402373705728000, 121645100408832000, 2432902008176640000)[x]), LongType())(F.col('a'))"
+    },
+    {
+      "name": "string_find_in_set_comma_index",
+      "code": "F.udf(lambda x, y: None if x is None else (None if y is None else (0 if ',' in x else ((y.split(',').index(x) + 1) if x in y.split(',') else 0))), IntegerType())(F.col('a'), F.col('b'))"
+    },
+    {
+      "name": "string_overlay_fixed_slice",
+      "code": "F.udf(lambda x: None if x is None else x[:1] + 'XY' + x[4:], StringType())(F.col('a'))"
+    },
+    {
+      "name": "date_quarter_by_month_arithmetic",
+      "code": "F.udf(lambda x: None if x is None else ((x.month - 1) // 3) + 1, IntegerType())(F.col('a'))"
+    },
+    {
+      "name": "date_days_between_by_date_subtraction",
+      "code": "F.udf(lambda x, y: None if x is None or y is None else (y - x).days, IntegerType())(F.col('a'), F.col('b'))"
+    },
+    {
+      "name": "int_greatest_null_skipping",
+      "code": "F.udf(lambda x, y: y if x is None else (x if y is None else (x if x >= y else y)), IntegerType())(F.col('a'), F.col('b'))"
+    },
+    {
+      "name": "string_first_utf8_byte_by_ascii",
+      "code": "F.udf(lambda x: None if x is None else (0 if x == '' else x.encode('utf-8')[0]), IntegerType())(F.col('a'))"
+    },
+    {
+      "name": "date_trunc_year_by_replace",
+      "code": "F.udf(lambda x: None if x is None else x.replace(month=1, day=1), DateType())(F.col('a'))"
+    },
+    {
+      "name": "int_null_safe_equality",
+      "code": "F.udf(lambda x, y: True if x is None and y is None else (False if x is None or y is None else x == y), BooleanType())(F.col('a'), F.col('b'))"
+    },
+    {
+      "name": "date_unix_epoch_day_by_ordinal",
+      "code": "F.udf(lambda x: None if x is None else x.toordinal() - 719163, IntegerType())(F.col('a'))"
+    },
+    {
+      "name": "string_like_any_char_gap_ato_b",
+      "code": "F.udf(lambda x: None if x is None else any((x[i] == 'a' and x[i + 2] == 'b') for i in range(len(x) - 2)), BooleanType())(F.col('a'))"
+    },
+    {
+      "name": "int_signed_zero_pad_width8_format",
+      "code": "F.udf(lambda x: None if x is None else format(x, '08d'), StringType())(F.col('a'))"
+    },
+    {
+      "name": "string_concat_ws_dash_null_skipping",
+      "code": "F.udf(lambda x, y, z: '-'.join([v for v in (x, y, z) if v is not None]), StringType())(F.col('a'), F.col('b'), F.col('c'))"
+    },
+    {
+      "name": "string_l_pad_zero_width7_truncate",
+      "code": "F.udf(lambda x: None if x is None else x.rjust(7, '0')[:7], StringType())(F.col('a'))"
+    },
+    {
+      "name": "int_pmod100000_bankers_round_tens",
+      "code": "F.udf(lambda x: None if x is None else round(x % 100000, -1), IntegerType())(F.col('a'))"
+    },
+    {
+      "name": "date_day_of_year_by_timetuple",
+      "code": "F.udf(lambda x: None if x is None else x.timetuple().tm_yday, IntegerType())(F.col('a'))"
+    },
+    {
+      "name": "string_utf8_octet_length",
+      "code": "F.udf(lambda x: None if x is None else len(x.encode('utf-8')), IntegerType())(F.col('a'))"
+    },
+    {
+      "name": "string_replace_overlapping_a_a_by_b",
+      "code": "F.udf(lambda x: None if x is None else x.replace('aa', 'b'), StringType())(F.col('a'))"
+    },
+    {
+      "name": "string_semicolon_field_count_by_split_size",
+      "code": "F.udf(lambda x: None if x is None else x.count(';') + 1, IntegerType())(F.col('a'))"
+    },
+    {
+      "name": "string_finite_map_lookup_by_element_at",
+      "code": "F.udf(lambda x: None if x is None else {'ant': 1, 'bee': 2, 'cat': 3, 'dog': 4}.get(x), IntegerType())(F.col('a'))"
+    },
+    {
+      "name": "int_pmod_million_floor_log2_by_bit_length",
+      "code": "F.udf(lambda x: None if x is None else (((x % 1000000) + 1).bit_length() - 1), LongType())(F.col('a'))"
+    },
+    {
+      "name": "date_month_start_months_between",
+      "code": "F.udf(lambda x, y: None if x is None else (None if y is None else float((y.year - x.year) * 12 + (y.month - x.month))), DoubleType())(F.col('a'), F.col('b'))"
+    },
+    {
+      "name": "int_low5_bits_modulo32_by_bit_mask",
+      "code": "F.udf(lambda x: None if x is None else x % 32, IntegerType())(F.col('a'))"
+    },
+    {
+      "name": "int_distinct_count3_by_array_distinct",
+      "code": "F.udf(lambda x, y, z: None if x is None else len({x, y, z}), IntegerType())(F.col('a'), F.col('b'), F.col('c'))"
+    },
+    {
+      "name": "string_utf8_crc32_checksum",
+      "code": "(F.udf(lambda x: None if x is None else ((~__import__('functools').reduce(lambda crc, b: __import__('functools').reduce(lambda c, _: (((c >> 1) ^ 3988292384) if (c & 1) else (c >> 1)), range(8), crc ^ b), x.encode('UTF-8'), 4294967295)) & 4294967295), LongType())(F.col('a')))"
+    },
+    {
+      "name": "int_null_select_string_by_nvl2",
+      "code": "F.udf(lambda x, y, z: z if x is None else y, StringType())(F.col('a'), F.col('b'), F.col('c'))"
+    },
+    {
+      "name": "string_url_encode_utf8_form",
+      "code": "F.udf(lambda x: None if x is None else __import__('urllib.parse').parse.quote_plus(x, safe='*-._').replace('~', '%7E'), StringType())(F.col('a'))"
+    },
+    {
+      "name": "bool_implication_case_when",
+      "code": "F.udf(lambda x, y: None if x is None else (y if x else True), BooleanType())(F.col('a'), F.col('b'))"
+    },
+    {
+      "name": "int_signum_by_three_way_comparison",
+      "code": "F.udf(lambda x: None if x is None else float((x > 0) - (x < 0)), DoubleType())(F.col('a'))"
+    },
+    {
+      "name": "int_bounded_try_divide_null_on_zero",
+      "code": "F.udf(lambda x, y: None if x is None else (None if y is None or (y % 1000) == 0 else float(x % 1000000) / float(y % 1000)), DoubleType())(F.col('a'), F.col('b'))"
+    },
+    {
+      "name": "double_nanvl_null_on_replacement_na_n",
+      "code": "F.udf(lambda x, y: None if x is None else ((None if (y is None or y != y) else y) if x != x else x), DoubleType())(F.col('a'), F.col('b'))"
+    },
+    {
+      "name": "int_median3_by_array_sort_comparison_network",
+      "code": "F.udf(lambda x, y, z: None if x is None or y is None or z is None else (x if ((y <= x <= z) or (z <= x <= y)) else (y if ((x <= y <= z) or (z <= y <= x)) else z)), LongType())(F.col('a'), F.col('b'), F.col('c'))"
+    },
+    {
+      "name": "string_array_join_pipe_null_replacement",
+      "code": "F.udf(lambda x, y, z: '|'.join([x if x is not None else '<NULL>', y if y is not None else '<NULL>', z if z is not None else '<NULL>']), StringType())(F.col('a'), F.col('b'), F.col('c'))"
+    },
+    {
+      "name": "string_elt_one_based_choice3",
+      "code": "F.udf(lambda x, y, z, w: None if x is None or x < 1 or x > 3 else (y if x == 1 else (z if x == 2 else w)), StringType())(F.col('a'), F.col('b'), F.col('c'), F.col('d'))"
+    },
+    {
+      "name": "int_first_seven_position3_by_array_position",
+      "code": "F.udf(lambda x, y, z: 1 if x == 7 else (2 if y == 7 else (3 if z == 7 else 0)), IntegerType())(F.col('a'), F.col('b'), F.col('c')))"
+    },
+    {
+      "name": "int_array_overlap2_null_aware",
+      "code": "F.udf(lambda a, b, c, d: True if ((a is not None and (a == c or a == d)) or (b is not None and (b == c or b == d))) else (None if (a is None or b is None or c is None or d is None) else False), BooleanType())(F.col('a'), F.col('b'), F.col('c'), F.col('d'))"
+    },
+    {
+      "name": "string_locate_a_a_from_third_position",
+      "code": "F.udf(lambda x: None if x is None else (0 if x.find('aa', 2) < 0 else x.find('aa', 2) + 1), IntegerType())(F.col('a'))"
+    },
+    {
+      "name": "string_collapse_ascii_space_runs_by_regexp_replace",
+      "code": "F.udf(lambda x: None if x is None else ''.join(ch for i, ch in enumerate(x) if ch != ' ' or i == 0 or x[i - 1] != ' '), StringType())(F.col('a'))"
+    },
+    {
+      "name": "int_positive_count3_by_array_filter",
+      "code": "F.udf(lambda x, y, z: (0 if x is None or x <= 0 else 1) + (0 if y is None or y <= 0 else 1) + (0 if z is None or z <= 0 else 1), IntegerType())(F.col('a'), F.col('b'), F.col('c'))"
+    },
+    {
+      "name": "string_repeat_pmod6_by_python_multiply",
+      "code": "F.udf(lambda x, y: None if x is None or y is None else x * (y % 6), StringType())(F.col('a'), F.col('b'))"
+    },
+    {
+      "name": "int_pmod65536_hex_by_conv",
+      "code": "F.udf(lambda x: None if x is None else format(x % 65536, 'x'), StringType())(F.col('a'))"
+    },
+    {
+      "name": "int_bool_struct_json_null_fields",
+      "code": "F.udf(lambda x, y: '{\"i\":' + ('null' if x is None else str(x)) + ',\"flag\":' + ('null' if y is None else ('true' if y else 'false')) + '}', StringType())(F.col('a'), F.col('b'))"
+    },
+    {
+      "name": "string_ascii_class_mask_by_mask",
+      "code": "F.udf(lambda x: None if x is None else ''.join('U' if 'A' <= c <= 'Z' else ('l' if 'a' <= c <= 'z' else ('d' if '0' <= c <= '9' else 'o')) for c in x), StringType())(F.col('a'))"
+    },
+    {
+      "name": "string_soundex_ascii_letters",
+      "code": "F.udf(lambda x: None if x is None else (lambda s: '' if s == '' else (s[0] + ((__import__('functools').reduce(lambda st, ch: st if ch in 'HW' else (('01230120022455012623010202'[ord(ch) - 65], st[1] if ('01230120022455012623010202'[ord(ch) - 65] == '0' or '01230120022455012623010202'[ord(ch) - 65] == st[0] or len(st[1]) >= 3) else st[1] + '01230120022455012623010202'[ord(ch) - 65])), s[1:], ('01230120022455012623010202'[ord(s[0]) - 65], ''))[1] + '000')[:3]))(''.join(c for c in x.upper() if 'A' <= c <= 'Z')), StringType())(F.col('a'))"
+    },
+    {
+      "name": "int_at_least_two_non_nulls3",
+      "code": "F.udf(lambda x, y, z: ((1 if x is not None else 0) + (1 if y is not None else 0) + (1 if z is not None else 0)) >= 2, BooleanType())(F.col('a'), F.col('b'), F.col('c'))"
+    },
+    {
+      "name": "int_thousands_grouped_format_number",
+      "code": "F.udf(lambda x: None if x is None else format(x, ',d'), StringType())(F.col('a'))"
+    },
+    {
+      "name": "date_add_seventeen_days_by_ordinal_bounded",
+      "code": "F.udf(lambda x: None if x is None else (x.__class__.fromordinal(x.toordinal() + 17) if x.toordinal() <= 3652042 else None), DateType())(F.col('a'))"
+    },
+    {
+      "name": "int_array_min3_null_skipping",
+      "code": "F.udf(lambda x, y, z: None if x is None and y is None and z is None else min(v for v in (x, y, z) if v is not None), IntegerType())(F.col('a'), F.col('b'), F.col('c'))"
+    },
+    {
+      "name": "int_modular_ymd_make_date",
+      "code": "F.udf(lambda x, y, z: None if x is None or y is None or z is None else __import__('datetime').date(2000 + (x % 50), 1 + (y % 12), 1 + (z % 28)), DateType())(F.col('a'), F.col('b'), F.col('c'))"
+    },
+    {
+      "name": "int_second_non_null3_by_array_compact",
+      "code": "F.udf(lambda x, y, z: (lambda xs: None if len(xs) < 2 else xs[1])([v for v in (x, y, z) if v is not None]), IntegerType())(F.col('a'), F.col('b'), F.col('c'))"
+    },
+    {
+      "name": "string_sql_quote_backslash_apostrophe",
+      "code": "F.udf(lambda x: None if x is None else \"'\" + x.replace('\\\\', '\\\\\\\\').replace(\"'\", \"\\\\'\") + \"'\", StringType())(F.col('a'))"
+    },
+    {
+      "name": "date_month_name_english_by_month_table",
+      "code": "F.udf(lambda x: None if x is None else ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')[x.month - 1], StringType())(F.col('a'))"
+    },
+    {
+      "name": "int_any_even3_null_aware_exists",
+      "code": "F.udf(lambda x, y, z: True if ((x is not None and x % 2 == 0) or (y is not None and y % 2 == 0) or (z is not None and z % 2 == 0)) else (None if (x is None or y is None or z is None) else False), BooleanType())(F.col('a'), F.col('b'), F.col('c'))"
+    },
+    {
+      "name": "int_null_if_equal_sql_three_valued",
+      "code": "F.udf(lambda x, y: None if x is None else (None if (y is not None and x == y) else x), IntegerType())(F.col('a'), F.col('b'))"
+    },
+    {
+      "name": "int_pmod_million_integer_sqrt_by_sqrt_floor",
+      "code": "F.udf(lambda x: None if x is None else int((x % 1000000) ** 0.5), IntegerType())(F.col('a'))"
+    },
+    {
+      "name": "string_utf8_base64",
+      "code": "(F.udf(lambda x: None if x is None else __import__('base64').b64encode(x.encode('utf-8')).decode('ascii'), StringType())(F.col('a')))"
+    },
+    {
+      "name": "int_printable_ascii_chr_by_pmod",
+      "code": "F.udf(lambda x: None if x is None else chr((x % 95) + 32), StringType())(F.col('a'))"
+    },
+    {
+      "name": "int_pmod100_hypot_disk_predicate",
+      "code": "F.udf(lambda x, y: None if x is None else (None if y is None else (((x % 100) * (x % 100) + (y % 100) * (y % 100)) <= 10100)), BooleanType())(F.col('a'), F.col('b'))"
+    },
+    {
+      "name": "int_pmod360_right_angle_by_cos_radians",
+      "code": "F.udf(lambda x: None if x is None else ((x % 360) == 90 or (x % 360) == 270), BooleanType())(F.col('a'))"
+    },
+    {
+      "name": "string_sha256_utf8_hex_by_sha2",
+      "code": "(F.udf(lambda x: None if x is None else __import__('hashlib').sha256(x.encode('utf-8')).hexdigest(), StringType())(F.col('a')))"
+    },
+    {
+      "name": "int_array_except2_cardinality",
+      "code": "F.udf(lambda a, b, c, d: len([v for i, v in enumerate((a, b)) if v not in (a, b)[:i] and v not in (c, d)]), IntegerType())(F.col('a'), F.col('b'), F.col('c'), F.col('d'))"
+    },
+    {
+      "name": "string_literal_aba_regexp_count",
+      "code": "F.udf(lambda x: None if x is None else x.count('aba'), IntegerType())(F.col('a'))"
+    },
+    {
+      "name": "int_any_zero3_by_array_contains",
+      "code": "F.udf(lambda x, y, z: True if (x == 0 or y == 0 or z == 0) else (None if (x is None or y is None or z is None) else False), BooleanType())(F.col('a'), F.col('b'), F.col('c'))"
+    },
+    {
+      "name": "string_sanitized_ascii_init_cap",
+      "code": "F.udf(lambda x: None if x is None else ''.join(ch if (ch == ' ' or ('A' <= ch <= 'Z') or ('a' <= ch <= 'z')) else ' ' for ch in x).title(), StringType())(F.col('a'))"
+    },
+    {
+      "name": "string_first_ascii_digit_run_by_regexp_extract",
+      "code": "(F.udf(lambda x: None if x is None else next((part for part in ''.join((ch if '0' <= ch <= '9' else ' ') for ch in x).split(' ') if part != ''), ''), StringType())(F.col('a')))"
+    },
+    {
+      "name": "date_add_twelve_months_leap_day_clamp",
+      "code": "F.udf(lambda x: None if x is None or x.year >= 9999 else (x.replace(year=x.year + 1, day=28) if x.month == 2 and x.day == 29 else x.replace(year=x.year + 1)), DateType())(F.col('a'))"
+    },
+    {
+      "name": "int_unsigned_right_shift_one_by_twos_complement",
+      "code": "F.udf(lambda x: None if x is None else ((x % (1 << 64)) >> 1), LongType())(F.col('a'))"
+    },
+    {
+      "name": "double_finite_integral_by_rint",
+      "code": "F.udf(lambda x: None if x is None else (False if (x != x or x == float('inf') or x == float('-inf')) else x == int(x)), BooleanType())(F.col('a'))"
+    },
+    {
+      "name": "int_ceil_div_by_seven",
+      "code": "F.udf(lambda x: None if x is None else -((-x) // 7), IntegerType())(F.col('a'))"
+    },
+    {
+      "name": "int_bitwise_not_twos_complement_identity",
+      "code": "F.udf(lambda x: None if x is None else -x - 1, IntegerType())(F.col('a'))"
+    },
+    {
+      "name": "int_pmod5_sequence_csv_by_range",
+      "code": "F.udf(lambda x: None if x is None else ','.join(str(i) for i in range(1, (x % 5) + 2)), StringType())(F.col('a'))"
+    },
+    {
+      "name": "bool_sql_and_kleene_truth_table",
+      "code": "(F.udf(lambda x, y: False if y is False else (None if x is None else (False if x is False else (None if y is None else True))), BooleanType())(F.col('a'), F.col('b')))"
+    },
+    {
+      "name": "string_second_pipe_field_by_split_part",
+      "code": "F.udf(lambda x: None if x is None else (x.split('|')[1] if '|' in x else ''), StringType())(F.col('a'))"
+    },
+    {
+      "name": "int_triple_csv_null_fields_by_to_csv_struct",
+      "code": "F.udf(lambda x, y, z: ('' if x is None else str(x)) + ',' + ('' if y is None else str(y)) + ',' + ('' if z is None else str(z)), StringType())(F.col('a'), F.col('b'), F.col('c'))"
+    },
+    {
+      "name": "int_non_zero_or_null_count3_by_array_remove",
+      "code": "F.udf(lambda x, y, z: len([v for v in (x, y, z) if v != 0]), IntegerType())(F.col('a'), F.col('b'), F.col('c'))"
+    },
+    {
+      "name": "string_ascii_encode_replace_round_trip",
+      "code": "F.udf(lambda x: None if x is None else x.encode('ascii', 'replace').decode('ascii'), StringType())(F.col('a'))"
+    },
+    {
+      "name": "double_outside_unit_interval_by_acos_na_n",
+      "code": "F.udf(lambda x: None if x is None else (x != x or x < -1.0 or x > 1.0), BooleanType())(F.col('a'))"
+    },
+    {
+      "name": "string_unicode_normalize_nfc",
+      "code": "F.udf(lambda x: None if x is None else __import__('unicodedata').normalize('NFC', x), StringType())(F.col('a'))"
+    },
+    {
+      "name": "string_array_repeat_join_null_element",
+      "code": "F.udf(lambda s, x: None if x is None else '|'.join([('<NULL>' if s is None else s)] * (x % 5)), StringType())(F.col('a'), F.col('b'))"
+    },
+    {
+      "name": "date_week_start_monday_by_weekday_date_sub",
+      "code": "F.udf(lambda x: None if x is None else x.fromordinal(x.toordinal() - x.weekday()), DateType())(F.col('a'))"
+    },
+    {
+      "name": "string_json_top_level_target_non_null_by_get_json_object",
+      "code": "(F.udf((lambda _f: (lambda x: None if x is None else _f(x)))((lambda _ns: (exec(\"def _disc_json_target(s):\\n    try:\\n        v = __import__('json').loads(s, parse_constant=lambda c: (_ for _ in ()).throw(ValueError()))\\n    except Exception:\\n        return False\\n    return isinstance(v, dict) and (v.get('target') is not None)\\n\", _ns), _ns['_disc_json_target'])[1])({})), BooleanType())(F.col('a')))"
+    },
+    {
+      "name": "string_ascii_only_by_bit_length_char_length",
+      "code": "(F.udf(lambda x: None if x is None else all(ord(ch) < 128 for ch in x), BooleanType())(F.col('a')))"
+    },
+    {
+      "name": "double_log1p_domain_na_n_boundary",
+      "code": "F.udf(lambda x: None if x is None else ((x != x) or (x < -1.0)), BooleanType())(F.col('a'))"
+    },
+    {
+      "name": "int_null_value_count3_by_map_filter",
+      "code": "F.udf(lambda x, y, z: None if x is None else ((1 if y is None else 0) + (1 if z is None else 0)), IntegerType())(F.col('a'), F.col('b'), F.col('c'))"
+    },
+    {
+      "name": "string_array_insert_middle_join_null_replacement",
+      "code": "F.udf(lambda x, y, z: ('<NULL>' if x is None else x) + '|' + ('<NULL>' if y is None else y) + '|' + ('<NULL>' if z is None else z), StringType())(F.col('a'), F.col('b'), F.col('c'))"
+    },
+    {
+      "name": "string_hex_try_to_binary_validity",
+      "code": "F.udf(lambda x: None if x is None else ((len(x) % 2 == 0) and all(ch in '0123456789abcdefABCDEF' for ch in x)), BooleanType())(F.col('a'))"
+    },
+    {
+      "name": "int_str_to_map_b_value_by_parsed_pairs",
+      "code": "F.udf(lambda x, y: None if x is None or y is None else dict(part.split(':', 1) for part in ('a:' + str(x % 100) + ';b:' + str(y % 100)).split(';')).get('b'), StringType())(F.col('a'), F.col('b'))"
+    }
+  ]
+}

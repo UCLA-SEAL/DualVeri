@@ -1,0 +1,1209 @@
+{
+  "version": 1,
+  "kind": "hoe_pair",
+  "source": "agentic-PBT/PS1/generated rounds 001-100",
+  "count": 100,
+  "description": "Round-to-pair mapping for agentic-PBT/PS1/generated rounds 001-100. Each pair references one lhs_expr and one rhs_expr entry (same name); both read the single nullable-int array column 'arr' and the relation is implicit null-aware equality.",
+  "pairs": [
+    {
+      "name": "size_reverse",
+      "lhs_expr": "size_reverse",
+      "rhs_expr": "size_reverse",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_001",
+      "source_name": "SizeReverse"
+    },
+    {
+      "name": "count_non_null_filter_vs_aggregate",
+      "lhs_expr": "count_non_null_filter_vs_aggregate",
+      "rhs_expr": "count_non_null_filter_vs_aggregate",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_002",
+      "source_name": "CountNonNullFilterVsAggregate"
+    },
+    {
+      "name": "array_union_self_vs_distinct_size",
+      "lhs_expr": "array_union_self_vs_distinct_size",
+      "rhs_expr": "array_union_self_vs_distinct_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_003",
+      "source_name": "ArrayUnionSelfVsDistinctSize"
+    },
+    {
+      "name": "size_array_sort",
+      "lhs_expr": "size_array_sort",
+      "rhs_expr": "size_array_sort",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_004",
+      "source_name": "SizeArraySort"
+    },
+    {
+      "name": "array_intersect_self_vs_distinct_size",
+      "lhs_expr": "array_intersect_self_vs_distinct_size",
+      "rhs_expr": "array_intersect_self_vs_distinct_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_005",
+      "source_name": "ArrayIntersectSelfVsDistinctSize"
+    },
+    {
+      "name": "array_distinct_sort_size_invariant",
+      "lhs_expr": "array_distinct_sort_size_invariant",
+      "rhs_expr": "array_distinct_sort_size_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_006",
+      "source_name": "ArrayDistinctSortSizeInvariant"
+    },
+    {
+      "name": "array_contains_zero_vs_array_position",
+      "lhs_expr": "array_contains_zero_vs_array_position",
+      "rhs_expr": "array_contains_zero_vs_array_position",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_007",
+      "source_name": "ArrayContainsZeroVsArrayPosition"
+    },
+    {
+      "name": "size_zip_with_self",
+      "lhs_expr": "size_zip_with_self",
+      "rhs_expr": "size_zip_with_self",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_008",
+      "source_name": "SizeZipWithSelf"
+    },
+    {
+      "name": "array_except_self_is_empty_size",
+      "lhs_expr": "array_except_self_is_empty_size",
+      "rhs_expr": "array_except_self_is_empty_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_009",
+      "source_name": "ArrayExceptSelfIsEmptySize"
+    },
+    {
+      "name": "array_min_distinct_invariant",
+      "lhs_expr": "array_min_distinct_invariant",
+      "rhs_expr": "array_min_distinct_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_010",
+      "source_name": "ArrayMinDistinctInvariant"
+    },
+    {
+      "name": "size_array_remove_zero_vs_filter",
+      "lhs_expr": "size_array_remove_zero_vs_filter",
+      "rhs_expr": "size_array_remove_zero_vs_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_011",
+      "source_name": "SizeArrayRemoveZeroVsFilter"
+    },
+    {
+      "name": "size_filter_reverse_negative",
+      "lhs_expr": "size_filter_reverse_negative",
+      "rhs_expr": "size_filter_reverse_negative",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_012",
+      "source_name": "SizeFilterReverseNegative"
+    },
+    {
+      "name": "array_contains_zero_distinct_invariant",
+      "lhs_expr": "array_contains_zero_distinct_invariant",
+      "rhs_expr": "array_contains_zero_distinct_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_013",
+      "source_name": "ArrayContainsZeroDistinctInvariant"
+    },
+    {
+      "name": "array_max_reverse_invariant",
+      "lhs_expr": "array_max_reverse_invariant",
+      "rhs_expr": "array_max_reverse_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_014",
+      "source_name": "ArrayMaxReverseInvariant"
+    },
+    {
+      "name": "size_array_distinct_reverse_invariant",
+      "lhs_expr": "size_array_distinct_reverse_invariant",
+      "rhs_expr": "size_array_distinct_reverse_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_015",
+      "source_name": "SizeArrayDistinctReverseInvariant"
+    },
+    {
+      "name": "size_arrays_zip_reverse",
+      "lhs_expr": "size_arrays_zip_reverse",
+      "rhs_expr": "size_arrays_zip_reverse",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_016",
+      "source_name": "SizeArraysZipReverse"
+    },
+    {
+      "name": "exists_negative_array_sort_invariant",
+      "lhs_expr": "exists_negative_array_sort_invariant",
+      "rhs_expr": "exists_negative_array_sort_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_017",
+      "source_name": "ExistsNegativeArraySortInvariant"
+    },
+    {
+      "name": "forall_non_negative_reverse_invariant",
+      "lhs_expr": "forall_non_negative_reverse_invariant",
+      "rhs_expr": "forall_non_negative_reverse_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_018",
+      "source_name": "ForallNonNegativeReverseInvariant"
+    },
+    {
+      "name": "exists_negative_reverse_invariant",
+      "lhs_expr": "exists_negative_reverse_invariant",
+      "rhs_expr": "exists_negative_reverse_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_019",
+      "source_name": "ExistsNegativeReverseInvariant"
+    },
+    {
+      "name": "count_negative_conditional_aggregate_vs_filter_aggregate",
+      "lhs_expr": "count_negative_conditional_aggregate_vs_filter_aggregate",
+      "rhs_expr": "count_negative_conditional_aggregate_vs_filter_aggregate",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_020",
+      "source_name": "CountNegativeConditionalAggregateVsFilterAggregate"
+    },
+    {
+      "name": "size_flatten_singleton_repeat_transform",
+      "lhs_expr": "size_flatten_singleton_repeat_transform",
+      "rhs_expr": "size_flatten_singleton_repeat_transform",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_021",
+      "source_name": "SizeFlattenSingletonRepeatTransform"
+    },
+    {
+      "name": "size_sign_partition_vs_non_null_filter",
+      "lhs_expr": "size_sign_partition_vs_non_null_filter",
+      "rhs_expr": "size_sign_partition_vs_non_null_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_022",
+      "source_name": "SizeSignPartitionVsNonNullFilter"
+    },
+    {
+      "name": "count_null_filter_vs_size_minus_non_null_filter",
+      "lhs_expr": "count_null_filter_vs_size_minus_non_null_filter",
+      "rhs_expr": "count_null_filter_vs_size_minus_non_null_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_023",
+      "source_name": "CountNullFilterVsSizeMinusNonNullFilter"
+    },
+    {
+      "name": "forall_non_negative_distinct_invariant",
+      "lhs_expr": "forall_non_negative_distinct_invariant",
+      "rhs_expr": "forall_non_negative_distinct_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_024",
+      "source_name": "ForallNonNegativeDistinctInvariant"
+    },
+    {
+      "name": "size_distinct_negative_filter_commute",
+      "lhs_expr": "size_distinct_negative_filter_commute",
+      "rhs_expr": "size_distinct_negative_filter_commute",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_025",
+      "source_name": "SizeDistinctNegativeFilterCommute"
+    },
+    {
+      "name": "exists_negative_non_null_filter_pushdown",
+      "lhs_expr": "exists_negative_non_null_filter_pushdown",
+      "rhs_expr": "exists_negative_non_null_filter_pushdown",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_026",
+      "source_name": "ExistsNegativeNonNullFilterPushdown"
+    },
+    {
+      "name": "count_null_filter_vs_aggregate",
+      "lhs_expr": "count_null_filter_vs_aggregate",
+      "rhs_expr": "count_null_filter_vs_aggregate",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_027",
+      "source_name": "CountNullFilterVsAggregate"
+    },
+    {
+      "name": "array_min_sort_invariant",
+      "lhs_expr": "array_min_sort_invariant",
+      "rhs_expr": "array_min_sort_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_028",
+      "source_name": "ArrayMinSortInvariant"
+    },
+    {
+      "name": "array_max_distinct_invariant",
+      "lhs_expr": "array_max_distinct_invariant",
+      "rhs_expr": "array_max_distinct_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_029",
+      "source_name": "ArrayMaxDistinctInvariant"
+    },
+    {
+      "name": "exists_positive_vs_array_max_positive",
+      "lhs_expr": "exists_positive_vs_array_max_positive",
+      "rhs_expr": "exists_positive_vs_array_max_positive",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_030",
+      "source_name": "ExistsPositiveVsArrayMaxPositive"
+    },
+    {
+      "name": "array_contains_zero_reverse_invariant",
+      "lhs_expr": "array_contains_zero_reverse_invariant",
+      "rhs_expr": "array_contains_zero_reverse_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_031",
+      "source_name": "ArrayContainsZeroReverseInvariant"
+    },
+    {
+      "name": "array_contains_zero_sort_invariant",
+      "lhs_expr": "array_contains_zero_sort_invariant",
+      "rhs_expr": "array_contains_zero_sort_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_032",
+      "source_name": "ArrayContainsZeroSortInvariant"
+    },
+    {
+      "name": "forall_non_negative_vs_array_min",
+      "lhs_expr": "forall_non_negative_vs_array_min",
+      "rhs_expr": "forall_non_negative_vs_array_min",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_033",
+      "source_name": "ForallNonNegativeVsArrayMin"
+    },
+    {
+      "name": "array_except_empty_vs_distinct_size",
+      "lhs_expr": "array_except_empty_vs_distinct_size",
+      "rhs_expr": "array_except_empty_vs_distinct_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_034",
+      "source_name": "ArrayExceptEmptyVsDistinctSize"
+    },
+    {
+      "name": "size_array_union_empty_vs_distinct",
+      "lhs_expr": "size_array_union_empty_vs_distinct",
+      "rhs_expr": "size_array_union_empty_vs_distinct",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_035",
+      "source_name": "SizeArrayUnionEmptyVsDistinct"
+    },
+    {
+      "name": "array_min_reverse_invariant",
+      "lhs_expr": "array_min_reverse_invariant",
+      "rhs_expr": "array_min_reverse_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_036",
+      "source_name": "ArrayMinReverseInvariant"
+    },
+    {
+      "name": "size_filter_sort_negative",
+      "lhs_expr": "size_filter_sort_negative",
+      "rhs_expr": "size_filter_sort_negative",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_037",
+      "source_name": "SizeFilterSortNegative"
+    },
+    {
+      "name": "array_position_zero_double_reverse",
+      "lhs_expr": "array_position_zero_double_reverse",
+      "rhs_expr": "array_position_zero_double_reverse",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_038",
+      "source_name": "ArrayPositionZeroDoubleReverse"
+    },
+    {
+      "name": "size_intersect_with_union_self_vs_distinct",
+      "lhs_expr": "size_intersect_with_union_self_vs_distinct",
+      "rhs_expr": "size_intersect_with_union_self_vs_distinct",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_039",
+      "source_name": "SizeIntersectWithUnionSelfVsDistinct"
+    },
+    {
+      "name": "exists_zero_vs_singleton_intersect_size",
+      "lhs_expr": "exists_zero_vs_singleton_intersect_size",
+      "rhs_expr": "exists_zero_vs_singleton_intersect_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_040",
+      "source_name": "ExistsZeroVsSingletonIntersectSize"
+    },
+    {
+      "name": "size_parity_partition_vs_non_null_filter",
+      "lhs_expr": "size_parity_partition_vs_non_null_filter",
+      "rhs_expr": "size_parity_partition_vs_non_null_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_041",
+      "source_name": "SizeParityPartitionVsNonNullFilter"
+    },
+    {
+      "name": "forall_non_negative_nulls_as_true_vs_non_null_filter",
+      "lhs_expr": "forall_non_negative_nulls_as_true_vs_non_null_filter",
+      "rhs_expr": "forall_non_negative_nulls_as_true_vs_non_null_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_042",
+      "source_name": "ForallNonNegativeNullsAsTrueVsNonNullFilter"
+    },
+    {
+      "name": "size_vs_aggregate_count_all",
+      "lhs_expr": "size_vs_aggregate_count_all",
+      "rhs_expr": "size_vs_aggregate_count_all",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_043",
+      "source_name": "SizeVsAggregateCountAll"
+    },
+    {
+      "name": "size_zip_with_reverse",
+      "lhs_expr": "size_zip_with_reverse",
+      "rhs_expr": "size_zip_with_reverse",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_044",
+      "source_name": "SizeZipWithReverse"
+    },
+    {
+      "name": "array_position_after_remove_zero_is_zero",
+      "lhs_expr": "array_position_after_remove_zero_is_zero",
+      "rhs_expr": "array_position_after_remove_zero_is_zero",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_045",
+      "source_name": "ArrayPositionAfterRemoveZeroIsZero"
+    },
+    {
+      "name": "exists_negative_distinct_invariant",
+      "lhs_expr": "exists_negative_distinct_invariant",
+      "rhs_expr": "exists_negative_distinct_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_046",
+      "source_name": "ExistsNegativeDistinctInvariant"
+    },
+    {
+      "name": "exists_negative_vs_array_min_negative",
+      "lhs_expr": "exists_negative_vs_array_min_negative",
+      "rhs_expr": "exists_negative_vs_array_min_negative",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_047",
+      "source_name": "ExistsNegativeVsArrayMinNegative"
+    },
+    {
+      "name": "null_count_filter_sort_invariant",
+      "lhs_expr": "null_count_filter_sort_invariant",
+      "rhs_expr": "null_count_filter_sort_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_048",
+      "source_name": "NullCountFilterSortInvariant"
+    },
+    {
+      "name": "array_min_non_null_filter_invariant",
+      "lhs_expr": "array_min_non_null_filter_invariant",
+      "rhs_expr": "array_min_non_null_filter_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_049",
+      "source_name": "ArrayMinNonNullFilterInvariant"
+    },
+    {
+      "name": "array_contains_coalesced_zero_vs_exists_null_or_zero",
+      "lhs_expr": "array_contains_coalesced_zero_vs_exists_null_or_zero",
+      "rhs_expr": "array_contains_coalesced_zero_vs_exists_null_or_zero",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_050",
+      "source_name": "ArrayContainsCoalescedZeroVsExistsNullOrZero"
+    },
+    {
+      "name": "size_array_distinct_idempotent",
+      "lhs_expr": "size_array_distinct_idempotent",
+      "rhs_expr": "size_array_distinct_idempotent",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_051",
+      "source_name": "SizeArrayDistinctIdempotent"
+    },
+    {
+      "name": "size_array_repeat_negative_filter_count",
+      "lhs_expr": "size_array_repeat_negative_filter_count",
+      "rhs_expr": "size_array_repeat_negative_filter_count",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_052",
+      "source_name": "SizeArrayRepeatNegativeFilterCount"
+    },
+    {
+      "name": "size_array_except_by_distinct_is_zero",
+      "lhs_expr": "size_array_except_by_distinct_is_zero",
+      "rhs_expr": "size_array_except_by_distinct_is_zero",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_053",
+      "source_name": "SizeArrayExceptByDistinctIsZero"
+    },
+    {
+      "name": "size_arrays_zip_self",
+      "lhs_expr": "size_arrays_zip_self",
+      "rhs_expr": "size_arrays_zip_self",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_054",
+      "source_name": "SizeArraysZipSelf"
+    },
+    {
+      "name": "size_intersect_distinct_self",
+      "lhs_expr": "size_intersect_distinct_self",
+      "rhs_expr": "size_intersect_distinct_self",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_055",
+      "source_name": "SizeIntersectDistinctSelf"
+    },
+    {
+      "name": "size_zero_null_aware_partition_vs_size",
+      "lhs_expr": "size_zero_null_aware_partition_vs_size",
+      "rhs_expr": "size_zero_null_aware_partition_vs_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_056",
+      "source_name": "SizeZeroNullAwarePartitionVsSize"
+    },
+    {
+      "name": "count_zero_filter_vs_aggregate",
+      "lhs_expr": "count_zero_filter_vs_aggregate",
+      "rhs_expr": "count_zero_filter_vs_aggregate",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_057",
+      "source_name": "CountZeroFilterVsAggregate"
+    },
+    {
+      "name": "exists_null_vs_array_except_non_null_filter",
+      "lhs_expr": "exists_null_vs_array_except_non_null_filter",
+      "rhs_expr": "exists_null_vs_array_except_non_null_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_058",
+      "source_name": "ExistsNullVsArrayExceptNonNullFilter"
+    },
+    {
+      "name": "size_array_union_distinct_absorption",
+      "lhs_expr": "size_array_union_distinct_absorption",
+      "rhs_expr": "size_array_union_distinct_absorption",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_059",
+      "source_name": "SizeArrayUnionDistinctAbsorption"
+    },
+    {
+      "name": "array_min_max_equal_vs_distinct_non_null_at_most_one",
+      "lhs_expr": "array_min_max_equal_vs_distinct_non_null_at_most_one",
+      "rhs_expr": "array_min_max_equal_vs_distinct_non_null_at_most_one",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_060",
+      "source_name": "ArrayMinMaxEqualVsDistinctNonNullAtMostOne"
+    },
+    {
+      "name": "exists_null_distinct_invariant",
+      "lhs_expr": "exists_null_distinct_invariant",
+      "rhs_expr": "exists_null_distinct_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_061",
+      "source_name": "ExistsNullDistinctInvariant"
+    },
+    {
+      "name": "size_intersect_negative_filter_vs_distinct_filter",
+      "lhs_expr": "size_intersect_negative_filter_vs_distinct_filter",
+      "rhs_expr": "size_intersect_negative_filter_vs_distinct_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_062",
+      "source_name": "SizeIntersectNegativeFilterVsDistinctFilter"
+    },
+    {
+      "name": "exists_negative_null_as_false_vs_aggregate_or",
+      "lhs_expr": "exists_negative_null_as_false_vs_aggregate_or",
+      "rhs_expr": "exists_negative_null_as_false_vs_aggregate_or",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_063",
+      "source_name": "ExistsNegativeNullAsFalseVsAggregateOr"
+    },
+    {
+      "name": "exists_mirror_equal_zip_with_reverse_swap",
+      "lhs_expr": "exists_mirror_equal_zip_with_reverse_swap",
+      "rhs_expr": "exists_mirror_equal_zip_with_reverse_swap",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_064",
+      "source_name": "ExistsMirrorEqualZipWithReverseSwap"
+    },
+    {
+      "name": "count_positive_filter_vs_indicator_transform_filter",
+      "lhs_expr": "count_positive_filter_vs_indicator_transform_filter",
+      "rhs_expr": "count_positive_filter_vs_indicator_transform_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_065",
+      "source_name": "CountPositiveFilterVsIndicatorTransformFilter"
+    },
+    {
+      "name": "count_self_zip_null_safe_equality_vs_size",
+      "lhs_expr": "count_self_zip_null_safe_equality_vs_size",
+      "rhs_expr": "count_self_zip_null_safe_equality_vs_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_066",
+      "source_name": "CountSelfZipNullSafeEqualityVsSize"
+    },
+    {
+      "name": "exists_null_vs_array_position_is_null_transform",
+      "lhs_expr": "exists_null_vs_array_position_is_null_transform",
+      "rhs_expr": "exists_null_vs_array_position_is_null_transform",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_067",
+      "source_name": "ExistsNullVsArrayPositionIsNullTransform"
+    },
+    {
+      "name": "exists_even_distinct_invariant",
+      "lhs_expr": "exists_even_distinct_invariant",
+      "rhs_expr": "exists_even_distinct_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_068",
+      "source_name": "ExistsEvenDistinctInvariant"
+    },
+    {
+      "name": "size_intersect_reverse_vs_distinct",
+      "lhs_expr": "size_intersect_reverse_vs_distinct",
+      "rhs_expr": "size_intersect_reverse_vs_distinct",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_069",
+      "source_name": "SizeIntersectReverseVsDistinct"
+    },
+    {
+      "name": "count_mirror_equal_zip_with_reverse_swap",
+      "lhs_expr": "count_mirror_equal_zip_with_reverse_swap",
+      "rhs_expr": "count_mirror_equal_zip_with_reverse_swap",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_070",
+      "source_name": "CountMirrorEqualZipWithReverseSwap"
+    },
+    {
+      "name": "size_array_union_singleton_commutative",
+      "lhs_expr": "size_array_union_singleton_commutative",
+      "rhs_expr": "size_array_union_singleton_commutative",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_071",
+      "source_name": "SizeArrayUnionSingletonCommutative"
+    },
+    {
+      "name": "forall_even_null_as_true_vs_aggregate_and",
+      "lhs_expr": "forall_even_null_as_true_vs_aggregate_and",
+      "rhs_expr": "forall_even_null_as_true_vs_aggregate_and",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_072",
+      "source_name": "ForallEvenNullAsTrueVsAggregateAnd"
+    },
+    {
+      "name": "count_even_filter_reverse_invariant",
+      "lhs_expr": "count_even_filter_reverse_invariant",
+      "rhs_expr": "count_even_filter_reverse_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_073",
+      "source_name": "CountEvenFilterReverseInvariant"
+    },
+    {
+      "name": "array_max_non_null_filter_invariant",
+      "lhs_expr": "array_max_non_null_filter_invariant",
+      "rhs_expr": "array_max_non_null_filter_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_074",
+      "source_name": "ArrayMaxNonNullFilterInvariant"
+    },
+    {
+      "name": "exists_even_null_as_false_vs_array_contains_transform",
+      "lhs_expr": "exists_even_null_as_false_vs_array_contains_transform",
+      "rhs_expr": "exists_even_null_as_false_vs_array_contains_transform",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_075",
+      "source_name": "ExistsEvenNullAsFalseVsArrayContainsTransform"
+    },
+    {
+      "name": "size_array_except_negatives_vs_distinct_non_negative_or_null_filter",
+      "lhs_expr": "size_array_except_negatives_vs_distinct_non_negative_or_null_filter",
+      "rhs_expr": "size_array_except_negatives_vs_distinct_non_negative_or_null_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_076",
+      "source_name": "SizeArrayExceptNegativesVsDistinctNonNegativeOrNullFilter"
+    },
+    {
+      "name": "size_arrays_zip_non_null_filter_vs_size",
+      "lhs_expr": "size_arrays_zip_non_null_filter_vs_size",
+      "rhs_expr": "size_arrays_zip_non_null_filter_vs_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_077",
+      "source_name": "SizeArraysZipNonNullFilterVsSize"
+    },
+    {
+      "name": "count_self_zip_equality_vs_non_null_filter",
+      "lhs_expr": "count_self_zip_equality_vs_non_null_filter",
+      "rhs_expr": "count_self_zip_equality_vs_non_null_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_078",
+      "source_name": "CountSelfZipEqualityVsNonNullFilter"
+    },
+    {
+      "name": "array_position_zero_flatten_singleton_transform",
+      "lhs_expr": "array_position_zero_flatten_singleton_transform",
+      "rhs_expr": "array_position_zero_flatten_singleton_transform",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_079",
+      "source_name": "ArrayPositionZeroFlattenSingletonTransform"
+    },
+    {
+      "name": "size_zip_with_empty_right_vs_size",
+      "lhs_expr": "size_zip_with_empty_right_vs_size",
+      "rhs_expr": "size_zip_with_empty_right_vs_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_080",
+      "source_name": "SizeZipWithEmptyRightVsSize"
+    },
+    {
+      "name": "size_zip_with_non_null_filter_right_vs_size",
+      "lhs_expr": "size_zip_with_non_null_filter_right_vs_size",
+      "rhs_expr": "size_zip_with_non_null_filter_right_vs_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_081",
+      "source_name": "SizeZipWithNonNullFilterRightVsSize"
+    },
+    {
+      "name": "array_max_sort_invariant",
+      "lhs_expr": "array_max_sort_invariant",
+      "rhs_expr": "array_max_sort_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_082",
+      "source_name": "ArrayMaxSortInvariant"
+    },
+    {
+      "name": "count_nulls_via_negative_comparison_transform_vs_filter",
+      "lhs_expr": "count_nulls_via_negative_comparison_transform_vs_filter",
+      "rhs_expr": "count_nulls_via_negative_comparison_transform_vs_filter",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_083",
+      "source_name": "CountNullsViaNegativeComparisonTransformVsFilter"
+    },
+    {
+      "name": "exists_zero_or_one_vs_array_intersect_size",
+      "lhs_expr": "exists_zero_or_one_vs_array_intersect_size",
+      "rhs_expr": "exists_zero_or_one_vs_array_intersect_size",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_084",
+      "source_name": "ExistsZeroOrOneVsArrayIntersectSize"
+    },
+    {
+      "name": "size_negative_filter_except_original_is_zero",
+      "lhs_expr": "size_negative_filter_except_original_is_zero",
+      "rhs_expr": "size_negative_filter_except_original_is_zero",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_085",
+      "source_name": "SizeNegativeFilterExceptOriginalIsZero"
+    },
+    {
+      "name": "size_zip_with_array_repeat_same_length",
+      "lhs_expr": "size_zip_with_array_repeat_same_length",
+      "rhs_expr": "size_zip_with_array_repeat_same_length",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_086",
+      "source_name": "SizeZipWithArrayRepeatSameLength"
+    },
+    {
+      "name": "array_position_zero_vs_predicate_transform_position",
+      "lhs_expr": "array_position_zero_vs_predicate_transform_position",
+      "rhs_expr": "array_position_zero_vs_predicate_transform_position",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_087",
+      "source_name": "ArrayPositionZeroVsPredicateTransformPosition"
+    },
+    {
+      "name": "exists_null_vs_array_contains_is_null_transform",
+      "lhs_expr": "exists_null_vs_array_contains_is_null_transform",
+      "rhs_expr": "exists_null_vs_array_contains_is_null_transform",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_088",
+      "source_name": "ExistsNullVsArrayContainsIsNullTransform"
+    },
+    {
+      "name": "count_negative_zip_with_repeat_identity",
+      "lhs_expr": "count_negative_zip_with_repeat_identity",
+      "rhs_expr": "count_negative_zip_with_repeat_identity",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_089",
+      "source_name": "CountNegativeZipWithRepeatIdentity"
+    },
+    {
+      "name": "count_null_or_negative_filter_vs_aggregate",
+      "lhs_expr": "count_null_or_negative_filter_vs_aggregate",
+      "rhs_expr": "count_null_or_negative_filter_vs_aggregate",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_090",
+      "source_name": "CountNullOrNegativeFilterVsAggregate"
+    },
+    {
+      "name": "count_even_filter_vs_aggregate",
+      "lhs_expr": "count_even_filter_vs_aggregate",
+      "rhs_expr": "count_even_filter_vs_aggregate",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_091",
+      "source_name": "CountEvenFilterVsAggregate"
+    },
+    {
+      "name": "count_odd_filter_vs_aggregate",
+      "lhs_expr": "count_odd_filter_vs_aggregate",
+      "rhs_expr": "count_odd_filter_vs_aggregate",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_092",
+      "source_name": "CountOddFilterVsAggregate"
+    },
+    {
+      "name": "exists_negative_flatten_double_repeat_invariant",
+      "lhs_expr": "exists_negative_flatten_double_repeat_invariant",
+      "rhs_expr": "exists_negative_flatten_double_repeat_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_093",
+      "source_name": "ExistsNegativeFlattenDoubleRepeatInvariant"
+    },
+    {
+      "name": "forall_non_positive_nulls_allowed_vs_array_max",
+      "lhs_expr": "forall_non_positive_nulls_allowed_vs_array_max",
+      "rhs_expr": "forall_non_positive_nulls_allowed_vs_array_max",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_094",
+      "source_name": "ForallNonPositiveNullsAllowedVsArrayMax"
+    },
+    {
+      "name": "count_non_negative_filter_vs_aggregate",
+      "lhs_expr": "count_non_negative_filter_vs_aggregate",
+      "rhs_expr": "count_non_negative_filter_vs_aggregate",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_095",
+      "source_name": "CountNonNegativeFilterVsAggregate"
+    },
+    {
+      "name": "forall_even_reverse_invariant",
+      "lhs_expr": "forall_even_reverse_invariant",
+      "rhs_expr": "forall_even_reverse_invariant",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": false,
+      "source": "round_096",
+      "source_name": "ForallEvenReverseInvariant"
+    },
+    {
+      "name": "count_positive_filter_vs_aggregate",
+      "lhs_expr": "count_positive_filter_vs_aggregate",
+      "rhs_expr": "count_positive_filter_vs_aggregate",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_097",
+      "source_name": "CountPositiveFilterVsAggregate"
+    },
+    {
+      "name": "size_flatten_pair_transform_vs_double_flatten",
+      "lhs_expr": "size_flatten_pair_transform_vs_double_flatten",
+      "rhs_expr": "size_flatten_pair_transform_vs_double_flatten",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": true,
+      "source": "round_098",
+      "source_name": "SizeFlattenPairTransformVsDoubleFlatten"
+    },
+    {
+      "name": "forall_non_zero_nulls_allowed_vs_no_coalesced_zero",
+      "lhs_expr": "forall_non_zero_nulls_allowed_vs_no_coalesced_zero",
+      "rhs_expr": "forall_non_zero_nulls_allowed_vs_no_coalesced_zero",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "bool",
+      "in_scope": true,
+      "source": "round_099",
+      "source_name": "ForallNonZeroNullsAllowedVsNoCoalescedZero"
+    },
+    {
+      "name": "array_position_zero_sorted_vs_negative_count",
+      "lhs_expr": "array_position_zero_sorted_vs_negative_count",
+      "rhs_expr": "array_position_zero_sorted_vs_negative_count",
+      "col_types": [
+        "array<int>"
+      ],
+      "output_type": "int",
+      "in_scope": false,
+      "source": "round_100",
+      "source_name": "ArrayPositionZeroSortedVsNegativeCount"
+    }
+  ]
+}

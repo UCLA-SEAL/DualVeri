@@ -1,0 +1,77 @@
+class GlobalAggSkewnessMatchesInputSkewness(OperatorSpec):
+    op_name = "skewness"
+    min_version = "2.0"
+    is_binary = False
+
+    def decide_parameters(self, ctx=None, sink_name="", **kwargs):
+        from generator.expr.factory import ExprFactory
+        expr = ExprFactory(["numeric"]).get_expr(ctx=ctx, from_tables=[sink_name])
+        self._col_expr = expr.emit_code()
+        return self
+
+    def emit_listing_check(self, sink, indented, q2_expr=""):
+        return [
+            f"_p98_col = {self._col_expr}",
+            "",
+            "def _p98_expected_skewness(_vals):",
+            "    import math",
+            "    _xs = []",
+            "    for _v in _vals:",
+            "        if _v is not None:",
+            "            _xs.append(float(_v))",
+            "    _n = len(_xs)",
+            "    if _n < 3:",
+            "        return None",
+            "    if any(not math.isfinite(_x) for _x in _xs):",
+            "        return float('nan')",
+            "    _nf = float(_n)",
+            "    _mean = math.fsum((_x / _nf for _x in _xs))",
+            "    _scale = max(abs(_x - _mean) for _x in _xs)",
+            "    if _scale == 0.0:",
+            "        return None",
+            "    if not math.isfinite(_scale):",
+            "        return float('nan')",
+            "    _s2_terms = []",
+            "    _s3_terms = []",
+            "    for _x in _xs:",
+            "        _d = (_x - _mean) / _scale",
+            "        _d2 = _d * _d",
+            "        _s2_terms.append(_d2)",
+            "        _s3_terms.append(_d2 * _d)",
+            "    _s2 = math.fsum(_s2_terms)",
+            "    _s3 = math.fsum(_s3_terms)",
+            "    if _s2 == 0.0:",
+            "        return None",
+            "    return (_nf * math.sqrt(_nf - 1.0) / (_nf - 2.0)) * _s3 / (_s2 ** 1.5)",
+            "",
+            "def _p98_values_equal(_actual, _expected):",
+            "    import math",
+            "    if _actual is None or _expected is None:",
+            "        return _actual is None and _expected is None",
+            "    _a = float(_actual)",
+            "    _e = float(_expected)",
+            "    if math.isnan(_a) or math.isnan(_e):",
+            "        return math.isnan(_a) and math.isnan(_e)",
+            "    if math.isinf(_a) or math.isinf(_e):",
+            "        return _a == _e",
+            "    return abs(_a - _e) <= max(1e-8, 1e-6 * max(1.0, abs(_a), abs(_e)))",
+            "",
+            "def _run_q():",
+            *indented,
+            f"    return {sink}.select(_p98_col.cast('double').alias('_p98_v')).collect()",
+            "",
+            "def _run_r():",
+            *indented,
+            f"    return {sink}.agg(F.skewness(_p98_col).alias('_p98_skew')).collect()",
+            "",
+            "_p98_val_rows = _run_q()",
+            "_p98_vals = [_r[0] for _r in _p98_val_rows]",
+            "_p98_expected = _p98_expected_skewness(_p98_vals)",
+            "_p98_nnz = sum(1 for _v in _p98_vals if _v is not None)",
+            "_p98_rows = _run_r()",
+            "assert len(_p98_rows) == 1, (",
+            "    f'skewness listing violated: expected one output row, got {len(_p98_rows)}')",
+            "_p98_actual = _p98_rows[0][0]",
+            "assert _p98_values_equal(_p98_actual, _p98_expected), (",
+            "    f'skewness listing violated: expected {_p98_expected!r}, got {_p98_actual!r}, non_null_n={_p98_nnz}')",
+        ]

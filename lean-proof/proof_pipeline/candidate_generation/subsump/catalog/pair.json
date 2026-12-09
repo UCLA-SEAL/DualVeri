@@ -1,0 +1,718 @@
+{
+  "version": 1,
+  "kind": "subsump_pair",
+  "source": "agentic-PBT/PS5/generated rounds 001-100 (v2 run, blocklist removed)",
+  "count": 100,
+  "description": "Round-to-pair mapping for agentic-PBT/PS5/generated rounds 001-100 (v2 run, blocklist removed). Each pair references one op and one bag_rel entry; the claim is the op-local bag invariant between the input database and the suffix output, lifted to any pipeline prefix (lift skeleton upcoming).",
+  "pairs": [
+    {
+      "op": "filter",
+      "bag_rel": "bag_sub",
+      "round_number": "round_001",
+      "round_name": "FilterOutputSubset",
+      "in_scope": true
+    },
+    {
+      "op": "order_by",
+      "bag_rel": "bag_eq",
+      "round_number": "round_002",
+      "round_name": "OrderByRowsEqual",
+      "in_scope": true
+    },
+    {
+      "op": "distinct",
+      "bag_rel": "bag_sub",
+      "round_number": "round_003",
+      "round_name": "DistinctOutputSubset",
+      "in_scope": true,
+      "original_status": "rejected_failing"
+    },
+    {
+      "op": "drop",
+      "bag_rel": "bag_eq_per_row_map",
+      "round_number": "round_004",
+      "round_name": "DropOutputEqualsInputProjection",
+      "in_scope": true
+    },
+    {
+      "op": "with_column_renamed",
+      "bag_rel": "bag_eq",
+      "round_number": "round_005",
+      "round_name": "WithColumnRenamedRowsEqual",
+      "in_scope": true
+    },
+    {
+      "op": "coalesce",
+      "bag_rel": "bag_eq",
+      "round_number": "round_006",
+      "round_name": "CoalesceRowsEqual",
+      "in_scope": false
+    },
+    {
+      "op": "select",
+      "bag_rel": "bag_eq_per_row_map",
+      "round_number": "round_007",
+      "round_name": "SelectRowsEqualInputProjection",
+      "in_scope": true
+    },
+    {
+      "op": "repartition",
+      "bag_rel": "bag_eq",
+      "round_number": "round_008",
+      "round_name": "RepartitionRowsEqual",
+      "in_scope": false
+    },
+    {
+      "op": "with_column",
+      "bag_rel": "bag_super_proj",
+      "round_number": "round_009",
+      "round_name": "WithColumnAddsColumnRowsSuperset",
+      "in_scope": true
+    },
+    {
+      "op": "explode",
+      "bag_rel": "bag_eq_row_expansion",
+      "round_number": "round_010",
+      "round_name": "ExplodeArrayRowsFlatten",
+      "in_scope": true
+    },
+    {
+      "op": "drop_duplicates",
+      "bag_rel": "bag_sub",
+      "round_number": "round_011",
+      "round_name": "DropDuplicatesOutputSubset",
+      "in_scope": true
+    },
+    {
+      "op": "limit",
+      "bag_rel": "bag_sub",
+      "round_number": "round_012",
+      "round_name": "LimitOutputSubset",
+      "in_scope": true
+    },
+    {
+      "op": "dropna",
+      "bag_rel": "bag_sub",
+      "round_number": "round_013",
+      "round_name": "DropNaOutputSubset",
+      "in_scope": true
+    },
+    {
+      "op": "fillna",
+      "bag_rel": "bag_eq_per_row_map",
+      "round_number": "round_014",
+      "round_name": "FillNaRowsNullReplaced",
+      "in_scope": true
+    },
+    {
+      "op": "sort_within_partitions",
+      "bag_rel": "bag_eq",
+      "round_number": "round_015",
+      "round_name": "SortWithinPartitionsRowsEqual",
+      "in_scope": false
+    },
+    {
+      "op": "replace",
+      "bag_rel": "bag_eq_per_row_map",
+      "round_number": "round_016",
+      "round_name": "ReplaceValuesRowsSubstituted",
+      "in_scope": true
+    },
+    {
+      "op": "to_df",
+      "bag_rel": "bag_eq",
+      "round_number": "round_017",
+      "round_name": "ToDFRenamesColumnsRowsEqual",
+      "in_scope": true
+    },
+    {
+      "op": "cache",
+      "bag_rel": "bag_eq",
+      "round_number": "round_018",
+      "round_name": "CacheRowsEqual",
+      "in_scope": false
+    },
+    {
+      "op": "alias",
+      "bag_rel": "bag_eq",
+      "round_number": "round_019",
+      "round_name": "AliasRowsEqual",
+      "in_scope": false
+    },
+    {
+      "op": "hint",
+      "bag_rel": "bag_eq",
+      "round_number": "round_020",
+      "round_name": "HintRowsEqual",
+      "in_scope": false
+    },
+    {
+      "op": "group_by_count",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_021",
+      "round_name": "GroupByCountMatchesInputMultiplicity",
+      "in_scope": true
+    },
+    {
+      "op": "union",
+      "bag_rel": "bag_union_left_right",
+      "round_number": "round_022",
+      "round_name": "UnionRowsBagUnion",
+      "in_scope": false
+    },
+    {
+      "op": "unpivot",
+      "bag_rel": "bag_eq_row_expansion",
+      "round_number": "round_023",
+      "round_name": "UnpivotRowsFlattenColumns",
+      "in_scope": true
+    },
+    {
+      "op": "group_by_sum",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_024",
+      "round_name": "GroupBySumMatchesInputTotals",
+      "in_scope": true
+    },
+    {
+      "op": "join_left_anti",
+      "bag_rel": "bag_sub_left_unmatched",
+      "round_number": "round_025",
+      "round_name": "LeftAntiJoinRowsUnmatchedLeftSubset",
+      "in_scope": false,
+      "original_status": "rejected_failing"
+    },
+    {
+      "op": "sample",
+      "bag_rel": "bag_sub",
+      "round_number": "round_026",
+      "round_name": "SampleWithoutReplacementOutputSubset",
+      "in_scope": false
+    },
+    {
+      "op": "agg_avg",
+      "bag_rel": "bag_eq_global_aggregate",
+      "round_number": "round_027",
+      "round_name": "GroupByAvgMatchesInputMean",
+      "in_scope": true
+    },
+    {
+      "op": "intersect",
+      "bag_rel": "bag_intersect_distinct",
+      "round_number": "round_028",
+      "round_name": "IntersectRowsDistinctIntersection",
+      "in_scope": false
+    },
+    {
+      "op": "group_by_max",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_029",
+      "round_name": "GroupByMaxMatchesInputMaximum",
+      "in_scope": true
+    },
+    {
+      "op": "except_all",
+      "bag_rel": "bag_diff_multiset",
+      "round_number": "round_030",
+      "round_name": "ExceptAllRowsBagDifference",
+      "in_scope": false
+    },
+    {
+      "op": "group_by_min",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_031",
+      "round_name": "GroupByMinMatchesInputMinimum",
+      "in_scope": true
+    },
+    {
+      "op": "with_metadata",
+      "bag_rel": "bag_eq",
+      "round_number": "round_032",
+      "round_name": "WithMetadataRowsEqual",
+      "in_scope": false
+    },
+    {
+      "op": "observe",
+      "bag_rel": "bag_eq",
+      "round_number": "round_033",
+      "round_name": "ObserveRowsEqual",
+      "in_scope": false
+    },
+    {
+      "op": "intersect_all",
+      "bag_rel": "bag_intersect_min_multiplicity",
+      "round_number": "round_034",
+      "round_name": "IntersectAllRowsBagIntersection",
+      "in_scope": false
+    },
+    {
+      "op": "join_left_semi",
+      "bag_rel": "bag_sub_left_matched",
+      "round_number": "round_035",
+      "round_name": "LeftSemiJoinRowsMatchedLeftSubset",
+      "in_scope": false
+    },
+    {
+      "op": "local_checkpoint",
+      "bag_rel": "bag_eq",
+      "round_number": "round_036",
+      "round_name": "LocalCheckpointRowsEqual",
+      "in_scope": false
+    },
+    {
+      "op": "subtract",
+      "bag_rel": "bag_diff_distinct",
+      "round_number": "round_037",
+      "round_name": "SubtractRowsDistinctDifference",
+      "in_scope": false
+    },
+    {
+      "op": "offset",
+      "bag_rel": "bag_sub",
+      "round_number": "round_038",
+      "round_name": "OffsetOutputSubset",
+      "in_scope": true
+    },
+    {
+      "op": "rollup_agg",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_039",
+      "round_name": "RollupCountMatchesGroupingSets",
+      "in_scope": false,
+      "original_status": "rejected_failing"
+    },
+    {
+      "op": "cube_agg",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_040",
+      "round_name": "CubeCountMatchesGroupingSets",
+      "in_scope": false
+    },
+    {
+      "op": "pivot_count",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_041",
+      "round_name": "PivotCountMatchesInputMultiplicity",
+      "in_scope": false
+    },
+    {
+      "op": "select_expr",
+      "bag_rel": "bag_super_proj",
+      "round_number": "round_042",
+      "round_name": "SelectExprCopiesColumnRowsSuperset",
+      "in_scope": false
+    },
+    {
+      "op": "persist",
+      "bag_rel": "bag_eq",
+      "round_number": "round_043",
+      "round_name": "PersistRowsEqual",
+      "in_scope": false
+    },
+    {
+      "op": "agg_count",
+      "bag_rel": "bag_eq_global_aggregate",
+      "round_number": "round_044",
+      "round_name": "GlobalAggCountMatchesInputMultiplicity",
+      "in_scope": true
+    },
+    {
+      "op": "union_by_name",
+      "bag_rel": "bag_union_left_right",
+      "round_number": "round_045",
+      "round_name": "UnionByNameRowsNameAlignedBagUnion",
+      "in_scope": false
+    },
+    {
+      "op": "group_by_count_distinct",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_046",
+      "round_name": "GroupByCountDistinctMatchesInputDistinctValues",
+      "in_scope": true
+    },
+    {
+      "op": "sample_by",
+      "bag_rel": "bag_sub",
+      "round_number": "round_047",
+      "round_name": "SampleByFixedSeedOutputSubset",
+      "in_scope": false
+    },
+    {
+      "op": "join_inner",
+      "bag_rel": "bag_join_inner_pairs",
+      "round_number": "round_048",
+      "round_name": "InnerJoinRowsMatchedPairProduct",
+      "in_scope": false
+    },
+    {
+      "op": "explode_outer",
+      "bag_rel": "bag_eq_row_expansion",
+      "round_number": "round_049",
+      "round_name": "ExplodeOuterArrayRowsFlattenPreserveNullEmpty",
+      "in_scope": true
+    },
+    {
+      "op": "group_by_sum_distinct",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_050",
+      "round_name": "GroupBySumDistinctMatchesInputDistinctTotals",
+      "in_scope": true
+    },
+    {
+      "op": "agg_max",
+      "bag_rel": "bag_eq_global_aggregate",
+      "round_number": "round_051",
+      "round_name": "GlobalAggMaxMatchesInputMaximum",
+      "in_scope": true
+    },
+    {
+      "op": "agg_min",
+      "bag_rel": "bag_eq_global_aggregate",
+      "round_number": "round_052",
+      "round_name": "GlobalAggMinMatchesInputMinimum",
+      "in_scope": true
+    },
+    {
+      "op": "with_columns",
+      "bag_rel": "bag_super_proj",
+      "round_number": "round_053",
+      "round_name": "WithColumnsAddsColumnsRowsSuperset",
+      "in_scope": true
+    },
+    {
+      "op": "agg_avg",
+      "bag_rel": "bag_eq_global_aggregate",
+      "round_number": "round_054",
+      "round_name": "GlobalAggAvgMatchesInputMean",
+      "in_scope": true,
+      "duplicate_of": "round_027",
+      "duplicate_reason": "Same global-mean claim as round_027; df.agg(avg) is shorthand for df.groupBy().agg(avg)."
+    },
+    {
+      "op": "agg_stddev",
+      "bag_rel": "bag_eq_global_aggregate",
+      "round_number": "round_055",
+      "round_name": "GlobalAggStddevMatchesInputSampleStddev",
+      "in_scope": false
+    },
+    {
+      "op": "agg_sum",
+      "bag_rel": "bag_eq_global_aggregate",
+      "round_number": "round_056",
+      "round_name": "GlobalAggSumMatchesInputTotal",
+      "in_scope": true
+    },
+    {
+      "op": "repartition_by_range",
+      "bag_rel": "bag_eq",
+      "round_number": "round_057",
+      "round_name": "RepartitionByRangeRowsEqual",
+      "in_scope": false
+    },
+    {
+      "op": "posexplode",
+      "bag_rel": "bag_eq_row_expansion",
+      "round_number": "round_058",
+      "round_name": "PosexplodeArrayRowsFlattenWithPosition",
+      "in_scope": true
+    },
+    {
+      "op": "checkpoint",
+      "bag_rel": "bag_eq",
+      "round_number": "round_059",
+      "round_name": "CheckpointRowsEqual",
+      "in_scope": false
+    },
+    {
+      "op": "with_columns_renamed",
+      "bag_rel": "bag_eq",
+      "round_number": "round_060",
+      "round_name": "WithColumnsRenamedRowsEqual",
+      "in_scope": true
+    },
+    {
+      "op": "group_by_collect_list",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_061",
+      "round_name": "GroupByCollectListMatchesInputValues",
+      "in_scope": true
+    },
+    {
+      "op": "group_by_stddev",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_062",
+      "round_name": "GroupByStddevMatchesInputSampleStddev",
+      "in_scope": false,
+      "original_status": "rejected_failing"
+    },
+    {
+      "op": "agg_variance",
+      "bag_rel": "bag_eq_global_aggregate",
+      "round_number": "round_063",
+      "round_name": "GlobalAggVarianceMatchesInputSampleVariance",
+      "in_scope": false
+    },
+    {
+      "op": "group_by_collect_set",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_064",
+      "round_name": "GroupByCollectSetMatchesInputDistinctValues",
+      "in_scope": true
+    },
+    {
+      "op": "group_by_variance",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_065",
+      "round_name": "GroupByVarianceMatchesInputSampleVariance",
+      "in_scope": false
+    },
+    {
+      "op": "unpersist",
+      "bag_rel": "bag_eq",
+      "round_number": "round_066",
+      "round_name": "UnpersistRowsEqual",
+      "in_scope": false
+    },
+    {
+      "op": "posexplode_outer",
+      "bag_rel": "bag_eq_row_expansion",
+      "round_number": "round_067",
+      "round_name": "PosexplodeOuterArrayRowsFlattenWithPositionPreserveNullEmpty",
+      "in_scope": true
+    },
+    {
+      "op": "group_by_count_col",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_068",
+      "round_name": "GroupByCountNonNullMatchesInputNonNullMultiplicity",
+      "in_scope": true
+    },
+    {
+      "op": "summary",
+      "bag_rel": "summary_count_values",
+      "round_number": "round_069",
+      "round_name": "SummaryCountMatchesInputNonNullMultiplicity",
+      "in_scope": false
+    },
+    {
+      "op": "describe",
+      "bag_rel": "summary_count_values",
+      "round_number": "round_070",
+      "round_name": "DescribeCountMatchesInputNonNullMultiplicity",
+      "in_scope": false
+    },
+    {
+      "op": "join_left_outer",
+      "bag_rel": "bag_join_outer_extended",
+      "round_number": "round_071",
+      "round_name": "LeftOuterJoinRowsMatchedOrNullExtended",
+      "in_scope": false
+    },
+    {
+      "op": "inline",
+      "bag_rel": "bag_eq_row_expansion",
+      "round_number": "round_072",
+      "round_name": "InlineArrayStructRowsFlattenFields",
+      "in_scope": true
+    },
+    {
+      "op": "agg_count_distinct",
+      "bag_rel": "bag_eq_global_aggregate",
+      "round_number": "round_073",
+      "round_name": "GlobalAggCountDistinctMatchesInputDistinctValues",
+      "in_scope": true
+    },
+    {
+      "op": "stat_crosstab",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_074",
+      "round_name": "CrosstabCountsMatchInputPairMultiplicity",
+      "in_scope": false,
+      "original_status": "rejected_failing"
+    },
+    {
+      "op": "join_full_outer",
+      "bag_rel": "bag_join_outer_extended",
+      "round_number": "round_075",
+      "round_name": "FullOuterJoinRowsMatchedOrNullExtended",
+      "in_scope": false
+    },
+    {
+      "op": "inline_outer",
+      "bag_rel": "bag_eq_row_expansion",
+      "round_number": "round_076",
+      "round_name": "InlineOuterArrayStructRowsFlattenFieldsPreserveNullEmpty",
+      "in_scope": true
+    },
+    {
+      "op": "stat_freq_items",
+      "bag_rel": "bag_value_membership",
+      "round_number": "round_077",
+      "round_name": "FreqItemsValuesFromInputDomain",
+      "in_scope": false
+    },
+    {
+      "op": "with_watermark",
+      "bag_rel": "bag_eq",
+      "round_number": "round_078",
+      "round_name": "WithWatermarkRowsEqual",
+      "in_scope": false
+    },
+    {
+      "op": "sort",
+      "bag_rel": "bag_eq",
+      "round_number": "round_079",
+      "round_name": "SortRowsEqual",
+      "in_scope": false
+    },
+    {
+      "op": "to",
+      "bag_rel": "bag_eq_per_row_map",
+      "round_number": "round_080",
+      "round_name": "ToSchemaRowsNameAlignedProjectionNullExtended",
+      "in_scope": false
+    },
+    {
+      "op": "join_right_outer",
+      "bag_rel": "bag_join_outer_extended",
+      "round_number": "round_081",
+      "round_name": "RightOuterJoinRowsMatchedOrNullExtended",
+      "in_scope": false
+    },
+    {
+      "op": "agg_median",
+      "bag_rel": "bag_eq_global_aggregate",
+      "round_number": "round_082",
+      "round_name": "GlobalAggMedianMatchesInputMedian",
+      "in_scope": true
+    },
+    {
+      "op": "agg_collect_list",
+      "bag_rel": "bag_eq_global_aggregate",
+      "round_number": "round_083",
+      "round_name": "GlobalAggCollectListMatchesInputValues",
+      "in_scope": true
+    },
+    {
+      "op": "agg_collect_set",
+      "bag_rel": "bag_eq_global_aggregate",
+      "round_number": "round_084",
+      "round_name": "GlobalAggCollectSetMatchesInputDistinctValues",
+      "in_scope": true
+    },
+    {
+      "op": "map_in_pandas",
+      "bag_rel": "bag_eq",
+      "round_number": "round_085",
+      "round_name": "MapInPandasIdentityRowsEqual",
+      "in_scope": false,
+      "original_status": "rejected_failing"
+    },
+    {
+      "op": "transform",
+      "bag_rel": "bag_eq",
+      "round_number": "round_086",
+      "round_name": "TransformIdentityRowsEqual",
+      "in_scope": false
+    },
+    {
+      "op": "agg_count_if",
+      "bag_rel": "bag_eq_global_aggregate",
+      "round_number": "round_087",
+      "round_name": "GlobalAggCountIfMatchesInputTrueMultiplicity",
+      "in_scope": true
+    },
+    {
+      "op": "group_by_count_if",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_088",
+      "round_name": "GroupByCountIfMatchesInputTrueMultiplicity",
+      "in_scope": true
+    },
+    {
+      "op": "group_by_product",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_089",
+      "round_name": "GroupByProductMatchesInputProduct",
+      "in_scope": true
+    },
+    {
+      "op": "agg_product",
+      "bag_rel": "bag_eq_global_aggregate",
+      "round_number": "round_090",
+      "round_name": "GlobalAggProductMatchesInputProduct",
+      "in_scope": true
+    },
+    {
+      "op": "agg_count_col",
+      "bag_rel": "bag_eq_global_aggregate",
+      "round_number": "round_091",
+      "round_name": "GlobalAggCountNonNullMatchesInputNonNullMultiplicity",
+      "in_scope": true
+    },
+    {
+      "op": "group_by_bool_and",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_092",
+      "round_name": "GroupByBoolAndMatchesInputConjunction",
+      "in_scope": true
+    },
+    {
+      "op": "group_by_bool_or",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_093",
+      "round_name": "GroupByBoolOrMatchesInputDisjunction",
+      "in_scope": true
+    },
+    {
+      "op": "row_number",
+      "bag_rel": "bag_super_proj",
+      "round_number": "round_094",
+      "round_name": "WindowRowNumberAddsSequentialRows",
+      "in_scope": false
+    },
+    {
+      "op": "dense_rank",
+      "bag_rel": "bag_super_proj",
+      "round_number": "round_095",
+      "round_name": "WindowDenseRankAddsRankRows",
+      "in_scope": false
+    },
+    {
+      "op": "rank",
+      "bag_rel": "bag_super_proj",
+      "round_number": "round_096",
+      "round_name": "WindowRankAddsGappedRankRows",
+      "in_scope": false
+    },
+    {
+      "op": "group_by_median",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_097",
+      "round_name": "GroupByMedianMatchesInputMedian",
+      "in_scope": true
+    },
+    {
+      "op": "agg_skewness",
+      "bag_rel": "bag_eq_global_aggregate",
+      "round_number": "round_098",
+      "round_name": "GlobalAggSkewnessMatchesInputSkewness",
+      "in_scope": false,
+      "original_status": "rejected_failing"
+    },
+    {
+      "op": "agg_kurtosis",
+      "bag_rel": "bag_eq_global_aggregate",
+      "round_number": "round_099",
+      "round_name": "GlobalAggKurtosisMatchesInputKurtosis",
+      "in_scope": false
+    },
+    {
+      "op": "group_by_var_pop",
+      "bag_rel": "bag_eq_grouped_aggregate",
+      "round_number": "round_100",
+      "round_name": "GroupByVarPopMatchesInputPopulationVariance",
+      "in_scope": false
+    }
+  ]
+}

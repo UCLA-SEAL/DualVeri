@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "kind": "aggdecomp_recombine_generalized",
+  "description": "Abstract recombine math: how the list of per-partition aggregator results is combined into the value compared by the relation. All in-scope (plain Lean functions over the per-group list).",
+  "entries": [
+    {
+      "name": "array_max",
+      "description": "Reduce the list of per-partition results to their maximum, skipping null entries; returns null when every entry is null (e.g. the list is empty).",
+      "in_scope": true,
+      "lean_expr": "match cells with | [] => none | x::xs => some (xs.foldl (·⊔·) x)"
+    },
+    {
+      "name": "array_min",
+      "description": "Reduce the list of per-partition results to their minimum, skipping null entries; returns null when every entry is null.",
+      "in_scope": true,
+      "lean_expr": "match cells with | [] => none | x::xs => some (xs.foldl (·⊓·) x)"
+    },
+    {
+      "name": "min_max_bounds",
+      "description": "Reduce the list of per-partition results to the pair (minimum, maximum) over the non-null entries; both components are null when every entry is null.",
+      "in_scope": true,
+      "lean_expr": "match cells with | [] => none | x::xs => some (foldl ⊓ x, foldl ⊔ x)"
+    },
+    {
+      "name": "compact_list",
+      "description": "Drop the null entries from the list of per-partition results, keeping the remaining values with their multiplicity; exposes the surviving values, their count, and whether any survive.",
+      "in_scope": true,
+      "lean_expr": "cells = (db.map cell).filterMap id"
+    },
+    {
+      "name": "compact_distinct_list",
+      "description": "Drop the null entries from the list of per-partition results and then remove duplicate values (array_compact followed by array_distinct), keeping the distinct surviving values; exposes those distinct values, their count, and whether any survive.",
+      "in_scope": true,
+      "lean_expr": "(cells).dedup"
+    },
+    {
+      "name": "flatten",
+      "description": "Concatenate the per-partition collected bags into a single bag (multiset union): the result is the disjoint union of all per-partition multisets.",
+      "in_scope": true,
+      "lean_expr": "((db.map cell).filterMap id).flatten"
+    },
+    {
+      "name": "defined_count_and_total",
+      "description": "Produce the pair (number of non-null per-partition results, total number of per-partition results).",
+      "in_scope": true,
+      "lean_expr": "((cells).length, db.length)"
+    },
+    {
+      "name": "compact_list_and_null_flag",
+      "description": "Produce the list of non-null per-partition results together with a flag indicating whether any per-partition result was null; exposes the surviving values for a membership test and whether at least one partition was undefined.",
+      "in_scope": true,
+      "lean_expr": "(cells, (cells).length ≠ db.length)"
+    }
+  ]
+}
